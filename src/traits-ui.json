@@ -1,0 +1,345 @@
+{
+  "Classical": {
+    "name": "古典樂",
+    "brief": "著迷的敵人造成的傷害降低 10%。每累積 6 秒著迷，成員增傷 1%。4 人起掉落玫瑰。",
+    "limit": "玫瑰優先治療生命比例最低者。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Encore": {
+    "name": "安可曲",
+    "brief": "安可曲追加一發投射物，造成原本 25% 或 50% 的傷害。塔莉雅的岩石與浪潮皆可追加。",
+    "limit": "部分追加投射物的延遲為估計。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Jazz": {
+    "name": "爵士樂",
+    "brief": "每啟動一個非專屬羈絆，全隊增加生命與傷害。4 人時爵士樂成員多獲得 50% 加成。",
+    "limit": "",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Hitmaker": {
+    "name": "金曲製造機",
+    "brief": "成員增加 12% 物攻。裝備最多的 1 或 2 名主力額外增加 20% 或 45% 物攻。",
+    "limit": "裝備數相同時先比較星級，再比較費用。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "RnB": {
+    "name": "R&B",
+    "brief": "全隊受到的技能傷害降低 6%。2 人時最強銳兒分擔最強梅爾所受傷害的 70%，並回復梅爾傷害的 25%。",
+    "limit": "同裝備數時依星級與費用判斷最強。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Arcanist": {
+    "name": "奧術大師",
+    "brief": "成員增加 25%／50%／80% 魔攻，其他友軍增加 12%／18%／35%。",
+    "limit": "",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Slayer": {
+    "name": "殺戮者",
+    "brief": "成員獲得攻速及全能吸血。損失生命越多，吸血越強，最高加倍。",
+    "limit": "攻速加成固定，吸血按已損生命比例估算。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Frontman": {
+    "name": "主唱",
+    "brief": "全隊增加 100 生命。主唱額外提高最大生命，首次施法後再提高一次。",
+    "limit": "",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Heartsteel": {
+    "name": "心鋼之聲",
+    "brief": "每名成員提供不同的全隊加成。3／5 人可選 1／2 位本命，7 人額外強化成員。",
+    "limit": "7 人預設採說明的 140%，資料表另列不同倍率。稜鏡需手動啟用，開場暈眩時間為估計。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Bodyguard": {
+    "name": "保鑣",
+    "brief": "只要仍有保鑣存活，全隊增加 15 物防與魔防。保鑣本人合計增加 37／70／120。",
+    "limit": "",
+    "kind": "regular",
+    "implemented": true
+  },
+  "KDA": {
+    "name": "K/DA",
+    "brief": "依總星級解鎖減耗、護盾、攻速、暈眩及傷害。21 星後每 2.5 秒升一位成員至四星。",
+    "limit": "同名只取最高星，升星由低費開始。部分四星技能缺少獨立數值。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Renegade": {
+    "name": "叛徒",
+    "brief": "成員技能可暴擊，並提高暴擊率與暴擊傷害。5 人時額外減傷 10%。",
+    "limit": "",
+    "kind": "regular",
+    "implemented": true
+  },
+  "TrueDamage": {
+    "name": "True Damage",
+    "brief": "3／5 人時，A 面追加 18%／30% 真實傷害。一般 B 面沒有這筆傷害。",
+    "limit": "5 人可手動開啟稜鏡，模型改用 99% 額外真傷。A 面週期性攻擊全場，B 面提高成員生命並週期性回血。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Juggernaut": {
+    "name": "重裝戰士",
+    "brief": "成員生命越低，減傷越高。各階減傷範圍為 18–25%、28–35%、35–48%。",
+    "limit": "減傷按已損生命比例估算。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Prodigy": {
+    "name": "不世之才",
+    "brief": "全隊每秒回復 1 魔力，成員額外回復 2／3／5／6。5 人時技能傷害可治療友軍。",
+    "limit": "治療對象按當下生命比例選擇，同時受傷的順序可能影響結果。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Trickshot": {
+    "name": "炫技射手",
+    "brief": "普攻與技能彈射 1 或 2 次，每次造成上一擊 22% 或 30% 的傷害。每彈各自判定暴擊。",
+    "limit": "優先選附近尚未命中的敵人。部分技能以普攻彈速估算。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "IonicSpark": {
+    "name": "Ionic Spark",
+    "brief": "每 4 秒回血並加速。5 人起送個人禮物，10 人每 1.5 秒發動粉絲衝台。",
+    "limit": "依裝備與星級分配禮物。衝台按每波全場命中估算。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "EDM": {
+    "name": "電子舞曲",
+    "brief": "賈克斯重擊後射出兩道光束，每穿過一名敵人傷害降低 40%。菲艾多捶一次，並回復技能傷害的 15%。",
+    "limit": "光束路徑與多目標分配依站位估算。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Choreographer": {
+    "name": "編舞者",
+    "brief": "開場站前兩排的友軍獲得護盾，後兩排獲得增傷。編舞者的加成加倍。",
+    "limit": "護盾保留至耗盡，未模擬額外位移。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Illbeats": {
+    "name": "ILLBEATS",
+    "brief": "可將分貝分配給物攻、魔攻、生命。其他友軍獲得一半加成，4 人時效果提高 50%。",
+    "limit": "未指定時平均分配給物攻與魔攻。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Rock": {
+    "name": "搖滾樂",
+    "brief": "召喚地獄神像。4 人起成員傷害治療神像，5 人解鎖光束，7 人每 3 秒對附近敵人重播部分傷害。",
+    "limit": "神像生命依階段及總星級估算。直線範圍與光束衰減為近似。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Swiftstriker": {
+    "name": "迅捷先鋒",
+    "brief": "全隊增加 10% 攻速，成員每 2 秒再增加 5%／8%／15%／22%，最多 5 層。",
+    "limit": "",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Hyperpop": {
+    "name": "超流行",
+    "brief": "成員增加生命與攻速。",
+    "limit": "",
+    "kind": "regular",
+    "implemented": true
+  },
+  "BeachPop": {
+    "name": "海灘流行樂",
+    "brief": "樂器旁的友軍每 3 秒回血，成員另加攻速並回魔。5 人起可選排笛，開場和每 5 秒讓一名隊友獲得一件臨時推薦裝備。7 人每 10 秒獲得海風回復。",
+    "limit": "排笛從全隊存活且有空欄的角色抽一人。雨聲棒與鋼鼓作用於全隊，邦哥鼓擊飛敵方全隊，烏克麗麗在友軍陣亡處留下治療篝火。排笛權重及召喚物資格仍待核對。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Pentakill": {
+    "name": "殺五社",
+    "brief": "成員增加雙攻。前 2／3／4 名低於 10% 生命的敵人被處決並召喚援軍，7 人首次召喚鋼鐵仕女。",
+    "limit": "食屍鬼依陣亡者星級估算攻擊力。稜鏡持續傷害與治療需手動開啟。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Manager": {
+    "name": "經紀人",
+    "brief": "聚光格上的友軍開場及每 5 秒提高 6% 雙攻。3 人起另回復 8 魔力。",
+    "limit": "未指定格子時優先選裝備最多者。指定空格則不生效。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "GuFeng": {
+    "name": "古風",
+    "brief": "依玩家等級增加成員雙攻、雙防，3 人起增加生命。4 人可指定卷軸，祈願卷軸開場給持有者一件臨時推薦裝備。",
+    "limit": "在「戰鬥設定」指定古風持有者。滿裝保留原裝備。推薦表採測試版，每件等機率。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "8-Bit": {
+    "name": "8-Bit",
+    "brief": "此羈絆不直接改變好運姐的單場戰鬥數值。",
+    "limit": "",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Tango": {
+    "name": "探戈",
+    "brief": "逆命選最近的友軍當舞伴，兩人增加 15% 攻速，傷害附加 3 秒灼燒與重創。",
+    "limit": "距離相同時依模擬的排序決定舞伴。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Emo": {
+    "name": "情緒搖滾",
+    "brief": "開場時若鄰格沒有友軍，阿姆姆依星級增加 25／40／55 物防與魔防。",
+    "limit": "",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Synthwave": {
+    "name": "合成波",
+    "brief": "蓋倫首次降至 35% 生命時，獲得本場已收治療與護盾總量 40% 的護盾，持續 4 秒。",
+    "limit": "計入實際回復的生命及獲得的護盾，重疊護盾按每次授予量累計。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "RecordMogul": {
+    "name": "音樂界巨頭",
+    "brief": "簽約藝人獲得 5% 增傷，每次擊殺替蒙多醫生累積 25 永久生命。",
+    "limit": "由設定指定合約對象及先前累積量，未模擬買賣或換下棋子。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "BeatMaster": {
+    "name": "節奏大師",
+    "brief": "銳兒半血時上馬回血，降低 45 最大魔力。騎乘後每第三次普攻追加直線傷害。",
+    "limit": "治療分 6 次結算，直線命中依站位估算。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Composer": {
+    "name": "作曲家",
+    "brief": "每件神秘樂器讓全隊增加 3% 魔攻，馬爾札哈獲得雙倍。",
+    "limit": "在戰鬥設定中指定開場持有的樂器數。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Goth": {
+    "name": "哥德",
+    "brief": "最強的婕莉首次對每名敵人造成傷害時，各吸取 8% 物攻。",
+    "limit": "依星級及裝備數選擇婕莉，蝙蝠飛行時間依距離估算。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "OneMonsterBand": {
+    "name": "一怪樂團",
+    "brief": "巴龍免疫控制。首次施法吸取敵人的物攻、魔攻、攻速與暴擊率。",
+    "limit": "巴龍占用兩個人口，召喚樂團的攻擊時點為估計。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "MelodicHeart": {
+    "name": "旋律之心",
+    "brief": "開場 12 秒內，最強的關無法被普攻鎖定，霧中的友軍減傷 10%。",
+    "limit": "依星級及裝備數選擇關，同分時採先放入的棋子。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Freestyle": {
+    "name": "自由發揮",
+    "brief": "此羈絆不直接改變阿卡莉的單場戰鬥數值。",
+    "limit": "傷害加成依 True Damage 的唱片面與層級計算。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "HypeMan": {
+    "name": "熱潮製造者",
+    "brief": "此羈絆不直接改變提摩的單場戰鬥數值。",
+    "limit": "提摩仍享有超流行的戰鬥加成。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Producer": {
+    "name": "製作人",
+    "brief": "索娜可加入指定樂團，並將額外物攻與攻速轉為魔攻。",
+    "limit": "轉換與暫時增益的時序依模擬器結算。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Disco": {
+    "name": "迪斯可",
+    "brief": "全隊每秒回復 0.8% 最大生命。努努施法 5 次後，全隊增加 125% 攻速。",
+    "limit": "",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Indie": {
+    "name": "獨立歌手",
+    "brief": "瑟菈紛以初始技能上場。隊伍累計一名三星英雄後可成為明日之星。",
+    "limit": "戰鬥設定可指定累計三星數。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "RisingStar": {
+    "name": "明日之星",
+    "brief": "瑟菈紛的技能升級，追加音符。累積 4 名三星英雄後可成為超級巨星。",
+    "limit": "戰鬥設定可指定累計三星數。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Superstar": {
+    "name": "超級巨星",
+    "brief": "瑟菈紛達到最終演出型態，使用強化技能。",
+    "limit": "戰鬥設定可指定累計三星數。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Windblessed": {
+    "name": "風之祝福",
+    "brief": "最強珍娜在開場時向前放出龍捲風，擊飛路徑上的敵人。",
+    "limit": "直線命中依六角格站位估算。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Collab": {
+    "name": "聯動",
+    "brief": "聯動成員造成或受到 8 次傷害後獲得激勵，雙攻提升 12% 或 25%。",
+    "limit": "由戰鬥設定指定成員。",
+    "kind": "regular",
+    "implemented": true
+  },
+  "Country": {
+    "name": "鄉村音樂",
+    "brief": "開場時最強的亞歷斯塔若額外生命超過 450，獲得 15% 減傷。",
+    "limit": "依裝備數和星級判定最強。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "Mariachi": {
+    "name": "流浪樂手",
+    "brief": "奈德麗施法時若生命高於 75%，變成美洲獅撲擊。生命低於 50% 時退回人形。",
+    "limit": "跳躍與花朵落點為估算。",
+    "kind": "unique",
+    "implemented": true
+  },
+  "BoyBand": {
+    "name": "男團",
+    "brief": "銳空帶兩個分身上場。分身有本體 50% 生命，造成 30% 傷害，複製適用裝備。",
+    "limit": "可在戰鬥設定指定分身位置。沒有空格時不會蓋掉其他棋子。",
+    "kind": "unique",
+    "implemented": true
+  }
+}

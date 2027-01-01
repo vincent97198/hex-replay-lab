@@ -1,0 +1,22 @@
+#inspect>.row:first-child{flex-wrap:wrap;gap:4px 6px}
+#inspect #selected{min-width:0;overflow-wrap:anywhere}
+#inspect #stars[data-editable=true]{display:inline-flex;flex:none;align-items:stretch;gap:2px;letter-spacing:0;white-space:nowrap}
+#inspect #stars button{display:inline-flex;align-items:center;justify-content:center;gap:1px;min-width:26px;height:26px;padding:0 3px;border:1px solid #3a485c;border-radius:5px;background:#192533;color:#c1ccda;font:600 12px/1 "Segoe UI",sans-serif;touch-action:manipulation}
+#inspect #stars button span{font-size:10px;color:#acb8ca}
+#inspect #stars button:not(:disabled):hover{background:#304153;border-color:#e5bd71}
+#inspect #stars button[aria-pressed=true]{background:#46351c;border-color:#e4b75f;color:#ffe3a8}
+#inspect #stars button[aria-pressed=true] span{color:#ffcd62}
+#inspect #stars button:disabled{opacity:.38;cursor:not-allowed}
+@media(pointer:coarse){#inspect #stars button{min-width:31px;height:31px}}
+#rankActions{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+#rankActions[hidden],#reserveZone.accepting #rankActions,#reserveZone.removing-item #rankActions,
+#reserveZone:has(#cancelPlacement:not([hidden])) #rankActions{display:none}
+#reserveZone:has(#rankActions:not([hidden])):not(.accepting):not(:has(#cancelPlacement:not([hidden]))) #offBoardHint{display:none}
+#rankActions span{margin-right:6px;color:#c2d3e6}
+#rankActions button{padding:3px 9px;white-space:nowrap;font-size:12px;line-height:1.35;font-weight:600;border-radius:6px;touch-action:manipulation}
+#raiseTop{color:#ffb59f;background:#31252a;border-color:#70453d}
+#raiseBottom{color:#90f7df;background:#10362f;border-color:#23685c}
+#rankActions button:enabled:hover{border-color:currentColor;filter:brightness(1.1)}
+#rankActions button:disabled{opacity:.53;cursor:default}
+@media (max-width:735px),(pointer:coarse){#rankActions button{min-height:32px}}
+@media (max-width:540px){#rankActions span{width:100%;text-align:center;margin:0}}

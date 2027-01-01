@@ -1,0 +1,91 @@
+/* Local search controls, independent of the main board canvas size. */
+dialog#finder {
+  width:min(824px,94vw);max-width:94vw;max-height:92dvh;overflow-y:auto;
+  padding:20px 22px 16px;line-height:1.5;font-size:14px;
+  background:#131c27;border:1px solid #344454;color:var(--fg);
+  box-shadow:0 22px 72px #0008;
+}
+#finder [hidden]{display:none!important}
+#finder .finderHeading,#finder .finderProgress>div,#finder .finderMapHead,
+#finder .finderResultHead,#finder .finderDelta,#finder .finderFooter{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+#finder .finderHeading>div{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+#finder #finderTitle{font-size:20px;line-height:1.25}
+#finder #context,#finder small,#finder #finderTime{font-size:12px;color:#a6b7cd}
+#finder #endSearch{
+  font:24px/1 "Segoe UI",sans-serif;background:transparent;color:#c7d2e1;
+  padding:3px 7px;border:1px solid transparent;border-radius:7px;
+}
+#finder #endSearch:hover{background:#253345;border-color:#405067}
+dialog#finder .filters{
+  display:grid;grid-template-columns:minmax(126px,1fr) minmax(175px,1.3fr) minmax(118px,.74fr);
+  gap:14px;align-items:end;margin:16px 0 0;
+}
+#finder .filters label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+dialog#finder .filters select,#finder #runSearch,#finder #usePlan{
+  font-size:14px;min-height:39px;margin:0;padding:7px 12px;
+}
+dialog#finder .filters select{width:100%;color:var(--fg)}
+#finder #runSearch,#finder #usePlan{background:var(--mint);color:#062422;white-space:nowrap}
+#finder #runSearch:hover,#finder #usePlan:hover{background:#87f1da}
+#finder[data-state=running] #runSearch{background:#402927;color:#ffc5b8;border:1px solid #794237}
+#finder[data-state=running] #runSearch:hover{background:#52322c}
+#finder .finderProgress{margin:14px 0 15px;min-height:20px}
+#finder #finderTime{white-space:nowrap;font-variant-numeric:tabular-nums}
+#finder #finderStatus{font-size:13px;color:#b4c4d8}
+#finder[data-state=error] #finderStatus{color:#ffc1b8}
+#finder #advance{display:block;width:100%;height:6px;margin-top:8px;accent-color:var(--mint);border:0}
+#finder #advance::-webkit-progress-bar{background:#243344;border-radius:5px}
+#finder #advance::-webkit-progress-value{background:var(--mint);border-radius:5px}
+#finder .finderGrid{
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(248px,1fr);gap:20px;align-items:center;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;
+}
+#finder .finderMap{
+  margin:0;min-width:0;background:#0f1722;border:1px solid #283847;border-radius:12px;padding:10px 12px;
+}
+#finder .finderMapHead{min-height:29px;font-size:13px}
+#finder #finderCompare{font-size:12px;color:var(--ice);padding:4px 9px;background:#162333}
+dialog#finder #preview{position:static;display:block;margin:4px auto;width:100%;height:auto;max-width:470px}
+#finder #searchBase{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+#finder #moveList{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px;max-height:90px;overflow-y:auto}
+#finder #moveList span{display:inline-flex;align-items:center;font-size:12px;padding:3px 7px;background:#202d3e;border-radius:5px}
+#finder #moveList b{font-size:12px;color:#ffda74}
+#finder #currentRow,#finder #plan{margin:0;padding:0;background:none;border:0;min-width:0}
+#finder #currentRow h3{font-size:14px;font-weight:600;color:#e5f4ff;margin:0}
+#finder #currentRow h3:not(:first-child){margin-top:20px}
+#finder #currentRow p,#finder #plan p{font-size:13px;line-height:1.7;color:#b4c4d8;margin:6px 0 0}
+#finder .finderResultHead{margin-bottom:13px}
+#finder #finderVerdict{
+  display:inline-block;padding:3px 8px;border-radius:6px;color:#ffdb88;background:#382f21;font-size:12px;
+}
+#finder[data-verdict=better] #finderVerdict{color:#86eed9;background:#193a36}
+#finder[data-verdict=keep] #finderVerdict{color:#c8d7eb;background:#29384a}
+#finder .finderRates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#finder .finderRates strong{display:block;font:700 24px/1.35 Consolas,monospace}
+#finder .finderDelta{margin:8px 0 10px;border-block:1px solid var(--line);padding:8px 0;font-size:13px}
+#finder .finderDelta b{color:#ffdc91}
+#finder[data-verdict=better] .finderDelta b{color:var(--mint)}
+#finder[data-verdict=keep] .finderDelta b{color:#cddef4}
+#finder .finderDelta strong{font-size:17px}
+#finder #plan #confidence{color:#dfebf9}
+#finder #plan #validate{font-size:12px}
+#finder .finderFooter{margin-top:14px;min-height:24px}
+#finder .finderFooter small{line-height:1.65;min-width:0}
+@media(max-width:690px){
+  dialog#finder{padding:15px}
+  #finder .finderHeading>div{gap:3px 12px}
+  dialog#finder .filters{grid-template-columns:1fr minmax(165px,1.45fr);gap:10px}
+  #finder #runSearch{grid-column:1/-1}
+  #finder .finderGrid{grid-template-columns:1fr;gap:14px}
+  #finder #currentRow h3:not(:first-child){margin-top:9px}
+  #finder .finderFooter{flex-wrap:wrap}
+  #finder #usePlan{width:100%}
+  #finder #moveList{max-height:none}
+}
+@media(max-width:390px){
+  dialog#finder .filters{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  dialog#finder .filters select{font-size:12px;padding:5px}
+  #finder .finderProgress>div{align-items:flex-start;gap:5px}
+}

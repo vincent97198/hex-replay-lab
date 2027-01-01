@@ -1,0 +1,6 @@
+{
+  "點棋子移裝、點裝備互換，或拖出棋盤卸下": ["Click a champion to move, an item to swap, or drag off the board to unequip","点弈子转移，点装备交换，或拖出棋盘卸下","ユニットを選んで移動、アイテムを選んで交換、盤外にドラッグして解除","챔피언을 눌러 이동하고 아이템을 눌러 교환합니다. 전장 밖으로 끌면 해제됩니다."],
+  "空格不移裝，拖出棋盤可卸下": ["Empty hex cancels. Drag off the board to unequip.","空格取消转移，拖出棋盘可卸下","空きマスで取消。盤外にドラッグして解除","빈칸에서는 취소됩니다. 전장 밖으로 끌면 해제됩니다."],
+  "放開卸下": ["Release to unequip","松开卸下","離すと装備解除","놓아서 장착 해제"],
+  "放開卸下這件裝備 · Esc 取消": ["Release to unequip this item · Esc to cancel","松开卸下这件装备 · Esc 取消","離すとこの装備を解除・Esc で取消","놓으면 이 아이템 해제 · Esc로 취소"]
+}

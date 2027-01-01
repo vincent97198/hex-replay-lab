@@ -1,0 +1,23 @@
+#odds[hidden],#oddsDraw[hidden]{display:none}
+#odds{background:#101a25;border-bottom:1px solid var(--line)}
+#oddsRefresh{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;height:34px;padding:0 15px;white-space:nowrap;font-size:12px;line-height:1.25;color:#bdcde1;background:none;border:0;border-radius:0}
+#oddsRefresh:hover{background:#1a2838}
+#oddsRefresh:focus-visible{outline-offset:-2px}
+#oddsRefresh[data-state=running]::after{content:"";position:absolute;bottom:0;left:0;width:var(--progress);height:2px;background:var(--mint)}
+#oddsRefresh b{color:inherit;font:700 14px/1.2 Consolas,monospace}
+#oddsRefresh .oddsUpper{color:var(--coral)}
+#oddsRefresh .oddsLower{color:var(--mint)}
+#oddsDraw{color:#f3d492}
+#oddsProgress{font:12px Consolas,monospace;color:#a6b9ce}
+#oddsRefresh[data-state=error] #oddsProgress{color:#ffb29f}
+#oddsRefresh .oddsAgain{color:#a7d5ff;font-weight:600}
+@media(max-height:780px),(max-width:1020px){
+  #oddsRefresh{height:30px;padding-inline:9px;gap:4px}
+}
+@media(max-width:450px){
+  #oddsRefresh{padding-inline:6px;gap:3px;font-size:11px}
+  #oddsRefresh .oddsAgain{font-size:16px}
+  #oddsRefresh .oddsAgain span{display:none}
+  #oddsRefresh b{font-size:12px}
+  #oddsProgress{font-size:11px}
+}

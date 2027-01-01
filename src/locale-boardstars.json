@@ -1,0 +1,10 @@
+{
+  "搜尋角色": ["Search", "搜索英雄", "ユニット検索", "유닛 검색"],
+  "點 ★ 或滾輪調星 · 拖出移除": ["Click ★ or scroll · Drag off to remove","点 ★ 或滚轮调星 · 拖出移除","★かホイールで星を変更・外にドラッグで削除","★ 클릭 또는 휠로 성급 변경 · 밖으로 끌어 제거"],
+  "上方 1★ → 2★": ["Top 1★ → 2★","上方 1★ → 2★","上側 1★ → 2★","위 1★ → 2★"],
+  "下方 1★ → 2★": ["Bottom 1★ → 2★","下方 1★ → 2★","下側 1★ → 2★","아래 1★ → 2★"],
+  "將上方一星全部升至二星，保留三星": ["Upgrade all one-star units on top to two stars. Keep three-stars.","将上方一星全部升至二星，保留三星","上側の★1をすべて★2に変更。★3はそのまま","위쪽 1성 유닛만 모두 2성으로 올립니다. 3성은 유지됩니다."],
+  "將下方一星全部升至二星，保留三星": ["Upgrade all one-star units on bottom to two stars. Keep three-stars.","将下方一星全部升至二星，保留三星","下側の★1をすべて★2に変更。★3はそのまま","아래쪽 1성 유닛만 모두 2성으로 올립니다. 3성은 유지됩니다."],
+  "點星星循環切換，或在棋子上滾輪升降星。選取後也可按 1、2、3。": ["Click the star badge to cycle or scroll over a unit to change its stars. Press 1, 2 or 3 for the selected unit.","点星星循环切换，或在棋子上滚轮升降星。选中后也可按 1、2、3。","星をクリックして切替。ユニット上でホイールを回して上下。選択後は1、2、3キーも使用できます。","별을 눌러 순환하거나 유닛 위에서 휠을 돌려 성급을 조절하세요. 선택 후 1, 2, 3 키도 사용할 수 있습니다."],
+  "點棋子頭上的星星循環切換，或直接用滾輪升降星。下方的隊伍按鈕只把一星升為二星。角色庫可預選新增星級。拖出棋盤可移除角色或單件裝備。": ["Click a unit's star badge to cycle or scroll over it to change stars. The buttons below the board upgrade only one-star units to two stars. Set the starting rank for new units in the roster. Drag a unit or item off the board to remove it.","点棋子头上的星星循环切换，或直接用滚轮升降星。下方的队伍按钮只把一星升为二星。英雄库可预选新增星级。拖出棋盘可移除棋子或单件装备。","ユニットの星をクリックして切り替えるか、ホイールで星を調整します。盤面下のボタンは★1だけを★2にします。追加時の星は一覧で指定できます。ユニットやアイテムを盤外にドラッグすると削除できます。","유닛 위의 별을 눌러 순환하거나 휠로 성급을 조절하세요. 보드 아래의 팀 버튼은 1성만 2성으로 올립니다. 추가할 유닛의 성급은 목록에서 미리 선택할 수 있습니다. 유닛이나 아이템을 보드 밖으로 끌어 제거하세요."]
+}

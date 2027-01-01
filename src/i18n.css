@@ -1,0 +1,53 @@
+#language{margin-left:0;border-color:#40566a;color:#e2eefc;padding:6px 8px;font-size:13px;flex:none}
+header{gap:8px}
+header #help,header #guideOpen,header #teamConfig,header #import{margin-left:0}
+header #searchBtn{margin-left:auto}
+header button{white-space:nowrap}
+#policyNote{max-width:1380px;width:96%;margin:10px auto 0;padding:0 3px 14px;line-height:1.55;font-size:12px;color:#9aafc4}
+#policyNote strong{font-weight:600;color:#bccfe0;margin-right:6px}
+#policyNote details{display:inline-block;margin-left:12px;vertical-align:top}
+#policyNote summary{cursor:pointer;color:var(--ice)}
+#policyNote details[open]{display:block;padding:10px 0;margin-left:0}
+#policyNote p{margin:6px 0}
+#policyNote a{color:#afd7fe}
+#policyNote a:hover{text-decoration:underline}
+html:not([lang="zh-Hant"]) header h1{letter-spacing:0}
+html:not([lang^="zh"]) header button{padding-inline:8px;font-size:12px}
+html:not([lang^="zh"]) #trayGrid.heroes{grid-template-columns:repeat(4,minmax(0,1fr))}
+html:not([lang^="zh"]) #trayGrid button span{white-space:normal;word-break:normal;overflow-wrap:anywhere;font-size:11px;line-height:1.1;max-width:100%}
+html:not([lang^="zh"]) #trayGrid.items{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:not([lang^="zh"]) #record{flex-wrap:wrap}
+html:not([lang^="zh"]) #record .row{flex-wrap:wrap}
+html:not([lang^="zh"]) #record button{font-size:12px}
+html:not([lang^="zh"]) .editActions button{white-space:normal;line-height:1.2;font-size:12px}
+html:not([lang^="zh"]) nav{gap:7px;justify-content:space-between}
+html:not([lang^="zh"]) nav button{font-size:12px;padding-inline:1px;white-space:normal;line-height:1.25}
+html:not([lang^="zh"]) #arrangeBar button{font-size:11px;padding:5px}
+html:not([lang^="zh"]) #arrangeBar #placeHint{font-size:11px}
+html:not([lang^="zh"]) #status{font-size:12px;white-space:normal;padding:2px 6px}
+html:not([lang^="zh"]) #posMini button strong{font-size:9px}
+html:not([lang^="zh"]) #gear .worn{overflow-wrap:anywhere;font-size:11px}
+html:not([lang^="zh"]) #teamOptions .cfg-nav{flex-wrap:wrap;gap:8px}
+html:not([lang^="zh"]) #teamOptions .cfg-nav button{font-size:13px}
+@media(max-width:1190px){
+ header small{display:none}
+ header{gap:6px}
+ #language{font-size:12px;padding-inline:4px}
+}
+@media(max-width:1020px){
+ header{flex-wrap:wrap;height:auto;min-height:54px;padding-block:6px}
+ header h1{font-size:16px}
+ header button,#language,#stage{padding:5px;font-size:12px}
+ header>svg{width:21px}
+ #rollBar{column-gap:3px}
+}
+@media(max-width:720px){
+ #language{order:-1;margin-right:6px}
+ #policyNote details{margin:4px 0;display:block}
+ #emptyHint{font-size:12px}
+}
+@media(max-height:780px) and (min-width:1100px){
+ main{height:calc(100dvh - 88px);min-height:580px}
+ #policyNote{margin:4px auto 0;padding-bottom:2px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){button,#oddsRefresh::after{transition:none}}

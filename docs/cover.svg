@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 316" role="img" aria-labelledby="title desc">
+<title id="title">Hex Replay Lab</title><desc id="desc">A marker moves one hex across a stylized tactics board. Compare the same setup across 100 simulated fights.</desc>
+<defs>
+ <linearGradient id="bg" x2=".98" y2=".25"><stop stop-color="#0c1423"/><stop offset="1" stop-color="#12343d"/></linearGradient>
+ <pattern id="grid" width="84" height="146" patternUnits="userSpaceOnUse" x="12" y="14">
+   <path d="m42 1 39 22v45L42 90 3 68V23Zm42 73 39 22v45l-39 22-39-22V96ZM0 74l39 22v45L0 163l-39-22V96Zm0-146 39 22v45L0 17l-39-22v-45Z" stroke="#3f6470" fill="#173946" stroke-width="1.5"/>
+ </pattern>
+ <linearGradient id="veil"><stop offset=".5" stop-color="#0c1423"/><stop offset=".88" stop-color="#0c1423" stop-opacity="0"/></linearGradient>
+ <path id="hex" d="M0-43 37-21V21L0 43-37 21v-42Z"/>
+</defs>
+<rect width="1200" height="316" rx="20" fill="url(#bg)"/>
+<rect x="540" width="660" height="316" rx="20" fill="url(#grid)"/>
+<rect width="1200" height="316" rx="20" fill="url(#veil)"/>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+ <text x="64" y="70" font-size="16" font-weight="700" fill="#7bead4" letter-spacing="4">POST-GAME ANALYSIS</text>
+ <text x="60" y="152" font-size="74" font-weight="750" fill="#f4f8ff" letter-spacing="-2">Hex Replay Lab</text>
+ <text x="64" y="206" font-size="28" fill="#e2effb" font-weight="500">Move one hex. Replay 100 fights.</text>
+ <text x="65" y="265" font-size="18" fill="#a0bdce">Offline • Reproducible seeds • Five languages</text>
+</g>
+<g fill="#0f5451" stroke="#72f0d5" stroke-width="2.5">
+ <use href="#hex" x="810" y="206" fill="#102831" stroke-dasharray="5 6"/>
+ <use href="#hex" x="894" y="206"/><use href="#hex" x="978" y="206" opacity=".39"/>
+ <use href="#hex" x="1020" y="133" fill="#643e40" stroke="#ff9f83"/>
+ <use href="#hex" x="1104" y="133" fill="#643e40" stroke="#ff9f83" opacity=".5"/>
+</g>
+<circle cx="894" cy="206" r="12" fill="#83f7df"/><circle cx="1020" cy="133" r="12" fill="#ffa083"/>
+<path d="M810 206H869m-10-10 10 10-10 10" stroke="#c3fff1" fill="none" stroke-linecap="round" stroke-width="4"/>
+</svg>

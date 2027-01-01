@@ -1,0 +1,51 @@
+<dialog id="finder" aria-labelledby="finderTitle">
+  <div class="finderHeading">
+    <div><h2 id="finderTitle">搜尋站位</h2><small id="context"></small></div>
+    <button id="endSearch" type="button" aria-label="關閉站位搜尋" title="關閉（Esc）">×</button>
+  </div>
+  <div class="filters">
+    <label>調整隊伍<select id="optimTeam" aria-label="調整隊伍"><option value="0">上方</option><option value="1" selected>下方</option></select></label>
+    <label>搜尋方式<select id="depth" aria-label="搜尋方式">
+      <option value="quick">快速 · 複驗 160 組</option><option value="deep">深入 · 複驗 1,000 組</option>
+    </select></label>
+    <button id="runSearch" type="button">開始搜尋</button>
+  </div>
+  <div class="finderProgress" id="finderProgress">
+    <div><span id="finderStatus" role="status"></span><small id="finderTime"></small></div>
+    <progress id="advance" aria-label="搜尋進度" max="1" value="0" hidden></progress>
+  </div>
+  <div class="finderGrid">
+    <section class="finderMap">
+      <div class="finderMapHead">
+        <strong id="finderMapTitle">目前站位</strong>
+        <button id="finderCompare" type="button" hidden>看原站位</button>
+      </div>
+      <canvas id="preview" width="1080" height="568" aria-label="己方站位" aria-describedby="searchBase"></canvas>
+      <div id="searchBase"></div>
+      <div id="moveList" hidden></div>
+    </section>
+    <section id="currentRow">
+      <h3 id="finderApproach">快速搜尋</h3>
+      <p id="finderStrategy"></p>
+      <h3>怎麼比較？</h3>
+      <p id="finderHoldout"></p>
+    </section>
+    <section id="plan" hidden>
+      <div class="finderResultHead">
+        <strong id="finderKind"></strong>
+        <span id="finderVerdict"></span>
+      </div>
+      <div class="finderRates">
+        <div><small>原站位勝率</small><strong id="before"></strong></div>
+        <div><small>候選勝率</small><strong id="after"></strong></div>
+      </div>
+      <div class="finderDelta"><span>勝率差</span><b><strong id="delta"></strong> 百分點</b></div>
+      <p id="confidence"></p>
+      <p id="validate"></p>
+    </section>
+  </div>
+  <div class="finderFooter">
+    <small id="finderDetail">不會自動更動棋盤。</small>
+    <button type="button" id="usePlan" hidden>套用並回放</button>
+  </div>
+</dialog>

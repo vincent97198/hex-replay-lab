@@ -1,0 +1,7582 @@
+{
+  "Jhin": {
+    "en": "Jhin",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "4thShotDamageAP": 174,
+      "DamageReductionPerHit": 0.6,
+      "BaseAttackSpeed": 1.04,
+      "CaptivateDuration": 4,
+      "ViolinDamageAD": 210,
+      "MinDamagePercent": 0.4,
+      "ASToADRatio": 0.8,
+      "4thShotDamageAD": 2444,
+      "Num4thShotsToAscend": 1
+    },
+    "name": "燼",
+    "id": "jhin",
+    "cost": 4,
+    "role": "AttackSpecialist_Ammo",
+    "range": 5,
+    "mana": 4,
+    "maxMana": 4,
+    "armor": 44,
+    "mr": 44,
+    "as": 0.84,
+    "life": [
+      804,
+      1447.2,
+      2604.96
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "Classical",
+      "Encore"
+    ]
+  },
+  "Lucian": {
+    "en": "Lucian",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "ADDamage": 350,
+      "APDamage": 31,
+      "MinDashDistance": 1
+    },
+    "name": "路西恩",
+    "id": "lucian",
+    "cost": 2,
+    "role": "AttackCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 20,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.75,
+    "life": [
+      550,
+      990,
+      1782
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "Jazz",
+      "Hitmaker",
+      "Encore"
+    ]
+  },
+  "Mel": {
+    "en": "Mel",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "NumEnemies": 3,
+      "NumMissiles": 60,
+      "APDamage": 340,
+      "PercentDamageOnCurrentTarget": 0.7,
+      "RadianceStacksForNegativeDR": 3,
+      "NegativeDRForRadianceBundle": 0.05,
+      "AoeRangeAroundTarget": 10
+    },
+    "name": "梅爾",
+    "id": "mel",
+    "cost": 4,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.8,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "RnB",
+      "Arcanist"
+    ]
+  },
+  "Smeech": {
+    "en": "Smeech",
+    "shopCost": 7,
+    "fourth": {
+      "AutoAttackDamage": 236.25,
+      "BaseBeatReq": 15,
+      "ResourcePerSecond": 4,
+      "BeatGainMax": 10,
+      "BeatGainMin": 4,
+      "DamagePerBeat": 500,
+      "PassiveDuration": 4,
+      "MaxStrikes": 4,
+      "BaseDamagePerStrike": 3400,
+      "MinStrikes": 4,
+      "ShieldDuration": 10,
+      "ShieldAP": 40000,
+      "AoEDamageAD": 4000,
+      "SpecialEnemyDamage": 10000,
+      "SpecialDamageDuration": 1000000,
+      "SpecialDamageInterval": 0.3,
+      "EmblemTailoringAmount": 2
+    },
+    "name": "斯米奇",
+    "id": "smeech",
+    "cost": 5,
+    "role": "AttackSpecialist_Time",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 4,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.9,
+    "life": [
+      1300,
+      2340,
+      4212
+    ],
+    "damage": [
+      70,
+      105,
+      157.5
+    ],
+    "nativeTags": [
+      "Jazz",
+      "Slayer"
+    ]
+  },
+  "Vladimir": {
+    "en": "Vladimir",
+    "fourth": {
+      "AutoAttackDamage": 120,
+      "CaptivateDuration": 60,
+      "APDamage": 999,
+      "NumCastsForChandelier": 1,
+      "ShredPercent": 0.2,
+      "ChandelierDamage": 9999,
+      "DamageReductionPerHexFromCenter": 0.1,
+      "DamageMinimumPercent": 0.01,
+      "NumEnemiesMainCast": 3,
+      "PassiveOmnivamp": 1,
+      "3StarDamageAmpNerf": 0.2,
+      "CaptivateSpellDuration": 3
+    },
+    "name": "弗拉迪米爾",
+    "id": "vladimir",
+    "cost": 5,
+    "role": "MagicFighter",
+    "range": 2,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.75,
+    "life": [
+      1150,
+      2070,
+      3726
+    ],
+    "damage": [
+      40,
+      60,
+      90
+    ],
+    "nativeTags": [
+      "Classical",
+      "Arcanist"
+    ]
+  },
+  "Galio": {
+    "en": "Galio",
+    "fourth": {
+      "AutoAttackDamage": 168.75,
+      "ShieldAP": 700,
+      "Damage": 500,
+      "ShieldDuration": 4,
+      "StunDuration": 1,
+      "ShieldHPPercent": 0.1
+    },
+    "name": "加里歐",
+    "id": "galio",
+    "cost": 3,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 50,
+    "maxMana": 120,
+    "armor": 50,
+    "mr": 50,
+    "as": 0.65,
+    "life": [
+      1100,
+      1980,
+      3564
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "Jazz",
+      "Frontman"
+    ]
+  },
+  "KSante": {
+    "en": "KSante",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "APShield": 1000,
+      "StunDuration": 1.25,
+      "ADDamage": 615,
+      "ShieldDuration": 4,
+      "HeartsteelStan_ArmorMRPercentDamageOnAttack": 2.05,
+      "HeartsteelStan_ArmorMR": 25
+    },
+    "name": "卡桑帝",
+    "id": "ksante1",
+    "cost": 3,
+    "role": "AttackTank",
+    "range": 1,
+    "mana": 70,
+    "maxMana": 140,
+    "armor": 50,
+    "mr": 50,
+    "as": 0.65,
+    "life": [
+      1100,
+      1980,
+      3564
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "Heartsteel",
+      "Bodyguard"
+    ]
+  },
+  "Nasus": {
+    "en": "Nasus",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "HealAP": 0,
+      "CaptivateDuration": 0.55,
+      "FieldHexRange": 2,
+      "DamagePerSecondAP": 120,
+      "FieldTickRate": 0.5,
+      "FieldDuration": 5,
+      "HealPerSecondAP": 75,
+      "BonusPerCaptivated": 0,
+      "Durability": 0,
+      "SelfHPSAP": 335
+    },
+    "name": "納瑟斯",
+    "id": "nasus",
+    "cost": 2,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 25,
+    "maxMana": 75,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.6,
+    "life": [
+      950,
+      1710,
+      3078
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "Classical",
+      "Bodyguard"
+    ]
+  },
+  "Thresh": {
+    "en": "Thresh",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "CaptivateDuration": 12,
+      "APHeal": 2550,
+      "APHealthToSteal": 1700,
+      "DrainDuration": 3,
+      "TickRate": 0.25,
+      "NumEnemiesToDrain": 3,
+      "SearchHexRange": 2.8,
+      "CaptivateTimer": 6,
+      "Durability": 0.15
+    },
+    "name": "瑟雷西",
+    "id": "thresh",
+    "cost": 4,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 40,
+    "maxMana": 100,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.6,
+    "life": [
+      1200,
+      2160,
+      3888
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "Classical",
+      "Frontman"
+    ]
+  },
+  "Evelynn": {
+    "en": "Evelynn",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "DamageTarget": 980,
+      "PassiveDurability": 0.5,
+      "PassiveNumAllies": 3,
+      "DamageNonTarget": 385,
+      "SemiCircleHex": 1.5,
+      "MRPercentIgnore": 0.4,
+      "PassiveDuration": 15
+    },
+    "name": "伊芙琳",
+    "id": "evelynn",
+    "cost": 3,
+    "role": "MagicFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 50,
+    "mr": 50,
+    "as": 0.8,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "KDA",
+      "Renegade"
+    ]
+  },
+  "Kennen": {
+    "en": "Kennen",
+    "fourth": {
+      "Damage": 50,
+      "FlatDR": 7,
+      "RefreshDuration": 1,
+      "AutoAttackDamage": 135,
+      "NonAutoAttackCooldown": 0.98,
+      "APDR": 17
+    },
+    "name": "凱能",
+    "id": "kennen",
+    "cost": 1,
+    "role": "MagicTank_Manaless",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 0,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.65,
+    "life": [
+      700,
+      1260,
+      2268
+    ],
+    "damage": [
+      45,
+      67.5,
+      101.25
+    ],
+    "nativeTags": [
+      "TrueDamage",
+      "Bodyguard"
+    ]
+  },
+  "Ekko": {
+    "en": "Ekko",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "BaseHealAP": 250,
+      "RewindPercent": 0.3,
+      "RewindOverTime": 4,
+      "BaseDamageAP": 1150,
+      "DamageRewindPercent": 0,
+      "RewindTickRate": 0.25
+    },
+    "name": "艾克",
+    "id": "ekko",
+    "cost": 3,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 30,
+    "maxMana": 120,
+    "armor": 50,
+    "mr": 50,
+    "as": 0.65,
+    "life": [
+      1100,
+      1980,
+      3564
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "TrueDamage",
+      "Juggernaut",
+      "Prodigy"
+    ]
+  },
+  "Gragas": {
+    "en": "Gragas",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "Duration": 5,
+      "MaxHealthRegen": 0.02,
+      "KDAIncrease": 0.12,
+      "PercentHPMagicDamage": 0.06,
+      "HealAP": 75,
+      "DamageAP": 170,
+      "HealTickRate": 0.25
+    },
+    "name": "古拉格斯",
+    "id": "gragas",
+    "cost": 2,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 30,
+    "maxMana": 80,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.55,
+    "life": [
+      950,
+      1710,
+      3078
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "KDA",
+      "Juggernaut"
+    ]
+  },
+  "Qiyana": {
+    "en": "Qiyana",
+    "fourth": {
+      "AutoAttackDamage": 135,
+      "GreenHealPercent": 0.2,
+      "BlueManaRefund": 10,
+      "GoldAmount": 1,
+      "RedBonusDamagePercent": 0.2,
+      "DamageAD": 810,
+      "DamageAP": 115,
+      "SecondaryDamagePercent": 0.5,
+      "RedWeight": 1,
+      "GreenWeight": 1,
+      "BlueWeight": 1,
+      "GoldChanceIndependent": 0.2,
+      "TimeRingChange": 1.5,
+      "WaveNumHexesBehindTarget": 2
+    },
+    "name": "姬亞娜",
+    "id": "qiyana",
+    "cost": 2,
+    "role": "AttackFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.8,
+    "life": [
+      750,
+      1350,
+      2430
+    ],
+    "damage": [
+      45,
+      67.5,
+      101.25
+    ],
+    "nativeTags": [
+      "TrueDamage",
+      "Renegade"
+    ]
+  },
+  "Samira": {
+    "en": "Samira",
+    "fourth": {
+      "AutoAttackDamage": 126,
+      "NumBullets": 10,
+      "DamageAP": 15,
+      "DamageAD": 119,
+      "CaptivateDuration": 7
+    },
+    "name": "煞蜜拉",
+    "id": "samira",
+    "cost": 2,
+    "role": "AttackCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 55,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.75,
+    "life": [
+      550,
+      990,
+      1782
+    ],
+    "damage": [
+      42,
+      63,
+      94.5
+    ],
+    "nativeTags": [
+      "Classical",
+      "Renegade",
+      "Trickshot"
+    ]
+  },
+  "Aurora": {
+    "en": "Aurora",
+    "fourth": {
+      "AutoAttackDamage": 151.875,
+      "PrimaryDamageAP": 3400,
+      "AOEDamageAP": 840,
+      "MaximumHexMove": 10,
+      "MinimumHexMove": 0
+    },
+    "name": "歐羅拉",
+    "id": "aurora",
+    "cost": 4,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 60,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.75,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      35,
+      67.5,
+      101.25
+    ],
+    "nativeTags": [
+      "IonicSpark",
+      "Renegade"
+    ]
+  },
+  "Jinx": {
+    "en": "Jinx",
+    "fourth": {
+      "AutoAttackDamage": 166.5,
+      "BaseMissiles": 16,
+      "DamagePerMissileAP": 50,
+      "DamagePerMissileAD": 640,
+      "PercentMissilesOnCurrentTarget": 0.75,
+      "NumMissilesPerSimulatedAuto": 5,
+      "BonusASPerBonusMissile": 0.35,
+      "PercentMissilesOnNHexWithinTarget": 0.15,
+      "PercentMissilesEveryoneElse": 0.1,
+      "NHex": 2
+    },
+    "name": "吉茵珂絲",
+    "id": "jinx",
+    "cost": 4,
+    "role": "AttackMarksman",
+    "range": 4,
+    "mana": 30,
+    "maxMana": 90,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.8,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      55,
+      83.25,
+      124.875
+    ],
+    "nativeTags": [
+      "IonicSpark",
+      "Hitmaker"
+    ],
+    "model": "guest",
+    "ability": {
+      "AutoAttackDamage": [
+        55,
+        83.25,
+        124.875
+      ],
+      "BaseMissiles": [
+        16,
+        16,
+        16
+      ],
+      "DamagePerMissileAP": [
+        6,
+        9,
+        30
+      ],
+      "DamagePerMissileAD": [
+        45,
+        68,
+        350
+      ],
+      "PercentMissilesOnCurrentTarget": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "NumMissilesPerSimulatedAuto": [
+        5,
+        5,
+        5
+      ],
+      "BonusASPerBonusMissile": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "PercentMissilesOnNHexWithinTarget": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "PercentMissilesEveryoneElse": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "NHex": [
+        2,
+        2,
+        2
+      ]
+    },
+    "release": 7,
+    "projectile": 2750,
+    "lock": 68
+  },
+  "Vi": {
+    "en": "Vi",
+    "fourth": {
+      "AutoAttackDamage": 240,
+      "ShieldAmountAP": 625,
+      "ADDamageOnTarget": 1000,
+      "ShieldDuration": 2,
+      "NumBonusAlliesForShield": 10,
+      "BoardSlamsTotal": 40,
+      "ADDamageOnOtherUnits": 680,
+      "EDMUpgradeHealPercent": 0.15,
+      "EDMExtraSlams": 1,
+      "NumStrikesForSimulatedAuto": 2,
+      "AllyShieldPercentAP": 315
+    },
+    "name": "菲艾",
+    "id": "vi",
+    "cost": 5,
+    "role": "AttackFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 50,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.9,
+    "life": [
+      1200,
+      2160,
+      3888
+    ],
+    "damage": [
+      80,
+      120,
+      180
+    ],
+    "nativeTags": [
+      "EDM",
+      "Juggernaut"
+    ],
+    "model": "guest",
+    "ability": {
+      "AutoAttackDamage": [
+        80,
+        120,
+        180
+      ],
+      "ShieldAmountAP": [
+        300,
+        400,
+        2500
+      ],
+      "ADDamageOnTarget": [
+        130,
+        200,
+        8000
+      ],
+      "ShieldDuration": [
+        2,
+        2,
+        2
+      ],
+      "NumBonusAlliesForShield": [
+        2,
+        2,
+        10
+      ],
+      "BoardSlamsTotal": [
+        5,
+        5,
+        40
+      ],
+      "ADDamageOnOtherUnits": [
+        35,
+        55,
+        500
+      ],
+      "EDMUpgradeHealPercent": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "EDMExtraSlams": [
+        1,
+        1,
+        1
+      ],
+      "NumStrikesForSimulatedAuto": [
+        2,
+        2,
+        2
+      ],
+      "AllyShieldPercentAP": [
+        125,
+        165,
+        215
+      ]
+    },
+    "release": 8,
+    "projectile": null,
+    "lock": 60
+  },
+  "Shyvana": {
+    "en": "Shyvana",
+    "fourth": {
+      "AutoAttackDamage": 185.625,
+      "DragonHealth": 2000,
+      "ShieldAP": 1200,
+      "ShieldHPPercent": 0.1,
+      "ShieldDuration": 4,
+      "DragonAttackSpeed": 1.5,
+      "TransformHealthThreshold": 0.7,
+      "DamageAP": 1800,
+      "NumAttacksDragon": 3
+    },
+    "name": "希瓦娜",
+    "id": "shyvana",
+    "cost": 4,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 40,
+    "maxMana": 100,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.65,
+    "life": [
+      1000,
+      1800,
+      3240
+    ],
+    "damage": [
+      55,
+      82.5,
+      123.75
+    ],
+    "nativeTags": [
+      "IonicSpark",
+      "Frontman"
+    ],
+    "model": "guest",
+    "ability": {
+      "AutoAttackDamage": [
+        55,
+        82.5,
+        123.75
+      ],
+      "DragonHealth": [
+        250,
+        450,
+        2000
+      ],
+      "ShieldAP": [
+        350,
+        400,
+        1000
+      ],
+      "ShieldHPPercent": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "ShieldDuration": [
+        4,
+        4,
+        4
+      ],
+      "DragonAttackSpeed": [
+        1.5,
+        1.5,
+        2.5
+      ],
+      "TransformHealthThreshold": [
+        0.7,
+        0.7,
+        0.95
+      ],
+      "DamageAP": [
+        100,
+        150,
+        3000
+      ],
+      "NumAttacksDragon": [
+        3,
+        3,
+        3
+      ]
+    },
+    "release": 10,
+    "projectile": null,
+    "lock": 1
+  },
+  "Ahri": {
+    "en": "Ahri",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "APDamage": 680,
+      "HexRangeAroundTarget": 2,
+      "APDamage_Secondary": 2720,
+      "FoxFiresPerCast": 2,
+      "BaseFoxFires": 6,
+      "APAtMaxFire": 0,
+      "MaxFoxFires": 14
+    },
+    "name": "阿璃",
+    "id": "ahri",
+    "cost": 4,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 30,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.8,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "KDA",
+      "Choreographer"
+    ],
+    "model": "guest",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "APDamage": [
+        27,
+        40,
+        400
+      ],
+      "HexRangeAroundTarget": [
+        2,
+        2,
+        2
+      ],
+      "APDamage_Secondary": [
+        235,
+        350,
+        2000
+      ],
+      "FoxFiresPerCast": [
+        2,
+        2,
+        4
+      ],
+      "BaseFoxFires": [
+        6,
+        6,
+        6
+      ],
+      "APAtMaxFire": [
+        0,
+        0,
+        0
+      ],
+      "MaxFoxFires": [
+        14,
+        14,
+        14
+      ]
+    },
+    "release": 9,
+    "projectile": 1750,
+    "lock": 30
+  },
+  "Lux": {
+    "en": "Lux",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "NumSecondaryTargets": 1,
+      "PrimaryDamageAP": 1150,
+      "SecondaryDamageAP": 610,
+      "ManaRefundOnKill": 8
+    },
+    "name": "拉克絲",
+    "id": "lux",
+    "cost": 2,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.75,
+    "life": [
+      550,
+      990,
+      1782
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "IonicSpark",
+      "Prodigy"
+    ],
+    "model": "guest",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "NumSecondaryTargets": [
+        1,
+        1,
+        1
+      ],
+      "PrimaryDamageAP": [
+        300,
+        450,
+        675
+      ],
+      "SecondaryDamageAP": [
+        160,
+        240,
+        360
+      ],
+      "ManaRefundOnKill": [
+        8,
+        8,
+        8
+      ]
+    },
+    "release": 10,
+    "projectile": 1600,
+    "lock": 32
+  },
+  "Kaisa": {
+    "en": "Kaisa",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "HexSearchRangeAroundCurrentTarget": 2,
+      "NumAttacksForMissiles": 3,
+      "NumMissiles": 3,
+      "ADDamage": 135,
+      "APDamage": 25,
+      "ASOnCast": 0.15,
+      "ASDuration": 60,
+      "MaxSecondaryTargets": 2,
+      "PercentMissilesOnCurrentTarget": 0.5
+    },
+    "name": "凱莎",
+    "id": "kaisa",
+    "cost": 3,
+    "role": "AttackMarksman",
+    "range": 5,
+    "mana": 0,
+    "maxMana": 30,
+    "armor": 35,
+    "mr": 35,
+    "as": 0.75,
+    "life": [
+      650,
+      1170,
+      2106
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "KDA",
+      "Trickshot"
+    ],
+    "model": "guest",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "HexSearchRangeAroundCurrentTarget": [
+        2,
+        2,
+        2
+      ],
+      "NumAttacksForMissiles": [
+        3,
+        3,
+        3
+      ],
+      "NumMissiles": [
+        3,
+        3,
+        3
+      ],
+      "ADDamage": [
+        35,
+        53,
+        85
+      ],
+      "APDamage": [
+        6,
+        9,
+        15
+      ],
+      "ASOnCast": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "ASDuration": [
+        60,
+        60,
+        60
+      ],
+      "MaxSecondaryTargets": [
+        2,
+        2,
+        2
+      ],
+      "PercentMissilesOnCurrentTarget": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "release": 4,
+    "projectile": 2000,
+    "lock": 1
+  },
+  "Lillia": {
+    "en": "Lillia",
+    "fourth": {
+      "HealAmount": 800,
+      "Damage": 460,
+      "WeakenDuration": 5,
+      "WeakenPercent": 10,
+      "AutoAttackDamage": 135
+    },
+    "name": "莉莉亞",
+    "id": "lillia",
+    "cost": 1,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 40,
+    "maxMana": 100,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.6,
+    "life": [
+      700,
+      1260,
+      2268
+    ],
+    "damage": [
+      45,
+      67.5,
+      101.25
+    ],
+    "nativeTags": [
+      "KDA",
+      "Bodyguard"
+    ],
+    "model": "guest",
+    "ability": {
+      "HealAmount": [
+        330,
+        400,
+        600
+      ],
+      "Damage": [
+        120,
+        180,
+        270
+      ],
+      "WeakenDuration": [
+        5,
+        5,
+        5
+      ],
+      "WeakenPercent": [
+        10,
+        10,
+        10
+      ],
+      "AutoAttackDamage": [
+        45,
+        67.5,
+        101.25
+      ]
+    },
+    "release": 8,
+    "projectile": null,
+    "lock": 42
+  },
+  "Ezreal": {
+    "en": "Ezreal",
+    "fourth": {
+      "AutoAttackDamage": 120,
+      "ADDamage": 785,
+      "APDamage": 120,
+      "AoEPercentDamage": 0.33,
+      "HeartsteelStan_PercentIncreasedAbilityDamage": 0.25
+    },
+    "name": "伊澤瑞爾",
+    "id": "ezreal",
+    "cost": 2,
+    "role": "AttackCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 35,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.75,
+    "life": [
+      550,
+      990,
+      1782
+    ],
+    "damage": [
+      40,
+      60,
+      90
+    ],
+    "nativeTags": [
+      "Heartsteel",
+      "Encore"
+    ],
+    "model": "guest",
+    "ability": {
+      "AutoAttackDamage": [
+        40,
+        60,
+        90
+      ],
+      "ADDamage": [
+        200,
+        300,
+        460
+      ],
+      "APDamage": [
+        30,
+        45,
+        70
+      ],
+      "AoEPercentDamage": [
+        0.33,
+        0.33,
+        0.33
+      ],
+      "HeartsteelStan_PercentIncreasedAbilityDamage": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "release": 10,
+    "projectile": 2000,
+    "lock": 36
+  },
+  "Yone": {
+    "en": "Yone",
+    "fourth": {
+      "AutoAttackDamage": 175,
+      "NumSpirits": 30,
+      "PrimaryDamage": 595,
+      "TanksBonusDamage": 0,
+      "NumBonusEnemies": 2,
+      "AOERangeAroundCurrentTarget": 4,
+      "PercentStrikesOnTarget": 0.5,
+      "SecondaryDamage": 1500,
+      "HeartsteelStan_ExtraClones": 2,
+      "HeartsteelStan_ArmorIgnore": 0.25
+    },
+    "name": "犽凝",
+    "id": "yone",
+    "cost": 4,
+    "role": "AttackFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 50,
+    "armor": 70,
+    "mr": 70,
+    "as": 0.85,
+    "life": [
+      1150,
+      2070,
+      3726
+    ],
+    "damage": [
+      58,
+      87,
+      130.5
+    ],
+    "nativeTags": [
+      "Heartsteel",
+      "Slayer"
+    ],
+    "model": "guest",
+    "ability": {
+      "AutoAttackDamage": [
+        58,
+        87,
+        130.5
+      ],
+      "NumSpirits": [
+        10,
+        10,
+        30
+      ],
+      "PrimaryDamage": [
+        42,
+        63,
+        350
+      ],
+      "TanksBonusDamage": [
+        0,
+        0,
+        0
+      ],
+      "NumBonusEnemies": [
+        2,
+        2,
+        2
+      ],
+      "AOERangeAroundCurrentTarget": [
+        2,
+        2,
+        4
+      ],
+      "PercentStrikesOnTarget": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "SecondaryDamage": [
+        235,
+        350,
+        1500
+      ],
+      "HeartsteelStan_ExtraClones": [
+        2,
+        2,
+        2
+      ],
+      "HeartsteelStan_ArmorIgnore": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "release": 8,
+    "projectile": null,
+    "lock": 45
+  },
+  "Braum": {
+    "en": "Braum",
+    "fourth": {
+      "AutoAttackDamage": 185.625,
+      "ShieldHPPercent": 0.1,
+      "ShieldAP": 500,
+      "ShieldDuration": 4,
+      "DamageAP": 510,
+      "StunDuration": 1.5
+    },
+    "name": "布郎姆",
+    "id": "braum",
+    "cost": 3,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 75,
+    "maxMana": 135,
+    "armor": 50,
+    "mr": 50,
+    "as": 0.6,
+    "life": [
+      1100,
+      1980,
+      3564
+    ],
+    "damage": [
+      55,
+      82.5,
+      123.75
+    ],
+    "nativeTags": [
+      "Illbeats",
+      "Juggernaut"
+    ],
+    "model": "guest",
+    "ability": {
+      "AutoAttackDamage": [
+        55,
+        82.5,
+        123.75
+      ],
+      "ShieldHPPercent": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "ShieldAP": [
+        275,
+        325,
+        375
+      ],
+      "ShieldDuration": [
+        4,
+        4,
+        4
+      ],
+      "DamageAP": [
+        120,
+        180,
+        300
+      ],
+      "StunDuration": [
+        1,
+        1,
+        1
+      ]
+    },
+    "release": 11,
+    "projectile": null,
+    "lock": 30
+  },
+  "Katarina": {
+    "en": "Katarina",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "AoEDamageAp": 485,
+      "CaptivateDuration": 8,
+      "AoERadius": 1,
+      "TargetDamageAP": 1040
+    },
+    "name": "卡特蓮娜",
+    "id": "katarina",
+    "cost": 1,
+    "role": "MagicFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 35,
+    "mr": 35,
+    "as": 0.75,
+    "life": [
+      650,
+      1170,
+      2106
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "Classical",
+      "Slayer"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "AoEDamageAp": [
+        120,
+        180,
+        285
+      ],
+      "CaptivateDuration": [
+        8,
+        8,
+        8
+      ],
+      "AoERadius": [
+        1,
+        1,
+        1
+      ],
+      "TargetDamageAP": [
+        240,
+        360,
+        610
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 40
+  },
+  "Kayn": {
+    "en": "Kayn",
+    "fourth": {
+      "AutoAttackDamage": 126,
+      "SpellMagicDamage": 75,
+      "SpellPhysicalDamage": 410,
+      "SpellWidth": 100,
+      "SpellLength": 429,
+      "SpellHexLength": 2,
+      "ExtraDashRangeAboveAttackRange": 1,
+      "HeartsteelStan_PercentHealthTrigger": 0.7,
+      "HeartsteelStan_MagicDamagePostTransform": 0.35
+    },
+    "name": "慨影",
+    "id": "kayn",
+    "cost": 1,
+    "role": "AttackFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 30,
+    "armor": 35,
+    "mr": 35,
+    "as": 0.75,
+    "life": [
+      650,
+      1170,
+      2106
+    ],
+    "damage": [
+      42,
+      63,
+      94.5
+    ],
+    "nativeTags": [
+      "Heartsteel",
+      "Slayer"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        42,
+        63,
+        94.5
+      ],
+      "SpellMagicDamage": [
+        15,
+        25,
+        45
+      ],
+      "SpellPhysicalDamage": [
+        105,
+        160,
+        240
+      ],
+      "SpellWidth": [
+        100,
+        100,
+        100
+      ],
+      "SpellLength": [
+        429,
+        429,
+        429
+      ],
+      "SpellHexLength": [
+        2,
+        2,
+        2
+      ],
+      "ExtraDashRangeAboveAttackRange": [
+        1,
+        1,
+        1
+      ],
+      "HeartsteelStan_PercentHealthTrigger": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "HeartsteelStan_MagicDamagePostTransform": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    "release": 10,
+    "projectile": null,
+    "lock": 23
+  },
+  "Neeko": {
+    "en": "Neeko",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "APGain": 0.01,
+      "DamageAP": 285,
+      "NumProjectiles": 3,
+      "KillBuffer": 0.2
+    },
+    "name": "妮可",
+    "id": "neeko",
+    "cost": 1,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 25,
+    "mr": 25,
+    "as": 0.7,
+    "life": [
+      500,
+      900,
+      1620
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "KDA",
+      "Encore",
+      "Prodigy"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "APGain": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "DamageAP": [
+        74,
+        110,
+        165
+      ],
+      "NumProjectiles": [
+        3,
+        3,
+        3
+      ],
+      "KillBuffer": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "release": 13,
+    "projectile": 2000,
+    "lock": 25
+  },
+  "Varus": {
+    "en": "Varus",
+    "fourth": {
+      "AutoAttackDamage": 135,
+      "DamageAD": 1000,
+      "SlowLevel": 20,
+      "DamageAP": 115,
+      "AOEDamagePercent": 0.5,
+      "SlowDuration": 4,
+      "AOEHexRange": 1
+    },
+    "name": "法洛士",
+    "id": "varus",
+    "cost": 1,
+    "role": "AttackCaster",
+    "range": 4,
+    "mana": 30,
+    "maxMana": 65,
+    "armor": 25,
+    "mr": 25,
+    "as": 0.7,
+    "life": [
+      500,
+      900,
+      1620
+    ],
+    "damage": [
+      35,
+      67.5,
+      101.25
+    ],
+    "nativeTags": [
+      "Rock",
+      "Encore"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        35,
+        67.5,
+        101.25
+      ],
+      "DamageAD": [
+        245,
+        370,
+        590
+      ],
+      "SlowLevel": [
+        20,
+        20,
+        20
+      ],
+      "DamageAP": [
+        30,
+        45,
+        70
+      ],
+      "AOEDamagePercent": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "SlowDuration": [
+        4,
+        4,
+        4
+      ],
+      "AOEHexRange": [
+        1,
+        1,
+        1
+      ]
+    },
+    "release": 13,
+    "projectile": 2000,
+    "lock": 31
+  },
+  "Yunara": {
+    "en": "Yunara",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "APDamage": 12,
+      "NumOrbsToAdd": 1,
+      "ADDamage": 56
+    },
+    "name": "尤娜拉",
+    "id": "yunara",
+    "cost": 1,
+    "role": "AttackMarksman",
+    "range": 4,
+    "mana": 50,
+    "maxMana": 80,
+    "armor": 25,
+    "mr": 25,
+    "as": 0.7,
+    "life": [
+      500,
+      900,
+      1620
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "IonicSpark",
+      "Swiftstriker"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "APDamage": [
+        3,
+        5,
+        7
+      ],
+      "NumOrbsToAdd": [
+        1,
+        1,
+        1
+      ],
+      "ADDamage": [
+        14,
+        21,
+        33
+      ]
+    },
+    "release": 8,
+    "projectile": 2000,
+    "lock": 1
+  },
+  "Ziggs": {
+    "en": "Ziggs",
+    "fourth": {
+      "AutoAttackDamage": 30,
+      "InitialDamage": 600,
+      "AADamageAP": 143,
+      "SecondaryDamageAP": 275
+    },
+    "name": "希格斯",
+    "id": "ziggs",
+    "cost": 1,
+    "role": "MagicMarksman",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 50,
+    "armor": 25,
+    "mr": 25,
+    "as": 0.7,
+    "life": [
+      500,
+      900,
+      1620
+    ],
+    "damage": [
+      10,
+      15,
+      22.5
+    ],
+    "nativeTags": [
+      "Hyperpop",
+      "Arcanist",
+      "Swiftstriker"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        10,
+        15,
+        22.5
+      ],
+      "InitialDamage": [
+        155,
+        235,
+        355
+      ],
+      "AADamageAP": [
+        33,
+        50,
+        75
+      ],
+      "SecondaryDamageAP": [
+        70,
+        105,
+        160
+      ]
+    },
+    "release": 17,
+    "projectile": 1500,
+    "lock": 25
+  },
+  "Ashe": {
+    "en": "Ashe",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "SpellASBase": 0.3,
+      "NumFlurryAttacks": 6,
+      "ArrowsPerFlurry": 3,
+      "ArrowDamageAD": 135,
+      "SpellASAP": 0.2,
+      "OnHitEffectivenessPerFlurryArrow": 0.45
+    },
+    "name": "艾希",
+    "id": "ashe",
+    "cost": 2,
+    "role": "AttackMarksman",
+    "range": 5,
+    "mana": 20,
+    "maxMana": 60,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.75,
+    "life": [
+      550,
+      990,
+      1782
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "BeachPop",
+      "Swiftstriker"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "SpellASBase": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "NumFlurryAttacks": [
+        6,
+        6,
+        6
+      ],
+      "ArrowsPerFlurry": [
+        3,
+        3,
+        3
+      ],
+      "ArrowDamageAD": [
+        35,
+        53,
+        80
+      ],
+      "SpellASAP": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "OnHitEffectivenessPerFlurryArrow": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "release": 9,
+    "projectile": 2500,
+    "lock": 11
+  },
+  "Jax": {
+    "en": "Jax",
+    "fourth": {
+      "AutoAttackDamage": 45,
+      "PercentHeal": 0.2,
+      "EDM_AttackSpeed": 0.08,
+      "EDM_NumBeams": 2,
+      "EDM_APDamage": 200,
+      "EDM_DamageReductionPerEnemyHit": 0.4,
+      "APDamage": 816,
+      "ASonCast": 0.3,
+      "ASDuration": 60
+    },
+    "name": "賈克斯",
+    "id": "jax",
+    "cost": 2,
+    "role": "MagicFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 30,
+    "armor": 50,
+    "mr": 50,
+    "as": 0.75,
+    "life": [
+      750,
+      1350,
+      2430
+    ],
+    "damage": [
+      15,
+      22.5,
+      33.75
+    ],
+    "nativeTags": [
+      "EDM",
+      "Bodyguard",
+      "Swiftstriker"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        15,
+        22.5,
+        33.75
+      ],
+      "PercentHeal": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "EDM_AttackSpeed": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "EDM_NumBeams": [
+        2,
+        2,
+        2
+      ],
+      "EDM_APDamage": [
+        42,
+        63,
+        100
+      ],
+      "EDM_DamageReductionPerEnemyHit": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "APDamage": [
+        190,
+        285,
+        450
+      ],
+      "ASonCast": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "ASDuration": [
+        60,
+        60,
+        60
+      ]
+    },
+    "release": 10,
+    "projectile": null,
+    "lock": 18
+  },
+  "Karthus": {
+    "en": "Karthus",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "APDamage": 1700,
+      "PercentDamageOfPreviousCast": 0.7
+    },
+    "name": "卡爾瑟斯",
+    "id": "karthus",
+    "cost": 2,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 10,
+    "maxMana": 50,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.75,
+    "life": [
+      550,
+      990,
+      1782
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "Pentakill",
+      "Arcanist"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "APDamage": [
+        440,
+        660,
+        1000
+      ],
+      "PercentDamageOfPreviousCast": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "release": 14,
+    "projectile": 1200,
+    "lock": 1
+  },
+  "Tristana": {
+    "en": "Tristana",
+    "fourth": {
+      "AutoAttackDamage": 135,
+      "ADDamage": 530,
+      "APDamage": 50,
+      "FinalShotPercentOfNormalShot": 2
+    },
+    "name": "崔絲塔娜",
+    "id": "tristana",
+    "cost": 2,
+    "role": "AttackCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 55,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.75,
+    "life": [
+      550,
+      990,
+      1782
+    ],
+    "damage": [
+      45,
+      67.5,
+      101.25
+    ],
+    "nativeTags": [
+      "Hyperpop",
+      "Hitmaker"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        45,
+        67.5,
+        101.25
+      ],
+      "ADDamage": [
+        140,
+        210,
+        315
+      ],
+      "APDamage": [
+        15,
+        20,
+        30
+      ],
+      "FinalShotPercentOfNormalShot": [
+        2,
+        2,
+        2
+      ]
+    },
+    "release": 7,
+    "projectile": 2250,
+    "lock": 38
+  },
+  "Alune": {
+    "en": "Alune",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "Damage": 3825,
+      "HexRadius": 2,
+      "MinimumDamage": 0.2,
+      "HeartsteelStan_NumMissiles": 5,
+      "HeartsteelStan_APDamage": 122,
+      "AOESplitDamage": 4250,
+      "OverkillNumTargets": 2
+    },
+    "name": "亞盧妮",
+    "id": "alune",
+    "cost": 4,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 20,
+    "maxMana": 65,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.75,
+    "life": [
+      800,
+      1440,
+      2592
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "Heartsteel",
+      "Manager",
+      "Prodigy"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "Damage": [
+        315,
+        475,
+        2250
+      ],
+      "HexRadius": [
+        2,
+        2,
+        2
+      ],
+      "MinimumDamage": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "HeartsteelStan_NumMissiles": [
+        5,
+        5,
+        5
+      ],
+      "HeartsteelStan_APDamage": [
+        35,
+        52,
+        72
+      ],
+      "AOESplitDamage": [
+        340,
+        510,
+        2750
+      ],
+      "OverkillNumTargets": [
+        2,
+        2,
+        2
+      ]
+    },
+    "release": 11,
+    "projectile": 1750,
+    "lock": 40
+  },
+  "Bard": {
+    "en": "Bard",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "Meeps Damage": 1175,
+      "ManaPerAttack": 35,
+      "MaxMeeps": 9999,
+      "FalloffPerUnit": 0.3,
+      "MeepXP": 1,
+      "MinimumDamagePercent": 0.25
+    },
+    "name": "巴德",
+    "id": "bard",
+    "cost": 3,
+    "role": "MagicMarksman",
+    "range": 4,
+    "mana": 20,
+    "maxMana": 80,
+    "armor": 35,
+    "mr": 35,
+    "as": 0.75,
+    "life": [
+      650,
+      1170,
+      2106
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "Jazz",
+      "Swiftstriker"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "Meeps Damage": [
+        265,
+        400,
+        690
+      ],
+      "ManaPerAttack": [
+        2,
+        7,
+        20
+      ],
+      "MaxMeeps": [
+        9999,
+        9999,
+        9999
+      ],
+      "FalloffPerUnit": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "MeepXP": [
+        1,
+        1,
+        1
+      ],
+      "MinimumDamagePercent": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "release": 9,
+    "projectile": 2000,
+    "lock": 33
+  },
+  "Senna": {
+    "en": "Senna",
+    "fourth": {
+      "AutoAttackDamage": 185.625,
+      "SpellAD": 765,
+      "BonusDA": 0.08,
+      "SpellAP": 100,
+      "Duration": 10,
+      "AOERange": 1,
+      "MarkerPercentOfSpellAD": 1.5
+    },
+    "name": "姍娜",
+    "id": "senna",
+    "cost": 3,
+    "role": "AttackCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 20,
+    "armor": 35,
+    "mr": 35,
+    "as": 0.75,
+    "life": [
+      650,
+      1170,
+      2106
+    ],
+    "damage": [
+      55,
+      82.5,
+      123.75
+    ],
+    "nativeTags": [
+      "TrueDamage",
+      "Hitmaker"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        55,
+        82.5,
+        123.75
+      ],
+      "SpellAD": [
+        175,
+        265,
+        450
+      ],
+      "BonusDA": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "SpellAP": [
+        25,
+        35,
+        60
+      ],
+      "Duration": [
+        10,
+        10,
+        10
+      ],
+      "AOERange": [
+        1,
+        1,
+        1
+      ],
+      "MarkerPercentOfSpellAD": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    },
+    "release": 16,
+    "projectile": 4000,
+    "lock": 37
+  },
+  "Syndra": {
+    "en": "Syndra",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "SecondaryDamageAP": 450,
+      "ShredPercent": 20,
+      "PrimaryDamageAP": 1445,
+      "ShredDuration": 0,
+      "StartingBounceAngle": 120,
+      "SearchAngleIncreasePerCheck": 30
+    },
+    "name": "星朵拉",
+    "id": "syndra",
+    "cost": 3,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 30,
+    "armor": 35,
+    "mr": 35,
+    "as": 0.75,
+    "life": [
+      650,
+      1170,
+      2106
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "BeachPop",
+      "Choreographer"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "SecondaryDamageAP": [
+        110,
+        165,
+        265
+      ],
+      "ShredPercent": [
+        20,
+        20,
+        20
+      ],
+      "PrimaryDamageAP": [
+        350,
+        525,
+        850
+      ],
+      "ShredDuration": [
+        0,
+        0,
+        0
+      ],
+      "StartingBounceAngle": [
+        120,
+        120,
+        120
+      ],
+      "SearchAngleIncreasePerCheck": [
+        30,
+        30,
+        30
+      ]
+    },
+    "release": 4,
+    "projectile": 1800,
+    "lock": 61
+  },
+  "Viego": {
+    "en": "Viego",
+    "fourth": {
+      "AutoAttackDamage": 185.625,
+      "KillsToGainSword": 8,
+      "SwordPerStack": 1,
+      "NumBaseSwords": 10,
+      "DamagePerSwordAD": 107,
+      "DamagePerSwordAP": 13
+    },
+    "name": "維爾戈",
+    "id": "viego",
+    "cost": 3,
+    "role": "AttackFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 55,
+    "mr": 55,
+    "as": 0.8,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      55,
+      82.5,
+      123.75
+    ],
+    "nativeTags": [
+      "Pentakill",
+      "Choreographer",
+      "Slayer"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        55,
+        82.5,
+        123.75
+      ],
+      "KillsToGainSword": [
+        8,
+        8,
+        8
+      ],
+      "SwordPerStack": [
+        1,
+        1,
+        1
+      ],
+      "NumBaseSwords": [
+        10,
+        10,
+        10
+      ],
+      "DamagePerSwordAD": [
+        26,
+        40,
+        63
+      ],
+      "DamagePerSwordAP": [
+        3,
+        5,
+        7
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 56
+  },
+  "Kayle": {
+    "en": "Kayle",
+    "fourth": {
+      "AutoAttackDamage": 30,
+      "APDamage": 380,
+      "AscensionTwoWavePercent": 0,
+      "SwordAPDamage": 800,
+      "FirstAscensionEveryXAttacks": 999,
+      "SecondAscensionEveryXAttacks": 999,
+      "ThirdAscensionEveryXAttacks": 999,
+      "ExtraCastsExtraSwords": 0,
+      "AOEHexRange": 2,
+      "AOEDamageAP": 2450,
+      "BonusAttackSpeed": 0.8,
+      "Duration": 4.5
+    },
+    "name": "凱爾",
+    "id": "kayle",
+    "cost": 4,
+    "role": "MagicMarksman",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 50,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.8,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      10,
+      15,
+      22.5
+    ],
+    "nativeTags": [
+      "Pentakill",
+      "Swiftstriker"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        10,
+        15,
+        22.5
+      ],
+      "APDamage": [
+        45,
+        67,
+        500
+      ],
+      "AscensionTwoWavePercent": [
+        0,
+        0,
+        0
+      ],
+      "SwordAPDamage": [
+        45,
+        68,
+        480
+      ],
+      "FirstAscensionEveryXAttacks": [
+        999,
+        999,
+        999
+      ],
+      "SecondAscensionEveryXAttacks": [
+        999,
+        999,
+        999
+      ],
+      "ThirdAscensionEveryXAttacks": [
+        999,
+        999,
+        999
+      ],
+      "ExtraCastsExtraSwords": [
+        0,
+        0,
+        0
+      ],
+      "AOEHexRange": [
+        2,
+        2,
+        2
+      ],
+      "AOEDamageAP": [
+        180,
+        270,
+        2000
+      ],
+      "BonusAttackSpeed": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "Duration": [
+        4.5,
+        4.5,
+        4.5
+      ]
+    },
+    "release": 12,
+    "projectile": null,
+    "lock": 16
+  },
+  "Xayah": {
+    "en": "Xayah",
+    "fourth": {
+      "AutoAttackDamage": 165,
+      "FeatherDamage": 255,
+      "RetractionDamage": 0,
+      "ArmorReduction": 1,
+      "NumFeathers": 60,
+      "TankBonusDamage": 0,
+      "FeatherDamageAP": 27
+    },
+    "name": "剎雅",
+    "id": "xayah",
+    "cost": 4,
+    "role": "AttackCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 60,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.8,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      55,
+      82.5,
+      123.75
+    ],
+    "nativeTags": [
+      "GuFeng",
+      "Hitmaker"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        55,
+        82.5,
+        123.75
+      ],
+      "FeatherDamage": [
+        23,
+        35,
+        150
+      ],
+      "RetractionDamage": [
+        0,
+        0,
+        0
+      ],
+      "ArmorReduction": [
+        1,
+        1,
+        1
+      ],
+      "NumFeathers": [
+        30,
+        30,
+        60
+      ],
+      "TankBonusDamage": [
+        0,
+        0,
+        0
+      ],
+      "FeatherDamageAP": [
+        3,
+        5,
+        16
+      ]
+    },
+    "release": 7,
+    "projectile": 2500,
+    "lock": 65
+  },
+  "Yasuo": {
+    "en": "Yasuo",
+    "fourth": {
+      "AutoAttackDamage": 180,
+      "UltDamageAD": 4250,
+      "SlashDamageAD": 2380,
+      "SlashHexLength": 2,
+      "UltDamageAOEAD": 3400,
+      "AOEHexRadius": 1,
+      "UltDamageAOEAP": 340,
+      "TargetSearchRadius": 1,
+      "NumCastsToUlt": 3,
+      "UltKnockupDuration": 1
+    },
+    "name": "犽宿",
+    "id": "yasuo",
+    "cost": 4,
+    "role": "AttackFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 30,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.85,
+    "life": [
+      1100,
+      1980,
+      3564
+    ],
+    "damage": [
+      60,
+      90,
+      135
+    ],
+    "nativeTags": [
+      "TrueDamage",
+      "Slayer"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        60,
+        90,
+        135
+      ],
+      "UltDamageAD": [
+        400,
+        600,
+        2500
+      ],
+      "SlashDamageAD": [
+        180,
+        270,
+        1400
+      ],
+      "SlashHexLength": [
+        2,
+        2,
+        2
+      ],
+      "UltDamageAOEAD": [
+        180,
+        270,
+        2000
+      ],
+      "AOEHexRadius": [
+        1,
+        1,
+        2
+      ],
+      "UltDamageAOEAP": [
+        30,
+        45,
+        200
+      ],
+      "TargetSearchRadius": [
+        1,
+        1,
+        1
+      ],
+      "NumCastsToUlt": [
+        3,
+        3,
+        3
+      ],
+      "UltKnockupDuration": [
+        1,
+        1,
+        1
+      ]
+    },
+    "release": 8,
+    "projectile": null,
+    "lock": 1
+  },
+  "MissFortune": {
+    "en": "MissFortune",
+    "fourth": {
+      "AutoAttackDamage": 250,
+      "DamageReductionPerHit": 0.3,
+      "8BitMissFortuneBonusScoreMultiplier": 3,
+      "DamageAmountPhysical": 9999,
+      "DamageAmountMagic": 908,
+      "PinballAimbotMaxAngleCheck": 30,
+      "PinballBounceRandomAngleAmount": 25,
+      "ProjectileSpeedIncrease": 0,
+      "ProjectileSpeedMax": 0,
+      "ProjectileSpeedBase": 0,
+      "ProjectileHitNumBeforeExpire": 12,
+      "MinimumDamagePercent": 0.2
+    },
+    "name": "好運姐",
+    "id": "missfortune",
+    "cost": 5,
+    "role": "AttackCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 50,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.85,
+    "life": [
+      900,
+      1620,
+      2916
+    ],
+    "damage": [
+      85,
+      127.5,
+      190
+    ],
+    "nativeTags": [
+      "8-Bit",
+      "Hitmaker"
+    ],
+    "model": "carry",
+    "ability": {
+      "AutoAttackDamage": [
+        85,
+        127.5,
+        190
+      ],
+      "DamageReductionPerHit": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "8BitMissFortuneBonusScoreMultiplier": [
+        3,
+        3,
+        3
+      ],
+      "DamageAmountPhysical": [
+        150,
+        225,
+        1337
+      ],
+      "DamageAmountMagic": [
+        15,
+        25,
+        908
+      ],
+      "PinballAimbotMaxAngleCheck": [
+        30,
+        30,
+        30
+      ],
+      "PinballBounceRandomAngleAmount": [
+        25,
+        25,
+        25
+      ],
+      "ProjectileSpeedIncrease": [
+        0,
+        0,
+        0
+      ],
+      "ProjectileSpeedMax": [
+        0,
+        0,
+        0
+      ],
+      "ProjectileSpeedBase": [
+        0,
+        0,
+        0
+      ],
+      "ProjectileHitNumBeforeExpire": [
+        12,
+        12,
+        12
+      ],
+      "MinimumDamagePercent": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "release": 8,
+    "projectile": 2000,
+    "lock": 33
+  },
+  "TwistedFate": {
+    "en": "TwistedFate",
+    "fourth": {
+      "1MatchGold": 100,
+      "2MatchGold": 100,
+      "APDamage": 2500,
+      "AttackSpeed": 1,
+      "AutoAttackDamage": 90,
+      "BurnPercent": 1,
+      "Duration": 3,
+      "LootChance": 1,
+      "ManaGrant": 8,
+      "PercentDamagePerCost": 0.18,
+      "PrimaryTargetDamage": 5000,
+      "SecondaryOnHitEffectiveness": 0.3,
+      "TraitAttackSpeed": 0.15,
+      "UniqueTrait_MaxHealthDamage": 0.2,
+      "WoundPercent": 33,
+      "3Star5CostDamage": 5000
+    },
+    "name": "逆命",
+    "id": "twistedfate",
+    "cost": 5,
+    "role": "MagicMarksman",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 50,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.8,
+    "life": [
+      900,
+      1620,
+      2916
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "Tango",
+      "Trickshot"
+    ],
+    "model": "carry",
+    "ability": {
+      "1MatchGold": [
+        1,
+        1,
+        100
+      ],
+      "2MatchGold": [
+        1,
+        1,
+        100
+      ],
+      "APDamage": [
+        30,
+        45,
+        1000
+      ],
+      "AttackSpeed": [
+        1,
+        1,
+        1
+      ],
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "BurnPercent": [
+        1,
+        1,
+        1
+      ],
+      "Duration": [
+        3,
+        3,
+        3
+      ],
+      "LootChance": [
+        0.1,
+        0.2,
+        1
+      ],
+      "ManaGrant": [
+        8,
+        8,
+        8
+      ],
+      "PercentDamagePerCost": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "PrimaryTargetDamage": [
+        125,
+        190,
+        2000
+      ],
+      "SecondaryOnHitEffectiveness": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "TraitAttackSpeed": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "UniqueTrait_MaxHealthDamage": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "WoundPercent": [
+        33,
+        33,
+        33
+      ],
+      "3Star5CostDamage": [
+        100,
+        150,
+        2000
+      ]
+    },
+    "release": 9,
+    "projectile": 1500,
+    "lock": 1
+  },
+  "Elise": {
+    "en": "Elise",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "HealAmount": 400,
+      "StunDuration": 1.5,
+      "BonusHealth": 470,
+      "Damage": 345,
+      "HA_Damage": 345,
+      "HA_ReducedDamageOnRecast": 0,
+      "HA_IncreasedDamageAgainstTanks": 0
+    },
+    "name": "伊莉絲",
+    "id": "elise",
+    "cost": 1,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 60,
+    "maxMana": 120,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.6,
+    "life": [
+      700,
+      1260,
+      2268
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "IonicSpark",
+      "Frontman"
+    ],
+    "model": "defender",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "HealAmount": [
+        230,
+        300,
+        350
+      ],
+      "StunDuration": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "BonusHealth": [
+        280,
+        330,
+        400
+      ],
+      "Damage": [
+        90,
+        135,
+        200
+      ],
+      "HA_Damage": [
+        90,
+        135,
+        200
+      ],
+      "HA_ReducedDamageOnRecast": [
+        0,
+        0,
+        0
+      ],
+      "HA_IncreasedDamageAgainstTanks": [
+        0,
+        0,
+        0
+      ]
+    },
+    "release": 10,
+    "projectile": null,
+    "lock": 28
+  },
+  "Olaf": {
+    "en": "Olaf",
+    "fourth": {
+      "AutoAttackDamage": 202.5,
+      "HealPerAutoAP": 34,
+      "BonusAS": 1,
+      "HealthDrainTickRate": 0.5,
+      "HealthDrainPercent": 0.22,
+      "HPThreshold": 1,
+      "HealthDrainTimer": 1,
+      "ReviveInitialHealPercent": 0,
+      "ReviveHealOverTimeDuration": 0.8,
+      "HealPerAutoHP": 0.01
+    },
+    "name": "歐拉夫",
+    "id": "olaf",
+    "cost": 1,
+    "role": "AttackTank_Manaless",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 0,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.6,
+    "life": [
+      650,
+      1170,
+      2106
+    ],
+    "damage": [
+      60,
+      90,
+      135
+    ],
+    "nativeTags": [
+      "Pentakill",
+      "Rock",
+      "Juggernaut"
+    ],
+    "model": "defender",
+    "ability": {
+      "AutoAttackDamage": [
+        60,
+        90,
+        135
+      ],
+      "HealPerAutoAP": [
+        12,
+        16,
+        25
+      ],
+      "BonusAS": [
+        1,
+        1,
+        1
+      ],
+      "HealthDrainTickRate": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "HealthDrainPercent": [
+        0.22,
+        0.22,
+        0.22
+      ],
+      "HPThreshold": [
+        1,
+        1,
+        1
+      ],
+      "HealthDrainTimer": [
+        1,
+        1,
+        1
+      ],
+      "ReviveInitialHealPercent": [
+        0,
+        0,
+        0
+      ],
+      "ReviveHealOverTimeDuration": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "HealPerAutoHP": [
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "release": 14,
+    "projectile": null,
+    "lock": 1
+  },
+  "Sett": {
+    "en": "Sett",
+    "fourth": {
+      "AutoAttackDamage": 135,
+      "BonusMaxHealth": 1.3,
+      "HealAmount": 230,
+      "MaxHealthDamage": 0.07,
+      "HealthScalePercent": 0.04,
+      "HeartsteelStan_RefreshDuration": 4,
+      "HeartsteelStan_PercentHealth": 0.04,
+      "HeartsteelStan_PercentIncreaseMaxBasedOnMissingHealth": 1
+    },
+    "name": "賽特",
+    "id": "sett",
+    "cost": 1,
+    "role": "AttackTank",
+    "range": 1,
+    "mana": 30,
+    "maxMana": 90,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.6,
+    "life": [
+      700,
+      1260,
+      2268
+    ],
+    "damage": [
+      45,
+      67.5,
+      101.25
+    ],
+    "nativeTags": [
+      "Heartsteel",
+      "Frontman"
+    ],
+    "model": "defender",
+    "ability": {
+      "AutoAttackDamage": [
+        45,
+        67.5,
+        101.25
+      ],
+      "BonusMaxHealth": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "HealAmount": [
+        200,
+        210,
+        220
+      ],
+      "MaxHealthDamage": [
+        0.07,
+        0.07,
+        0.07
+      ],
+      "HealthScalePercent": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "HeartsteelStan_RefreshDuration": [
+        4,
+        4,
+        4
+      ],
+      "HeartsteelStan_PercentHealth": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "HeartsteelStan_PercentIncreaseMaxBasedOnMissingHealth": [
+        1,
+        1,
+        1
+      ]
+    },
+    "release": 10,
+    "projectile": null,
+    "lock": 1
+  },
+  "Taric": {
+    "en": "Taric",
+    "fourth": {
+      "AutoAttackDamage": 165,
+      "ShieldAmountAP": 650,
+      "Duration": 4
+    },
+    "name": "塔里克",
+    "id": "taric",
+    "cost": 1,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 30,
+    "maxMana": 90,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.65,
+    "life": [
+      700,
+      1260,
+      2268
+    ],
+    "damage": [
+      65,
+      82.5,
+      123.75
+    ],
+    "nativeTags": [
+      "BeachPop",
+      "Juggernaut"
+    ],
+    "model": "defender",
+    "ability": {
+      "AutoAttackDamage": [
+        65,
+        82.5,
+        123.75
+      ],
+      "ShieldAmountAP": [
+        275,
+        350,
+        500
+      ],
+      "Duration": [
+        4,
+        4,
+        4
+      ]
+    },
+    "release": 11,
+    "projectile": null,
+    "lock": 24
+  },
+  "Illaoi": {
+    "en": "Illaoi",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "APDamage": 460,
+      "APHeal": 900,
+      "PercentIncreasePerBreakpoint": 0,
+      "BlingDurability": 0.15,
+      "BlingGoldAmount": 1,
+      "BlingGoldDropInterval": 7,
+      "BlingRequired": 185,
+      "GoldPerBlingVFX": 10,
+      "BlingMult": 0,
+      "MaxGoldToEarnBlingFrom": 70,
+      "BlingBaseGainPerCast": 2
+    },
+    "name": "伊羅旖",
+    "id": "illaoi",
+    "cost": 2,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 30,
+    "maxMana": 90,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.65,
+    "life": [
+      950,
+      1710,
+      3078
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "Illbeats",
+      "Frontman"
+    ],
+    "model": "defender",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "APDamage": [
+        120,
+        180,
+        270
+      ],
+      "APHeal": [
+        300,
+        350,
+        550
+      ],
+      "PercentIncreasePerBreakpoint": [
+        0,
+        0,
+        0
+      ],
+      "BlingDurability": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "BlingGoldAmount": [
+        1,
+        1,
+        1
+      ],
+      "BlingGoldDropInterval": [
+        7,
+        7,
+        7
+      ],
+      "BlingRequired": [
+        175,
+        175,
+        175
+      ],
+      "GoldPerBlingVFX": [
+        10,
+        10,
+        10
+      ],
+      "BlingMult": [
+        1,
+        1,
+        1
+      ],
+      "MaxGoldToEarnBlingFrom": [
+        70,
+        70,
+        70
+      ],
+      "BlingBaseGainPerCast": [
+        3,
+        3,
+        3
+      ]
+    },
+    "release": 12,
+    "projectile": null,
+    "lock": 28
+  },
+  "Renekton": {
+    "en": "Renekton",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "MaxHealthAP": 475,
+      "DamageHPPercent": 0.08,
+      "AOEHexRange": 1,
+      "DamageAD": 300
+    },
+    "name": "雷尼克頓",
+    "id": "renekton",
+    "cost": 2,
+    "role": "AttackTank",
+    "range": 1,
+    "mana": 60,
+    "maxMana": 110,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.65,
+    "life": [
+      950,
+      1710,
+      3078
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "BeachPop",
+      "Frontman"
+    ],
+    "model": "defender",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "MaxHealthAP": [
+        180,
+        230,
+        325
+      ],
+      "DamageHPPercent": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "AOEHexRange": [
+        1,
+        1,
+        1
+      ],
+      "DamageAD": [
+        100,
+        145,
+        240
+      ]
+    },
+    "release": 13,
+    "projectile": null,
+    "lock": 29
+  },
+  "Amumu": {
+    "en": "Amumu",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "SpellDamageAP": 410,
+      "HealAP": 850,
+      "StunDuration": 1.75,
+      "TossHexRange": 0,
+      "AOEHexRange": 0,
+      "BonusArmorMR": 80,
+      "NoAlliesWithinHexRangeTOOLTIPONLY": 1,
+      "NumTargets": 4
+    },
+    "name": "阿姆姆",
+    "id": "amumu",
+    "cost": 3,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 60,
+    "maxMana": 120,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.65,
+    "life": [
+      1200,
+      2160,
+      3888
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "Emo"
+    ],
+    "model": "defender",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "SpellDamageAP": [
+        100,
+        150,
+        240
+      ],
+      "HealAP": [
+        450,
+        575,
+        725
+      ],
+      "StunDuration": [
+        1.25,
+        1.5,
+        1.75
+      ],
+      "TossHexRange": [
+        0,
+        0,
+        0
+      ],
+      "AOEHexRange": [
+        0,
+        0,
+        0
+      ],
+      "BonusArmorMR": [
+        25,
+        40,
+        55
+      ],
+      "NoAlliesWithinHexRangeTOOLTIPONLY": [
+        1,
+        1,
+        1
+      ],
+      "NumTargets": [
+        4,
+        4,
+        4
+      ]
+    },
+    "release": 23,
+    "projectile": null,
+    "lock": 36
+  },
+  "Garen": {
+    "en": "Garen",
+    "fourth": {
+      "AutoAttackDamage": 180,
+      "HexRange": 10,
+      "HealAP": 2000,
+      "HealPercentHealth": 0.12,
+      "Damage": 1020,
+      "WeakenPercent": 10,
+      "WeakenDuration": 4,
+      "PercentHealUpFront": 0.3,
+      "HealOverSeconds": 0.9,
+      "UniqueTrait_ShieldDuration": 6,
+      "UniqueTrait_HealthThreshold": 0.35,
+      "UniqueTrait_PercentHealShieldRepeat": 0.5
+    },
+    "name": "蓋倫",
+    "id": "garen",
+    "cost": 4,
+    "role": "AttackTank",
+    "range": 1,
+    "mana": 30,
+    "maxMana": 100,
+    "armor": 70,
+    "mr": 70,
+    "as": 0.65,
+    "life": [
+      1300,
+      2340,
+      4212
+    ],
+    "damage": [
+      60,
+      90,
+      135
+    ],
+    "nativeTags": [
+      "Synthwave",
+      "Choreographer"
+    ],
+    "model": "defender",
+    "ability": {
+      "AutoAttackDamage": [
+        60,
+        90,
+        135
+      ],
+      "HexRange": [
+        10,
+        10,
+        10
+      ],
+      "HealAP": [
+        375,
+        435,
+        1500
+      ],
+      "HealPercentHealth": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "Damage": [
+        70,
+        105,
+        1500
+      ],
+      "WeakenPercent": [
+        10,
+        10,
+        10
+      ],
+      "WeakenDuration": [
+        4,
+        4,
+        4
+      ],
+      "PercentHealUpFront": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "HealOverSeconds": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "UniqueTrait_ShieldDuration": [
+        4,
+        4,
+        4
+      ],
+      "UniqueTrait_HealthThreshold": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "UniqueTrait_PercentHealShieldRepeat": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 54
+  },
+  "Yorick": {
+    "en": "Yorick",
+    "fourth": {
+      "AutoAttackDamage": 219.375,
+      "DamageAmount": 3000,
+      "APHeal": 2000,
+      "ChillAmount": 20,
+      "HPHeal": 0.08,
+      "DebuffDuration": 4,
+      "HexRange": 2,
+      "UpfrontHealPercent": 0.4,
+      "APDamagePerSecondInZone": 1000,
+      "ZoneTickRate": 0.25
+    },
+    "name": "約瑞科",
+    "id": "yorick",
+    "cost": 4,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 50,
+    "maxMana": 100,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.6,
+    "life": [
+      1300,
+      2340,
+      4212
+    ],
+    "damage": [
+      65,
+      97.5,
+      146.25
+    ],
+    "nativeTags": [
+      "Pentakill",
+      "Juggernaut"
+    ],
+    "model": "defender",
+    "ability": {
+      "AutoAttackDamage": [
+        65,
+        97.5,
+        146.25
+      ],
+      "DamageAmount": [
+        100,
+        150,
+        2400
+      ],
+      "APHeal": [
+        475,
+        565,
+        1500
+      ],
+      "ChillAmount": [
+        20,
+        20,
+        20
+      ],
+      "HPHeal": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "DebuffDuration": [
+        4,
+        4,
+        4
+      ],
+      "HexRange": [
+        2,
+        2,
+        2
+      ],
+      "UpfrontHealPercent": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "APDamagePerSecondInZone": [
+        25,
+        40,
+        1250
+      ],
+      "ZoneTickRate": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "release": 11,
+    "projectile": null,
+    "lock": 81
+  },
+  "DrMundo": {
+    "en": "DrMundo",
+    "fourth": {
+      "AutoAttackDamage": 270,
+      "AOEDamageHealth": 0.04,
+      "Duration": 3.5,
+      "PumpedUp_DamagePercentHealth": 1,
+      "PumpedUp_PercentHealthGain": 4,
+      "AOEDamageAD": 300,
+      "PercentHealthHeal": 1,
+      "AOEHexRadius": 5,
+      "TickRate": 1,
+      "PumpedUp_PercentScaleIncrease": 1.15,
+      "HealAP": 1250,
+      "PumpedUp_MaxHealthReq": 3000,
+      "PumpedUp_FlatDamage": 2000,
+      "FlatHealing": 4000,
+      "AOEDamageAP": 50,
+      "ActiveHealInitialPercent": 0.3,
+      "ActiveHealOverTimePercent": 0.7,
+      "GoldPerKill": 4,
+      "GoldToYoink": 50
+    },
+    "name": "蒙多醫生",
+    "id": "drmundo",
+    "cost": 5,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 20,
+    "maxMana": 80,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.6,
+    "life": [
+      1300,
+      2340,
+      4212
+    ],
+    "damage": [
+      80,
+      120,
+      180
+    ],
+    "nativeTags": [
+      "RecordMogul",
+      "Manager"
+    ],
+    "model": "defender",
+    "ability": {
+      "AutoAttackDamage": [
+        80,
+        120,
+        180
+      ],
+      "AOEDamageHealth": [
+        0.01,
+        0.01,
+        0.04
+      ],
+      "Duration": [
+        5,
+        5,
+        3.5
+      ],
+      "PumpedUp_DamagePercentHealth": [
+        0.03,
+        0.03,
+        1
+      ],
+      "PumpedUp_PercentHealthGain": [
+        1.25,
+        1.25,
+        4
+      ],
+      "AOEDamageAD": [
+        45,
+        70,
+        300
+      ],
+      "PercentHealthHeal": [
+        0.12,
+        0.12,
+        1
+      ],
+      "AOEHexRadius": [
+        2,
+        2,
+        5
+      ],
+      "TickRate": [
+        1,
+        1,
+        1
+      ],
+      "PumpedUp_PercentScaleIncrease": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "HealAP": [
+        100,
+        250,
+        1250
+      ],
+      "PumpedUp_MaxHealthReq": [
+        3000,
+        3000,
+        3000
+      ],
+      "PumpedUp_FlatDamage": [
+        50,
+        75,
+        1000
+      ],
+      "FlatHealing": [
+        450,
+        550,
+        3000
+      ],
+      "AOEDamageAP": [
+        12,
+        16,
+        50
+      ],
+      "ActiveHealInitialPercent": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "ActiveHealOverTimePercent": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "GoldPerKill": [
+        0,
+        0,
+        4
+      ],
+      "GoldToYoink": [
+        0,
+        0,
+        10
+      ]
+    },
+    "release": 12,
+    "projectile": null,
+    "lock": 27
+  },
+  "Rell": {
+    "en": "Rell",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "PercentArmorMRSpeakerDamage": 15,
+      "ShieldDuration": 4,
+      "ShieldAmount": 2000,
+      "SpeakerAttackSpeed": 0,
+      "SlamDamageMultOfConeDamage": 20,
+      "Trait_PercentHealthTransform": 0.5,
+      "Trait_ReviveTime": 1.5,
+      "Trait_MaxManaReduction": 45,
+      "Trait_LineDamagePercentArmorMR_Level1": 0.7,
+      "Trait_LineDamagePercentArmorMR_Level2": 1.05,
+      "Trait_LineDamagePercentArmorMR_Level3": 5,
+      "SlamSingleTargetDamageMultOfConeDamage": 20
+    },
+    "name": "銳兒",
+    "id": "rell",
+    "cost": 5,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 40,
+    "maxMana": 100,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.7,
+    "life": [
+      1400,
+      2520,
+      4536
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "RnB",
+      "BeatMaster"
+    ],
+    "model": "legend",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "PercentArmorMRSpeakerDamage": [
+        0.8,
+        1.2,
+        15
+      ],
+      "ShieldDuration": [
+        4,
+        4,
+        4
+      ],
+      "ShieldAmount": [
+        650,
+        800,
+        2000
+      ],
+      "SpeakerAttackSpeed": [
+        0,
+        0,
+        0
+      ],
+      "SlamDamageMultOfConeDamage": [
+        1.8,
+        1.8,
+        20
+      ],
+      "Trait_PercentHealthTransform": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "Trait_ReviveTime": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "Trait_MaxManaReduction": [
+        45,
+        45,
+        45
+      ],
+      "Trait_LineDamagePercentArmorMR_Level1": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "Trait_LineDamagePercentArmorMR_Level2": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "Trait_LineDamagePercentArmorMR_Level3": [
+        5,
+        5,
+        5
+      ],
+      "SlamSingleTargetDamageMultOfConeDamage": [
+        1.2,
+        1.2,
+        20
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 74
+  },
+  "Zoe": {
+    "en": "Zoe",
+    "fourth": {
+      "AutoAttackDamage": 101.25,
+      "SpellDamageAP": 2000
+    },
+    "name": "柔依",
+    "id": "zoe",
+    "cost": 1,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 15,
+    "maxMana": 90,
+    "armor": 25,
+    "mr": 25,
+    "as": 0.7,
+    "life": [
+      500,
+      900,
+      1620
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "BeachPop",
+      "Arcanist"
+    ],
+    "model": "special",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "SpellDamageAP": [
+        470,
+        705,
+        1200
+      ]
+    },
+    "release": 10,
+    "projectile": 1900,
+    "lock": 56
+  },
+  "RenataGlasc": {
+    "en": "RenataGlasc",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "SecondaryTargetSpellDamage": 0,
+      "PrimaryTargetSpellDamage": 0,
+      "StunDuration": 0,
+      "NumSecondaryTargets": 2,
+      "PrimaryTargetStacks": 2,
+      "SecondaryTargetStacks": 1,
+      "ToxinDamageAP": 985,
+      "TickRate": 0.25,
+      "ToxinDuration": 15,
+      "CaptivateDurationShort": 3,
+      "CaptivateDurationLong": 6
+    },
+    "name": "睿娜妲",
+    "id": "renataglasc",
+    "cost": 2,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 45,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.75,
+    "life": [
+      550,
+      990,
+      1782
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "Classical",
+      "Choreographer"
+    ],
+    "model": "special",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "SecondaryTargetSpellDamage": [
+        0,
+        0,
+        0
+      ],
+      "PrimaryTargetSpellDamage": [
+        0,
+        0,
+        0
+      ],
+      "StunDuration": [
+        0,
+        0,
+        0
+      ],
+      "NumSecondaryTargets": [
+        2,
+        2,
+        2
+      ],
+      "PrimaryTargetStacks": [
+        2,
+        2,
+        2
+      ],
+      "SecondaryTargetStacks": [
+        1,
+        1,
+        1
+      ],
+      "ToxinDamageAP": [
+        175,
+        260,
+        600
+      ],
+      "TickRate": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "ToxinDuration": [
+        15,
+        15,
+        15
+      ],
+      "CaptivateDurationShort": [
+        3,
+        3,
+        3
+      ],
+      "CaptivateDurationLong": [
+        6,
+        6,
+        6
+      ]
+    },
+    "release": 10,
+    "projectile": 1800,
+    "lock": 111
+  },
+  "Camille": {
+    "en": "Camille",
+    "fourth": {
+      "AutoAttackDamage": 151.875,
+      "APDamage": 230,
+      "PassiveDamage": 355,
+      "ADDamage": 800
+    },
+    "name": "卡蜜兒",
+    "id": "camille",
+    "cost": 2,
+    "role": "AttackFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.8,
+    "life": [
+      750,
+      1350,
+      2430
+    ],
+    "damage": [
+      45,
+      67.5,
+      101.25
+    ],
+    "nativeTags": [
+      "Rock",
+      "Slayer"
+    ],
+    "model": "special",
+    "ability": {
+      "AutoAttackDamage": [
+        45,
+        67.5,
+        101.25
+      ],
+      "APDamage": [
+        60,
+        90,
+        135
+      ],
+      "PassiveDamage": [
+        90,
+        135,
+        210
+      ],
+      "ADDamage": [
+        195,
+        290,
+        475
+      ]
+    },
+    "release": 8,
+    "projectile": null,
+    "lock": 28
+  },
+  "Malzahar": {
+    "en": "Malzahar",
+    "fourth": {
+      "AutoAttackDamage": 105,
+      "SecondaryDamageAP": 153,
+      "DamageOverSecondsDONTCHANGE": 2,
+      "ShredPercent": 30,
+      "ShredDuration": 4,
+      "UniqueTrait_GLP_NumShops": 10,
+      "UniqueTrait_GLP_NumInstruments": 2,
+      "UniqueTrait_DamageDealt_TOOLTIPONLYEDITUNLOCKCONDITION": 60000,
+      "DamageAP": 1122,
+      "PrimaryTickRate": 0.25,
+      "AOEHexRange": 1,
+      "UniqueTrait_APPerInstrument": 0.03,
+      "UniqueTrait_MalzaharBonusAPPercent": 1
+    },
+    "name": "馬爾札哈",
+    "id": "malzahar",
+    "cost": 3,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 55,
+    "armor": 35,
+    "mr": 35,
+    "as": 0.8,
+    "life": [
+      800,
+      1440,
+      2592
+    ],
+    "damage": [
+      35,
+      52.5,
+      78.75
+    ],
+    "nativeTags": [
+      "Composer",
+      "Prodigy"
+    ],
+    "model": "special",
+    "ability": {
+      "AutoAttackDamage": [
+        35,
+        52.5,
+        78.75
+      ],
+      "SecondaryDamageAP": [
+        36,
+        54,
+        86
+      ],
+      "DamageOverSecondsDONTCHANGE": [
+        2,
+        2,
+        2
+      ],
+      "ShredPercent": [
+        30,
+        30,
+        30
+      ],
+      "ShredDuration": [
+        4,
+        4,
+        4
+      ],
+      "UniqueTrait_GLP_NumShops": [
+        10,
+        10,
+        10
+      ],
+      "UniqueTrait_GLP_NumInstruments": [
+        2,
+        2,
+        2
+      ],
+      "UniqueTrait_DamageDealt_TOOLTIPONLYEDITUNLOCKCONDITION": [
+        60000,
+        60000,
+        60000
+      ],
+      "DamageAP": [
+        275,
+        415,
+        660
+      ],
+      "PrimaryTickRate": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "AOEHexRange": [
+        1,
+        1,
+        1
+      ],
+      "UniqueTrait_APPerInstrument": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "UniqueTrait_MalzaharBonusAPPercent": [
+        1,
+        1,
+        1
+      ]
+    },
+    "release": 17,
+    "projectile": 2000,
+    "lock": 76
+  },
+  "Draven": {
+    "en": "Draven",
+    "fourth": {
+      "AutoAttackDamage": 170,
+      "BladeDamage": 630,
+      "BladeRiftPerSecondAD": 510,
+      "BladeRiftPerSecondAP": 60,
+      "Duration": 3
+    },
+    "name": "達瑞文",
+    "id": "draven",
+    "cost": 3,
+    "role": "AttackCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 60,
+    "armor": 35,
+    "mr": 35,
+    "as": 0.75,
+    "life": [
+      650,
+      1170,
+      2106
+    ],
+    "damage": [
+      45,
+      67.5,
+      101.25
+    ],
+    "nativeTags": [
+      "Illbeats",
+      "Trickshot"
+    ],
+    "model": "special",
+    "ability": {
+      "AutoAttackDamage": [
+        45,
+        67.5,
+        101.25
+      ],
+      "BladeDamage": [
+        155,
+        235,
+        370
+      ],
+      "BladeRiftPerSecondAD": [
+        125,
+        190,
+        300
+      ],
+      "BladeRiftPerSecondAP": [
+        15,
+        25,
+        35
+      ],
+      "Duration": [
+        3,
+        3,
+        3
+      ]
+    },
+    "release": 8,
+    "projectile": 1600,
+    "lock": 51
+  },
+  "Vayne": {
+    "en": "Vayne",
+    "fourth": {
+      "AutoAttackDamage": 185,
+      "TumbleDurability": 0.5,
+      "NumAttacks": 3,
+      "DamageAD": 3000,
+      "PercentMaxHealthDamage": 0.3,
+      "DurabilityDuration": 2,
+      "TumbleCooldown": 4,
+      "MaxTumbleHexDistance": 3
+    },
+    "name": "汎",
+    "id": "vayne",
+    "cost": 4,
+    "role": "AttackMarksman",
+    "range": 5,
+    "mana": 0,
+    "maxMana": 50,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.8,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      62,
+      93,
+      139.5
+    ],
+    "nativeTags": [
+      "Rock",
+      "Trickshot"
+    ],
+    "model": "special",
+    "ability": {
+      "AutoAttackDamage": [
+        62,
+        93,
+        139.5
+      ],
+      "TumbleDurability": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "NumAttacks": [
+        3,
+        3,
+        3
+      ],
+      "DamageAD": [
+        175,
+        265,
+        2400
+      ],
+      "PercentMaxHealthDamage": [
+        0.015,
+        0.025,
+        0.2
+      ],
+      "DurabilityDuration": [
+        2,
+        2,
+        2
+      ],
+      "TumbleCooldown": [
+        4,
+        4,
+        4
+      ],
+      "MaxTumbleHexDistance": [
+        3,
+        3,
+        3
+      ]
+    },
+    "release": 7,
+    "projectile": 2000,
+    "lock": 22
+  },
+  "Taliyah": {
+    "en": "Taliyah",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "KnockupDuration": 99,
+      "SpellDamageAP": 9999,
+      "PercentMaxHPDamageAP": 0.5,
+      "ChanceChest": 0.45,
+      "MaxGoldChest": 3,
+      "MinGoldChest": 2,
+      "ChanceComponent": 1,
+      "PercentTreasurePerHit": 1.5,
+      "PercentJunkPerHit": 0,
+      "ChanceCoin": 1,
+      "SmallSpellDamageAP": 999,
+      "SmallSpellNumRocks": 3,
+      "WaveEveryNthCast": 1,
+      "ComponentCooldown": 0
+    },
+    "name": "塔莉雅",
+    "id": "taliyah",
+    "cost": 5,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 50,
+    "mr": 50,
+    "as": 0.8,
+    "life": [
+      950,
+      1710,
+      3078
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "BeachPop",
+      "Encore"
+    ],
+    "model": "special",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "KnockupDuration": [
+        0.5,
+        0.5,
+        10
+      ],
+      "SpellDamageAP": [
+        160,
+        240,
+        2000
+      ],
+      "PercentMaxHPDamageAP": [
+        0.03,
+        0.04,
+        0.5
+      ],
+      "ChanceChest": [
+        0,
+        0,
+        1
+      ],
+      "MaxGoldChest": [
+        3,
+        3,
+        3
+      ],
+      "MinGoldChest": [
+        2,
+        2,
+        2
+      ],
+      "ChanceComponent": [
+        0,
+        0,
+        1
+      ],
+      "PercentTreasurePerHit": [
+        0,
+        0,
+        1.5
+      ],
+      "PercentJunkPerHit": [
+        0,
+        0,
+        0
+      ],
+      "ChanceCoin": [
+        0,
+        0,
+        0.75
+      ],
+      "SmallSpellDamageAP": [
+        200,
+        300,
+        2000
+      ],
+      "SmallSpellNumRocks": [
+        3,
+        3,
+        3
+      ],
+      "WaveEveryNthCast": [
+        3,
+        3,
+        1
+      ],
+      "ComponentCooldown": [
+        5,
+        5,
+        0
+      ]
+    },
+    "release": 7,
+    "projectile": 1500,
+    "lock": 42
+  },
+  "Graves": {
+    "en": "Graves",
+    "fourth": {
+      "AutoAttackDamage": 255,
+      "ADDamage": 500,
+      "NumAttacks": 2,
+      "APDamage": 85,
+      "AttackSpeed": 1.25,
+      "NumMissiles": 5,
+      "ExtraAttackPerKill": 1,
+      "ConeWidth": 500,
+      "OnHitEffectivenessPerBullet": 0.6
+    },
+    "name": "葛雷夫",
+    "id": "graves",
+    "cost": 4,
+    "role": "AttackFighter",
+    "range": 2,
+    "mana": 0,
+    "maxMana": 30,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.6,
+    "life": [
+      1100,
+      1980,
+      3564
+    ],
+    "damage": [
+      85,
+      127.5,
+      191.25
+    ],
+    "nativeTags": [
+      "BeachPop",
+      "Renegade"
+    ],
+    "model": "special",
+    "ability": {
+      "AutoAttackDamage": [
+        85,
+        127.5,
+        191.25
+      ],
+      "ADDamage": [
+        42,
+        63,
+        325
+      ],
+      "NumAttacks": [
+        2,
+        2,
+        2
+      ],
+      "APDamage": [
+        5,
+        7,
+        35
+      ],
+      "AttackSpeed": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "NumMissiles": [
+        5,
+        5,
+        5
+      ],
+      "ExtraAttackPerKill": [
+        1,
+        1,
+        1
+      ],
+      "ConeWidth": [
+        500,
+        500,
+        500
+      ],
+      "OnHitEffectivenessPerBullet": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "release": 4,
+    "projectile": 3000,
+    "lock": 1
+  },
+  "Zeri": {
+    "en": "Zeri",
+    "fourth": {
+      "AutoAttackDamage": 202.5,
+      "LaserDamageAP": 850,
+      "LaserDamageAD": 9999,
+      "NumLasers": 6,
+      "BonusTankDamage": 0,
+      "BonusFighterDamage": 0,
+      "UniqueTraitHealthThreshold": 0,
+      "ArmorPen": 0.4,
+      "UniqueTraitADSteal": 0.08,
+      "SimulateAutoEveryXLasers": 2
+    },
+    "name": "婕莉",
+    "id": "zeri",
+    "cost": 5,
+    "role": "AttackCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 150,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.8,
+    "life": [
+      900,
+      1620,
+      2916
+    ],
+    "damage": [
+      60,
+      90,
+      135
+    ],
+    "nativeTags": [
+      "Goth",
+      "Swiftstriker"
+    ],
+    "model": "legend",
+    "ability": {
+      "AutoAttackDamage": [
+        60,
+        90,
+        135
+      ],
+      "LaserDamageAP": [
+        30,
+        45,
+        500
+      ],
+      "LaserDamageAD": [
+        125,
+        190,
+        1000
+      ],
+      "NumLasers": [
+        6,
+        6,
+        6
+      ],
+      "BonusTankDamage": [
+        0,
+        0,
+        0
+      ],
+      "BonusFighterDamage": [
+        0,
+        0,
+        0
+      ],
+      "UniqueTraitHealthThreshold": [
+        0,
+        0,
+        0
+      ],
+      "ArmorPen": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "UniqueTraitADSteal": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "SimulateAutoEveryXLasers": [
+        2,
+        2,
+        2
+      ]
+    },
+    "release": 3,
+    "projectile": 2000,
+    "lock": 90
+  },
+  "Briar": {
+    "en": "Briar",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "DamageAOE_AD": 405,
+      "HexRangeAOE": 1,
+      "NumFrenzyAttacks": 3,
+      "DamageFrenzyAD": 340,
+      "HealFrenzyAP": 200,
+      "HexRangeSnack": 3,
+      "FrenzyAS": 2
+    },
+    "name": "布蕾爾",
+    "id": "briar",
+    "cost": 3,
+    "role": "AttackAssassin",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 30,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.8,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "IonicSpark",
+      "Slayer"
+    ],
+    "model": "special",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "DamageAOE_AD": [
+        95,
+        145,
+        230
+      ],
+      "HexRangeAOE": [
+        1,
+        1,
+        1
+      ],
+      "NumFrenzyAttacks": [
+        3,
+        3,
+        3
+      ],
+      "DamageFrenzyAD": [
+        83,
+        125,
+        210
+      ],
+      "HealFrenzyAP": [
+        80,
+        120,
+        160
+      ],
+      "HexRangeSnack": [
+        3,
+        3,
+        3
+      ],
+      "FrenzyAS": [
+        2,
+        2,
+        2
+      ]
+    },
+    "release": 10,
+    "projectile": null,
+    "lock": 31
+  },
+  "Gnar": {
+    "en": "Gnar",
+    "fourth": {
+      "AutoAttackDamage": 120,
+      "ADDamage": 460,
+      "AttackSpeedAP": 0.09
+    },
+    "name": "吶兒",
+    "id": "gnar",
+    "cost": 1,
+    "role": "HybridSpecialist_Ammo",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 3,
+    "armor": 25,
+    "mr": 25,
+    "as": 0.7,
+    "life": [
+      500,
+      900,
+      1620
+    ],
+    "damage": [
+      40,
+      60,
+      90
+    ],
+    "nativeTags": [
+      "Pentakill",
+      "Trickshot"
+    ],
+    "model": "special",
+    "ability": {
+      "AutoAttackDamage": [
+        40,
+        60,
+        90
+      ],
+      "ADDamage": [
+        120,
+        180,
+        270
+      ],
+      "AttackSpeedAP": [
+        0.09,
+        0.09,
+        0.09
+      ]
+    },
+    "release": 8,
+    "projectile": 1500,
+    "lock": 1
+  },
+  "BaronNashor": {
+    "en": "BaronNashor",
+    "shopCost": 7,
+    "fourth": {
+      "AutoAttackDamage": 535.5,
+      "NumEnemiesToTarget": 4,
+      "APDamage": 3000,
+      "ADDamage": 2475,
+      "ADDamagePerSummonAttack": 250,
+      "NumAttacksPerSummon": 4,
+      "UniqueTrait_StatSteal": 0.3,
+      "BenchPercentScaleDecrease": 0.9,
+      "KnockupDuration": 1
+    },
+    "name": "巴龍",
+    "id": "baronnashor",
+    "cost": 5,
+    "role": "AttackFighter",
+    "range": 2,
+    "mana": 80,
+    "maxMana": 120,
+    "armor": 80,
+    "mr": 80,
+    "as": 0.55,
+    "life": [
+      2500,
+      4500,
+      8100
+    ],
+    "damage": [
+      140,
+      210,
+      315
+    ],
+    "nativeTags": [
+      "OneMonsterBand"
+    ],
+    "model": "legend",
+    "ability": {
+      "AutoAttackDamage": [
+        140,
+        210,
+        315
+      ],
+      "NumEnemiesToTarget": [
+        4,
+        4,
+        4
+      ],
+      "APDamage": [
+        650,
+        1000,
+        3000
+      ],
+      "ADDamage": [
+        550,
+        825,
+        2475
+      ],
+      "ADDamagePerSummonAttack": [
+        35,
+        55,
+        250
+      ],
+      "NumAttacksPerSummon": [
+        4,
+        4,
+        4
+      ],
+      "UniqueTrait_StatSteal": [
+        0.05,
+        0.05,
+        0.3
+      ],
+      "BenchPercentScaleDecrease": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "KnockupDuration": [
+        1,
+        1,
+        1
+      ]
+    },
+    "release": 17,
+    "projectile": 1300,
+    "lock": 59
+  },
+  "Gwen": {
+    "en": "Gwen",
+    "fourth": {
+      "AutoAttackDamage": 30,
+      "BonusAutoDamageAP": 9999,
+      "BonusConeDamageAP": 9999,
+      "RowDamageAP": 99999,
+      "SplitDamageAP": 99999,
+      "RecastEffectiveness": 0,
+      "UniqueTraitHexRange": 1,
+      "UniqueTraitDR": 0.1,
+      "UniqueTraitSeconds": 12,
+      "RefundManaAmount": 200,
+      "RefundManaNumEnemies": 1,
+      "ConeOnHitEffectiveness": 0.3
+    },
+    "name": "關",
+    "id": "gwen",
+    "cost": 5,
+    "role": "MagicFighter",
+    "range": 2,
+    "mana": 0,
+    "maxMana": 100,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.8,
+    "life": [
+      1200,
+      2160,
+      3888
+    ],
+    "damage": [
+      10,
+      15,
+      22.5
+    ],
+    "nativeTags": [
+      "IonicSpark",
+      "MelodicHeart"
+    ],
+    "model": "legend",
+    "ability": {
+      "AutoAttackDamage": [
+        10,
+        15,
+        22.5
+      ],
+      "BonusAutoDamageAP": [
+        60,
+        90,
+        1000
+      ],
+      "BonusConeDamageAP": [
+        22,
+        35,
+        500
+      ],
+      "RowDamageAP": [
+        90,
+        135,
+        4000
+      ],
+      "SplitDamageAP": [
+        870,
+        1375,
+        8000
+      ],
+      "RecastEffectiveness": [
+        0,
+        0,
+        0
+      ],
+      "UniqueTraitHexRange": [
+        1,
+        1,
+        1
+      ],
+      "UniqueTraitDR": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "UniqueTraitSeconds": [
+        12,
+        12,
+        12
+      ],
+      "RefundManaAmount": [
+        50,
+        50,
+        200
+      ],
+      "RefundManaNumEnemies": [
+        1,
+        1,
+        1
+      ],
+      "ConeOnHitEffectiveness": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "release": 10,
+    "projectile": null,
+    "lock": 60
+  },
+  "Akali_TrueDamage": {
+    "en": "Akali_TrueDamage",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "SlashTotalDamage": 20000,
+      "NumSlashes": 6,
+      "TankDamageIncrease": 1.5,
+      "ShroudDuration": 2,
+      "StrikeDuration": 1,
+      "ExplosionDamage": 20000,
+      "ShroudHexRadius": 8,
+      "ShroudDurability": 0.25,
+      "ASidePassiveKillReq": 5,
+      "ASidePassiveTakedownReq": 4,
+      "ASideTakedownHealthReward": 10,
+      "ASideKillHealthReward": 30,
+      "BSidePassiveKillReq": 5,
+      "BSidePassiveTakedownReq": 3,
+      "BSideTakedownGoldReward": 20,
+      "BSideKillGoldReward": 60,
+      "BSideFreeRerollsReward": 10
+    },
+    "name": "阿卡莉 TD",
+    "id": "akali_truedamage",
+    "cost": 5,
+    "role": "MagicFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 50,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.9,
+    "life": [
+      1200,
+      2160,
+      3888
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "TrueDamage",
+      "Freestyle"
+    ],
+    "model": "legend",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "SlashTotalDamage": [
+        550,
+        835,
+        9999
+      ],
+      "NumSlashes": [
+        6,
+        6,
+        6
+      ],
+      "TankDamageIncrease": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "ShroudDuration": [
+        2,
+        2,
+        2
+      ],
+      "StrikeDuration": [
+        1,
+        1,
+        1
+      ],
+      "ExplosionDamage": [
+        560,
+        875,
+        9999
+      ],
+      "ShroudHexRadius": [
+        2,
+        2,
+        8
+      ],
+      "ShroudDurability": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "ASidePassiveKillReq": [
+        5,
+        5,
+        5
+      ],
+      "ASidePassiveTakedownReq": [
+        4,
+        4,
+        4
+      ],
+      "ASideTakedownHealthReward": [
+        1,
+        1,
+        10
+      ],
+      "ASideKillHealthReward": [
+        3,
+        4,
+        30
+      ],
+      "BSidePassiveKillReq": [
+        5,
+        5,
+        5
+      ],
+      "BSidePassiveTakedownReq": [
+        4,
+        4,
+        4
+      ],
+      "BSideTakedownGoldReward": [
+        2,
+        3,
+        20
+      ],
+      "BSideKillGoldReward": [
+        5,
+        8,
+        60
+      ],
+      "BSideFreeRerollsReward": [
+        1,
+        2,
+        10
+      ]
+    },
+    "release": 10,
+    "projectile": null,
+    "lock": 60
+  },
+  "AkaliKDA": {
+    "en": "AkaliKDA",
+    "fourth": {
+      "AutoAttackDamage": 180,
+      "NormalCastSecondaryTargetsPercentDamage": 1,
+      "ADDamage": 10000,
+      "APDamage": 2000,
+      "VunerablePercent": 10,
+      "MegaCastPercentDamage": 3.25,
+      "NumCastsForMegaCast": 3
+    },
+    "name": "阿卡莉 K/DA",
+    "id": "akalikda",
+    "cost": 5,
+    "role": "AttackAssassin",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 45,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.85,
+    "life": [
+      1200,
+      2160,
+      3888
+    ],
+    "damage": [
+      60,
+      90,
+      135
+    ],
+    "nativeTags": [
+      "KDA"
+    ],
+    "model": "legend",
+    "ability": {
+      "AutoAttackDamage": [
+        60,
+        90,
+        135
+      ],
+      "NormalCastSecondaryTargetsPercentDamage": [
+        1,
+        1,
+        1
+      ],
+      "ADDamage": [
+        70,
+        105,
+        5000
+      ],
+      "APDamage": [
+        10,
+        15,
+        999
+      ],
+      "VunerablePercent": [
+        8,
+        8,
+        8
+      ],
+      "MegaCastPercentDamage": [
+        3.25,
+        3.25,
+        3.25
+      ],
+      "NumCastsForMegaCast": [
+        3,
+        3,
+        3
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 30
+  },
+  "Yuumi": {
+    "en": "Yuumi",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "PopDamageAP": 0,
+      "TickRate": 0.25,
+      "DoTDuration": 999,
+      "NumDiscsToPop": 4,
+      "DoTDamageAP": 2550,
+      "PoppedDotPercentToMainTarget": 0.4,
+      "PoppedDotPercentToOtherTargets": 0.4,
+      "NumTargetsToDistributeDiscs": 4,
+      "MRShredPerSecond": 1
+    },
+    "name": "悠咪",
+    "id": "yuumi",
+    "cost": 4,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 20,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.8,
+    "life": [
+      850,
+      1530,
+      2754
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "Illbeats",
+      "Encore"
+    ],
+    "model": "legend",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "PopDamageAP": [
+        0,
+        0,
+        0
+      ],
+      "TickRate": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "DoTDuration": [
+        999,
+        999,
+        999
+      ],
+      "NumDiscsToPop": [
+        4,
+        4,
+        4
+      ],
+      "DoTDamageAP": [
+        200,
+        300,
+        1500
+      ],
+      "PoppedDotPercentToMainTarget": [
+        0.45,
+        0.45,
+        0.45
+      ],
+      "PoppedDotPercentToOtherTargets": [
+        0.45,
+        0.45,
+        0.45
+      ],
+      "NumTargetsToDistributeDiscs": [
+        4,
+        4,
+        4
+      ],
+      "MRShredPerSecond": [
+        1,
+        1,
+        1
+      ]
+    },
+    "release": 11,
+    "projectile": 1500,
+    "lock": 20
+  },
+  "Mordekaiser": {
+    "en": "Mordekaiser",
+    "fourth": {
+      "AutoAttackDamage": 253.125,
+      "UltDuration": 60,
+      "NumToYeet": 4,
+      "StunDuration": 0.5,
+      "SlamDamage": 3000,
+      "SlamAOE": 1500,
+      "Omnivamp": 0.2,
+      "YeetDamage": 800,
+      "SlamRadius": 2,
+      "Durability": 0.4,
+      "ClawBonusDamageAmp": 0.25,
+      "RangeBonus": 1,
+      "MaxPullDistance": 230
+    },
+    "name": "魔鬥凱薩",
+    "id": "mordekaiser",
+    "cost": 5,
+    "role": "MagicFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 60,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.5,
+    "life": [
+      1250,
+      2250,
+      4050
+    ],
+    "damage": [
+      75,
+      112.5,
+      168.75
+    ],
+    "nativeTags": [
+      "Pentakill"
+    ],
+    "model": "legend",
+    "ability": {
+      "AutoAttackDamage": [
+        75,
+        112.5,
+        168.75
+      ],
+      "UltDuration": [
+        60,
+        60,
+        60
+      ],
+      "NumToYeet": [
+        4,
+        4,
+        4
+      ],
+      "StunDuration": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "SlamDamage": [
+        315,
+        500,
+        3000
+      ],
+      "SlamAOE": [
+        70,
+        105,
+        1500
+      ],
+      "Omnivamp": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "YeetDamage": [
+        100,
+        150,
+        800
+      ],
+      "SlamRadius": [
+        2,
+        2,
+        2
+      ],
+      "Durability": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "ClawBonusDamageAmp": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "RangeBonus": [
+        1,
+        1,
+        1
+      ],
+      "MaxPullDistance": [
+        230,
+        230,
+        230
+      ]
+    },
+    "release": 18,
+    "projectile": null,
+    "lock": 46
+  },
+  "Aphelios": {
+    "en": "Aphelios",
+    "fourth": {
+      "AutoAttackDamage": 230,
+      "APDamage": 500,
+      "NumEnemies": 3,
+      "PostCaseAS": 0.75,
+      "PercentSecondaryDamage": 1,
+      "ADDamage": 9000,
+      "HeartsteelStan_ExcessChakramArmorReduction": 10,
+      "HeartsteelStan_MaxChakrams": 15,
+      "HeartsteelStan_ADDamage": 300,
+      "HeartsteelStan_NumAttacksForChakram": 4,
+      "NumBoltsToSplitTo": 16,
+      "PostCaseASPerEnemyHit": 0,
+      "PostCaseASDuration": 4,
+      "HeartsteelStan_CombatStartChakrams": 5,
+      "MaxChakramsExtraRange": 6,
+      "MaxChakramsExtraAD": 10
+    },
+    "name": "亞菲利歐",
+    "id": "aphelios",
+    "cost": 5,
+    "role": "AttackMarksman",
+    "range": 5,
+    "mana": 50,
+    "maxMana": 180,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.8,
+    "life": [
+      900,
+      1620,
+      2916
+    ],
+    "damage": [
+      65,
+      97.5,
+      146.25
+    ],
+    "nativeTags": [
+      "Heartsteel"
+    ],
+    "model": "legend",
+    "ability": {
+      "AutoAttackDamage": [
+        65,
+        97.5,
+        146.25
+      ],
+      "APDamage": [
+        60,
+        90,
+        300
+      ],
+      "NumEnemies": [
+        3,
+        3,
+        3
+      ],
+      "PostCaseAS": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "PercentSecondaryDamage": [
+        0.15,
+        0.15,
+        1
+      ],
+      "ADDamage": [
+        315,
+        475,
+        8000
+      ],
+      "HeartsteelStan_ExcessChakramArmorReduction": [
+        10,
+        10,
+        10
+      ],
+      "HeartsteelStan_MaxChakrams": [
+        15,
+        15,
+        15
+      ],
+      "HeartsteelStan_ADDamage": [
+        9,
+        14,
+        200
+      ],
+      "HeartsteelStan_NumAttacksForChakram": [
+        4,
+        4,
+        4
+      ],
+      "NumBoltsToSplitTo": [
+        16,
+        16,
+        16
+      ],
+      "PostCaseASPerEnemyHit": [
+        0,
+        0,
+        0
+      ],
+      "PostCaseASDuration": [
+        4,
+        4,
+        4
+      ],
+      "HeartsteelStan_CombatStartChakrams": [
+        5,
+        5,
+        5
+      ],
+      "MaxChakramsExtraRange": [
+        6,
+        6,
+        6
+      ],
+      "MaxChakramsExtraAD": [
+        0.3,
+        0.3,
+        5
+      ]
+    },
+    "release": 9,
+    "projectile": 3000,
+    "lock": 1
+  },
+  "Teemo": {
+    "en": "Teemo",
+    "fourth": {
+      "AutoAttackDamage": 185.625,
+      "ViralDuration": 15,
+      "ZombieExplosionDamage": 1360,
+      "PercentReductionFromCenter": 0.2,
+      "CastDamage": 33337,
+      "ViralDamage": 31337,
+      "DOTTickRate": 0.5,
+      "AbilityCenterHexRange": 4
+    },
+    "name": "提摩",
+    "id": "teemo",
+    "cost": 5,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 100,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.8,
+    "life": [
+      900,
+      1620,
+      2916
+    ],
+    "damage": [
+      55,
+      82.5,
+      123.75
+    ],
+    "nativeTags": [
+      "Hyperpop",
+      "HypeMan"
+    ],
+    "model": "legend",
+    "ability": {
+      "AutoAttackDamage": [
+        55,
+        82.5,
+        123.75
+      ],
+      "ViralDuration": [
+        15,
+        15,
+        15
+      ],
+      "ZombieExplosionDamage": [
+        70,
+        105,
+        800
+      ],
+      "PercentReductionFromCenter": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "CastDamage": [
+        460,
+        725,
+        13337
+      ],
+      "ViralDamage": [
+        85,
+        130,
+        1337
+      ],
+      "DOTTickRate": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "AbilityCenterHexRange": [
+        4,
+        4,
+        4
+      ]
+    },
+    "release": 9,
+    "projectile": 1300,
+    "lock": 62
+  },
+  "Nunu": {
+    "en": "Nunu",
+    "fourth": {
+      "AutoAttackDamage": 55,
+      "ManaRegen": 40,
+      "Damage": 2000,
+      "MoveSpeed": 150,
+      "SizeDamageIncrease": 2,
+      "DamageCooldown": 1,
+      "MaxMovementSpeed": 1200,
+      "MinMovementSpeed": 250,
+      "BeamDamage": 3400,
+      "SilvermereDawnMSPercentReduction": 0.6
+    },
+    "name": "努努",
+    "id": "nunu",
+    "cost": 5,
+    "role": "MagicSpecialist",
+    "range": 1,
+    "mana": 20,
+    "maxMana": 75,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.5,
+    "life": [
+      1200,
+      2160,
+      3888
+    ],
+    "damage": [
+      15,
+      23,
+      34
+    ],
+    "nativeTags": [
+      "Disco",
+      "Frontman"
+    ],
+    "model": "session",
+    "ability": {
+      "AutoAttackDamage": [
+        15,
+        23,
+        34
+      ],
+      "ManaRegen": [
+        10,
+        10,
+        40
+      ],
+      "Damage": [
+        120,
+        180,
+        1500
+      ],
+      "MoveSpeed": [
+        75,
+        75,
+        150
+      ],
+      "SizeDamageIncrease": [
+        0.3,
+        0.3,
+        2
+      ],
+      "DamageCooldown": [
+        1,
+        1,
+        1
+      ],
+      "MaxMovementSpeed": [
+        900,
+        900,
+        1200
+      ],
+      "MinMovementSpeed": [
+        250,
+        250,
+        250
+      ],
+      "BeamDamage": [
+        2000,
+        2000,
+        2000
+      ],
+      "SilvermereDawnMSPercentReduction": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 19
+  },
+  "Sona": {
+    "en": "Sona",
+    "shopCost": 7,
+    "fourth": {
+      "AutoAttackDamage": 0,
+      "PassiveShield": 9999,
+      "PassiveAS": 0,
+      "PassiveNumAllies": 5,
+      "KDA_ManaRegen": 0,
+      "IonicSpark_AttackSpeed": 0,
+      "Heartsteel_ADAP": 0,
+      "Pentakill_Health": 0,
+      "TrueDamage_PercentTrueDamage": 0,
+      "PassiveCadence": 3,
+      "ResourceStartCast": 0,
+      "PassiveDuration": 10,
+      "ActiveDamage": 9999999,
+      "ActiveStunDuration": 30,
+      "StatConversionMult": 1,
+      "ManaRegenConversionMult": 0,
+      "ManaConversionMult": 0,
+      "ManaPerAttackConversionMult": 0,
+      "ManaPerPassiveTick": 100,
+      "HeartsteelManaRegen": 30,
+      "HeartsteelAdditionalPassiveAllies": 0,
+      "HeartsteelAdditionalPassiveEffectiveness": 0,
+      "PassiveNumEnemies": 10,
+      "ActiveShield": 99999,
+      "PassiveDamage": 1000,
+      "ActiveShieldDuration": 10
+    },
+    "name": "索娜",
+    "id": "sona",
+    "cost": 5,
+    "role": "MagicSpecialist",
+    "range": 10,
+    "mana": 0,
+    "maxMana": 240,
+    "armor": 50,
+    "mr": 50,
+    "as": 0.8,
+    "life": [
+      1000,
+      1800,
+      3240
+    ],
+    "damage": [
+      0,
+      0,
+      0
+    ],
+    "nativeTags": [
+      "Producer",
+      "Collab"
+    ],
+    "model": "session",
+    "ability": {
+      "AutoAttackDamage": [
+        0,
+        0,
+        0
+      ],
+      "PassiveShield": [
+        40,
+        65,
+        9999
+      ],
+      "PassiveAS": [
+        0,
+        0,
+        0
+      ],
+      "PassiveNumAllies": [
+        2,
+        2,
+        5
+      ],
+      "KDA_ManaRegen": [
+        0,
+        0,
+        0
+      ],
+      "IonicSpark_AttackSpeed": [
+        0,
+        0,
+        0
+      ],
+      "Heartsteel_ADAP": [
+        0,
+        0,
+        0
+      ],
+      "Pentakill_Health": [
+        0,
+        0,
+        0
+      ],
+      "TrueDamage_PercentTrueDamage": [
+        0,
+        0,
+        0
+      ],
+      "PassiveCadence": [
+        3,
+        3,
+        3
+      ],
+      "ResourceStartCast": [
+        0,
+        0,
+        0
+      ],
+      "PassiveDuration": [
+        3,
+        3,
+        10
+      ],
+      "ActiveDamage": [
+        1750,
+        2750,
+        9999999
+      ],
+      "ActiveStunDuration": [
+        2,
+        2,
+        30
+      ],
+      "StatConversionMult": [
+        1,
+        1,
+        1
+      ],
+      "ManaRegenConversionMult": [
+        0,
+        0,
+        0
+      ],
+      "ManaConversionMult": [
+        0,
+        0,
+        0
+      ],
+      "ManaPerAttackConversionMult": [
+        0,
+        0,
+        0
+      ],
+      "ManaPerPassiveTick": [
+        30,
+        30,
+        100
+      ],
+      "HeartsteelManaRegen": [
+        2,
+        2,
+        30
+      ],
+      "HeartsteelAdditionalPassiveAllies": [
+        0,
+        0,
+        0
+      ],
+      "HeartsteelAdditionalPassiveEffectiveness": [
+        0,
+        0,
+        0
+      ],
+      "PassiveNumEnemies": [
+        3,
+        3,
+        10
+      ],
+      "ActiveShield": [
+        300,
+        650,
+        99999
+      ],
+      "PassiveDamage": [
+        120,
+        180,
+        1000
+      ],
+      "ActiveShieldDuration": [
+        5,
+        5,
+        10
+      ],
+      "KDA_ManaPerPassiveTickReduction": [
+        8,
+        8,
+        8
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 79
+  },
+  "SeraphineIndie": {
+    "en": "SeraphineIndie",
+    "fourth": {
+      "AutoAttackDamage": 90,
+      "ShieldAmount": 0,
+      "DamageAP": 2110,
+      "HealRadius": 0,
+      "HealAmount": 0,
+      "ShieldDuration": 0,
+      "RewardsForFirstUpgrade": 1,
+      "PopularityPerFreeReroll": 1,
+      "PopularityPerPaidReroll": 2,
+      "RewardsForSecondUpgrade": 4,
+      "PopularityForReward": 20,
+      "HighNoteDamageAP": 170,
+      "ExtraNoteDamageAP": 75,
+      "RisingStarExtraNotes": 6
+    },
+    "name": "瑟菈紛",
+    "id": "seraphineindie",
+    "cost": 2,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 50,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.75,
+    "life": [
+      700,
+      1260,
+      2268
+    ],
+    "damage": [
+      30,
+      45,
+      67.5
+    ],
+    "nativeTags": [
+      "Indie"
+    ],
+    "model": "session",
+    "ability": {
+      "AutoAttackDamage": [
+        30,
+        45,
+        67.5
+      ],
+      "ShieldAmount": [
+        0,
+        0,
+        0
+      ],
+      "DamageAP": [
+        520,
+        780,
+        1150
+      ],
+      "HealRadius": [
+        0,
+        0,
+        0
+      ],
+      "HealAmount": [
+        0,
+        0,
+        0
+      ],
+      "ShieldDuration": [
+        0,
+        0,
+        0
+      ],
+      "RewardsForFirstUpgrade": [
+        1,
+        1,
+        1
+      ],
+      "PopularityPerFreeReroll": [
+        1,
+        1,
+        1
+      ],
+      "PopularityPerPaidReroll": [
+        2,
+        2,
+        2
+      ],
+      "RewardsForSecondUpgrade": [
+        4,
+        4,
+        4
+      ],
+      "PopularityForReward": [
+        20,
+        20,
+        20
+      ],
+      "HighNoteDamageAP": [
+        45,
+        68,
+        100
+      ],
+      "ExtraNoteDamageAP": [
+        20,
+        30,
+        45
+      ],
+      "RisingStarExtraNotes": [
+        6,
+        6,
+        6
+      ]
+    },
+    "release": 8,
+    "projectile": 1300,
+    "lock": 82
+  },
+  "Janna": {
+    "en": "Janna",
+    "fourth": {
+      "AutoAttackDamage": 105,
+      "StormDamageAP": 9000,
+      "NumCastsForStorm": 1,
+      "StormDuration": 45,
+      "StormTickRate": 0.5,
+      "NumMissiles": 3,
+      "MissileDamageAP": 20000,
+      "MissileHexRange": 2,
+      "UniqueKnockupDuration": 99
+    },
+    "name": "珍娜",
+    "id": "janna",
+    "cost": 5,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 45,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.85,
+    "life": [
+      900,
+      1620,
+      2916
+    ],
+    "damage": [
+      35,
+      52.5,
+      78.75
+    ],
+    "nativeTags": [
+      "Windblessed",
+      "GuFeng",
+      "Prodigy"
+    ],
+    "model": "session",
+    "ability": {
+      "AutoAttackDamage": [
+        35,
+        52.5,
+        78.75
+      ],
+      "StormDamageAP": [
+        1950,
+        3000,
+        9000
+      ],
+      "NumCastsForStorm": [
+        4,
+        4,
+        1
+      ],
+      "StormDuration": [
+        45,
+        45,
+        45
+      ],
+      "StormTickRate": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "NumMissiles": [
+        3,
+        3,
+        3
+      ],
+      "MissileDamageAP": [
+        155,
+        250,
+        9999
+      ],
+      "MissileHexRange": [
+        2,
+        2,
+        2
+      ],
+      "UniqueKnockupDuration": [
+        1.25,
+        1.75,
+        99
+      ]
+    },
+    "release": 9,
+    "projectile": 1800,
+    "lock": 30
+  },
+  "LeeSin": {
+    "en": "LeeSin",
+    "fourth": {
+      "AutoAttackDamage": 180,
+      "SlamDamageAD": 9900,
+      "SlamDamageAP": 660,
+      "SpinDamagePercent": 1.35,
+      "PunchDamagePercent": 2.5,
+      "BaseComboMoves": 99,
+      "ExtraMovesPerCast": 1,
+      "SpinDamageSplitOverNHits": 3,
+      "SlamHexRange": 2,
+      "SlamAOEPercent": 0.4,
+      "SpinHexRange": 1,
+      "SpinAOEPercent": 0.5,
+      "SpinKnockupDuration": 10,
+      "PunchBonusPercent": 4,
+      "PunchesForBonus": 2
+    },
+    "name": "李星",
+    "id": "leesin",
+    "cost": 5,
+    "role": "AttackFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 50,
+    "armor": 70,
+    "mr": 70,
+    "as": 0.85,
+    "life": [
+      1300,
+      2340,
+      4212
+    ],
+    "damage": [
+      60,
+      90,
+      135
+    ],
+    "nativeTags": [
+      "GuFeng"
+    ],
+    "model": "session",
+    "ability": {
+      "AutoAttackDamage": [
+        60,
+        90,
+        135
+      ],
+      "SlamDamageAD": [
+        200,
+        320,
+        9900
+      ],
+      "SlamDamageAP": [
+        15,
+        20,
+        660
+      ],
+      "SpinDamagePercent": [
+        1.35,
+        1.35,
+        1.35
+      ],
+      "PunchDamagePercent": [
+        2.25,
+        2.25,
+        2.25
+      ],
+      "BaseComboMoves": [
+        2,
+        2,
+        99
+      ],
+      "ExtraMovesPerCast": [
+        1,
+        1,
+        1
+      ],
+      "SpinDamageSplitOverNHits": [
+        3,
+        3,
+        3
+      ],
+      "SlamHexRange": [
+        2,
+        2,
+        2
+      ],
+      "SlamAOEPercent": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "SpinHexRange": [
+        1,
+        1,
+        1
+      ],
+      "SpinAOEPercent": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "SpinKnockupDuration": [
+        1,
+        1,
+        10
+      ],
+      "PunchBonusPercent": [
+        4,
+        4,
+        4
+      ],
+      "PunchesForBonus": [
+        2,
+        2,
+        2
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 30
+  },
+  "Wukong": {
+    "en": "Wukong",
+    "fourth": {
+      "AutoAttackDamage": 180,
+      "DamageAD": 4250,
+      "ResistStealPerHit": 5,
+      "NumClones": 6,
+      "HealPercentHealth": 0.08,
+      "HealAP": 2500,
+      "HealPercentInitial": 0.3
+    },
+    "name": "悟空",
+    "id": "wukong",
+    "cost": 4,
+    "role": "AttackTank",
+    "range": 1,
+    "mana": 40,
+    "maxMana": 100,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.65,
+    "life": [
+      1350,
+      2430,
+      4374
+    ],
+    "damage": [
+      60,
+      90,
+      135
+    ],
+    "nativeTags": [
+      "GuFeng"
+    ],
+    "model": "session",
+    "ability": {
+      "AutoAttackDamage": [
+        60,
+        90,
+        135
+      ],
+      "DamageAD": [
+        30,
+        45,
+        2500
+      ],
+      "ResistStealPerHit": [
+        5,
+        5,
+        5
+      ],
+      "NumClones": [
+        6,
+        6,
+        6
+      ],
+      "HealPercentHealth": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "HealAP": [
+        400,
+        500,
+        2000
+      ],
+      "HealPercentInitial": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 42
+  },
+  "Alistar": {
+    "en": "Alistar",
+    "fourth": {
+      "AutoAttackDamage": 180,
+      "HexRange": 3,
+      "HealAP": 3000,
+      "HealingIncreaseBasedOnMissingHealthMax": 1,
+      "Damage": 1500,
+      "StunDuration": 8,
+      "Country_HealthThreshold": 450,
+      "Country_Durability": 0.15
+    },
+    "name": "亞歷斯塔",
+    "id": "alistar",
+    "cost": 4,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 70,
+    "maxMana": 155,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.65,
+    "life": [
+      1400,
+      2520,
+      4536
+    ],
+    "damage": [
+      60,
+      90,
+      135
+    ],
+    "nativeTags": [
+      "Country"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        60,
+        90,
+        135
+      ],
+      "HexRange": [
+        3,
+        3,
+        3
+      ],
+      "HealAP": [
+        285,
+        320,
+        2000
+      ],
+      "HealingIncreaseBasedOnMissingHealthMax": [
+        1,
+        1,
+        1
+      ],
+      "Damage": [
+        100,
+        150,
+        2500
+      ],
+      "StunDuration": [
+        1.5,
+        1.75,
+        8
+      ],
+      "Country_HealthThreshold": [
+        450,
+        450,
+        450
+      ],
+      "Country_Durability": [
+        0.15,
+        0.15,
+        0.15
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 30
+  },
+  "Annie": {
+    "en": "Annie",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "TargetDamageAP": 305,
+      "ShieldAP": 700,
+      "ShieldDuration": 4,
+      "BurnLevel": 1,
+      "BurnDuration": 4,
+      "TibbersRadius": 1,
+      "WoundLevel": 33
+    },
+    "name": "安妮",
+    "id": "annie",
+    "cost": 2,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 20,
+    "maxMana": 80,
+    "armor": 45,
+    "mr": 45,
+    "as": 0.6,
+    "life": [
+      900,
+      1620,
+      2916
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "IonicSpark",
+      "Arcanist",
+      "Juggernaut"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "TargetDamageAP": [
+        80,
+        120,
+        180
+      ],
+      "ShieldAP": [
+        300,
+        350,
+        475
+      ],
+      "ShieldDuration": [
+        4,
+        4,
+        4
+      ],
+      "BurnLevel": [
+        1,
+        1,
+        1
+      ],
+      "BurnDuration": [
+        4,
+        4,
+        4
+      ],
+      "TibbersRadius": [
+        1,
+        1,
+        1
+      ],
+      "WoundLevel": [
+        33,
+        33,
+        33
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 30
+  },
+  "Kobuko": {
+    "en": "Kobuko",
+    "fourth": {
+      "APHeal": 85,
+      "MaxHealthHeal": 0.01,
+      "Duration": 8,
+      "HealthPerHype": 0.75,
+      "PermanentScalePerHP": 0.0004,
+      "AutoAttackDamage": 195
+    },
+    "name": "柯布柯",
+    "id": "kobuko",
+    "cost": 1,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 40,
+    "maxMana": 90,
+    "armor": 40,
+    "mr": 40,
+    "as": 0.6,
+    "life": [
+      700,
+      1260,
+      2268
+    ],
+    "damage": [
+      65,
+      97.5,
+      146.25
+    ],
+    "nativeTags": [
+      "Hyperpop",
+      "Frontman"
+    ],
+    "model": "expansion",
+    "ability": {
+      "APHeal": [
+        35,
+        45,
+        60
+      ],
+      "MaxHealthHeal": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "Duration": [
+        8,
+        8,
+        8
+      ],
+      "HealthPerHype": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "PermanentScalePerHP": [
+        0.0004,
+        0.0004,
+        0.0004
+      ],
+      "AutoAttackDamage": [
+        65,
+        97.5,
+        146.25
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 30
+  },
+  "Leona": {
+    "en": "Leona",
+    "fourth": {
+      "AutoAttackDamage": 180,
+      "ShieldAP": 3500,
+      "ShieldDuration": 4,
+      "NumLasers": 25,
+      "LaserDamageAP": 2550,
+      "LaserShowHexRange": 4,
+      "LaserShowFallbackN": 6,
+      "MRShred": 4
+    },
+    "name": "雷歐娜",
+    "id": "leona",
+    "cost": 4,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 60,
+    "maxMana": 115,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.65,
+    "life": [
+      1300,
+      2340,
+      4212
+    ],
+    "damage": [
+      60,
+      90,
+      135
+    ],
+    "nativeTags": [
+      "KDA",
+      "Bodyguard",
+      "Manager"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        60,
+        90,
+        135
+      ],
+      "ShieldAP": [
+        625,
+        775,
+        1500
+      ],
+      "ShieldDuration": [
+        4,
+        4,
+        4
+      ],
+      "NumLasers": [
+        7,
+        7,
+        25
+      ],
+      "LaserDamageAP": [
+        50,
+        75,
+        1500
+      ],
+      "LaserShowHexRange": [
+        2,
+        2,
+        4
+      ],
+      "LaserShowFallbackN": [
+        3,
+        3,
+        6
+      ],
+      "MRShred": [
+        4,
+        4,
+        4
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 30
+  },
+  "Locke": {
+    "en": "Locke",
+    "fourth": {
+      "AutoAttackDamage": 30,
+      "BonusPercentPerNail": 0.15,
+      "SearchHexRange": 4,
+      "APDamage": 680,
+      "AP_DamageOnAttack": 850,
+      "FinalAPDamage": 4250
+    },
+    "name": "洛克",
+    "id": "locke",
+    "cost": 4,
+    "role": "MagicAssassin",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 25,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.85,
+    "life": [
+      1000,
+      1800,
+      3240
+    ],
+    "damage": [
+      10,
+      15,
+      22.5
+    ],
+    "nativeTags": [
+      "Rock",
+      "Swiftstriker"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        10,
+        15,
+        22.5
+      ],
+      "BonusPercentPerNail": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "SearchHexRange": [
+        4,
+        4,
+        4
+      ],
+      "APDamage": [
+        15,
+        22,
+        400
+      ],
+      "AP_DamageOnAttack": [
+        50,
+        75,
+        500
+      ],
+      "FinalAPDamage": [
+        125,
+        185,
+        2500
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 54
+  },
+  "Lulu": {
+    "en": "Lulu",
+    "fourth": {
+      "AutoAttackDamage": 105,
+      "WildGrowthHealth": 670,
+      "Damage": 1200,
+      "WhimsyDuration": 5,
+      "WildGrowthDuration": 5,
+      "WhimsyASFlat": 0.35,
+      "WhimsyAS_AP": 0.85,
+      "WildGrowthTickInterval": 1,
+      "WildGrowthPerTickDamage": 75,
+      "WhimsyMagicDamageBonus": 75
+    },
+    "name": "露璐",
+    "id": "lulu",
+    "cost": 2,
+    "role": "MagicCaster",
+    "range": 4,
+    "mana": 0,
+    "maxMana": 40,
+    "armor": 30,
+    "mr": 30,
+    "as": 0.75,
+    "life": [
+      550,
+      990,
+      1782.0000000000002
+    ],
+    "damage": [
+      35,
+      52.5,
+      78.75
+    ],
+    "nativeTags": [
+      "Hyperpop",
+      "Choreographer"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        35,
+        52.5,
+        78.75
+      ],
+      "WildGrowthHealth": [
+        175,
+        260,
+        395
+      ],
+      "Damage": [
+        400,
+        600,
+        900
+      ],
+      "WhimsyDuration": [
+        5,
+        5,
+        5
+      ],
+      "WildGrowthDuration": [
+        5,
+        5,
+        5
+      ],
+      "WhimsyASFlat": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "WhimsyAS_AP": [
+        0.45,
+        0.55,
+        0.65
+      ],
+      "WildGrowthTickInterval": [
+        1,
+        1,
+        1
+      ],
+      "WildGrowthPerTickDamage": [
+        20,
+        30,
+        45
+      ],
+      "WhimsyMagicDamageBonus": [
+        20,
+        30,
+        45
+      ]
+    },
+    "release": 9,
+    "projectile": 1800,
+    "lock": 30
+  },
+  "Nidalee": {
+    "en": "Nidalee",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "ExtraDamagePercentPerPounce": 0.75,
+      "SpearDamageAP": 9999,
+      "PounceDamageAP": 3400,
+      "FlowerDamageAP": 850,
+      "AOEHexRange": 1,
+      "HealAP": 5100,
+      "NumPounces": 99,
+      "PounceSearchRadius": 2,
+      "UniqueHumanDurability": 0,
+      "UniqueCougarDA": 0,
+      "HealthThresholdCougar": 0.75,
+      "HealthThresholdHuman": 0.5,
+      "WeakenLevel": 0,
+      "WeakenDuration": 0,
+      "NumFlowers": 3,
+      "HealPercentWeaken": 0,
+      "CougarManaReduction": 15,
+      "3Star5CostMaxHealthRegen": 0.2
+    },
+    "name": "奈德麗",
+    "id": "nidalee",
+    "cost": 5,
+    "role": "MagicFighter",
+    "range": 6,
+    "mana": 20,
+    "maxMana": 45,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.8,
+    "life": [
+      1200,
+      2160,
+      3888.0000000000005
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "Mariachi",
+      "Choreographer"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "ExtraDamagePercentPerPounce": [
+        0.4,
+        0.4,
+        0.75
+      ],
+      "SpearDamageAP": [
+        360,
+        540,
+        8000
+      ],
+      "PounceDamageAP": [
+        150,
+        225,
+        4000
+      ],
+      "FlowerDamageAP": [
+        80,
+        120,
+        500
+      ],
+      "AOEHexRange": [
+        1,
+        1,
+        1
+      ],
+      "HealAP": [
+        350,
+        525,
+        2000
+      ],
+      "NumPounces": [
+        4,
+        4,
+        99
+      ],
+      "PounceSearchRadius": [
+        2,
+        2,
+        2
+      ],
+      "UniqueHumanDurability": [
+        0,
+        0,
+        0
+      ],
+      "UniqueCougarDA": [
+        0,
+        0,
+        0
+      ],
+      "HealthThresholdCougar": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "HealthThresholdHuman": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "WeakenLevel": [
+        0,
+        0,
+        0
+      ],
+      "WeakenDuration": [
+        0,
+        0,
+        0
+      ],
+      "NumFlowers": [
+        3,
+        3,
+        3
+      ],
+      "HealPercentWeaken": [
+        0,
+        0,
+        0
+      ],
+      "CougarManaReduction": [
+        15,
+        15,
+        15
+      ],
+      "3Star5CostMaxHealthRegen": [
+        0,
+        0,
+        0.2
+      ]
+    },
+    "release": 9,
+    "projectile": 1800,
+    "lock": 30
+  },
+  "Pyke": {
+    "en": "Pyke",
+    "fourth": {
+      "AutoAttackDamage": 210,
+      "ExecuteAP": 0.85,
+      "ExecuteBase": 0.08,
+      "ExecutesForBigBoom": 1,
+      "BigBoomADDamage": 4000,
+      "DashADDamage": 1360,
+      "ShadowADDamage": 2720,
+      "PercentDealtToOtherUnits": 0.3
+    },
+    "name": "派克",
+    "id": "pyke",
+    "cost": 5,
+    "role": "AttackFighter",
+    "range": 1,
+    "mana": 0,
+    "maxMana": 30,
+    "armor": 65,
+    "mr": 65,
+    "as": 0.85,
+    "life": [
+      1200,
+      2160,
+      3888.0000000000005
+    ],
+    "damage": [
+      70,
+      105,
+      157.5
+    ],
+    "nativeTags": [
+      "Rock",
+      "Renegade"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        70,
+        105,
+        157.5
+      ],
+      "ExecuteAP": [
+        0.02,
+        0.02,
+        0.85
+      ],
+      "ExecuteBase": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "ExecutesForBigBoom": [
+        5,
+        5,
+        1
+      ],
+      "BigBoomADDamage": [
+        300,
+        470,
+        8000
+      ],
+      "DashADDamage": [
+        90,
+        135,
+        1000
+      ],
+      "ShadowADDamage": [
+        320,
+        480,
+        1600
+      ],
+      "PercentDealtToOtherUnits": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 30
+  },
+  "Rakan": {
+    "en": "Rakan",
+    "fourth": {
+      "AutoAttackDamage": 195,
+      "NumFeathers": 32,
+      "APDamage": 6000,
+      "NumRepeatsBase": 99,
+      "NumRepeatsPerKill": 0,
+      "KnockupDuration": 0.75,
+      "CloneHealthMulitiplier": 0.5,
+      "CloneDamageMultiplier": 0.3,
+      "NumClones": 9
+    },
+    "name": "銳空",
+    "id": "rakan",
+    "cost": 7,
+    "role": "MagicAssassin",
+    "range": 2,
+    "mana": 0,
+    "maxMana": 55,
+    "armor": 80,
+    "mr": 80,
+    "as": 0.9,
+    "life": [
+      1450,
+      2610,
+      4698
+    ],
+    "damage": [
+      65,
+      97.5,
+      146.25
+    ],
+    "nativeTags": [
+      "BoyBand",
+      "Choreographer"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        65,
+        97.5,
+        146.25
+      ],
+      "NumFeathers": [
+        8,
+        8,
+        32
+      ],
+      "APDamage": [
+        125,
+        210,
+        2400
+      ],
+      "NumRepeatsBase": [
+        0,
+        0,
+        99
+      ],
+      "NumRepeatsPerKill": [
+        0,
+        0,
+        0
+      ],
+      "KnockupDuration": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "CloneHealthMulitiplier": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "CloneDamageMultiplier": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "NumClones": [
+        2,
+        2,
+        9
+      ]
+    },
+    "release": 9,
+    "projectile": 1800,
+    "lock": 30
+  },
+  "Swain": {
+    "en": "Swain",
+    "fourth": {
+      "AutoAttackDamage": 135,
+      "MaxHealthGainAP": 500,
+      "DamagePassiveTransformed": 80,
+      "DamageIncreaseForSubsequentCasts": 20,
+      "HealAndDamageTickRate": 0.5,
+      "HealAPForSubsequentCasts": 600
+    },
+    "name": "斯溫",
+    "id": "swain",
+    "cost": 3,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 70,
+    "maxMana": 120,
+    "armor": 50,
+    "mr": 50,
+    "as": 0.6,
+    "life": [
+      1100,
+      1980,
+      3564.0000000000005
+    ],
+    "damage": [
+      40,
+      60,
+      90
+    ],
+    "nativeTags": [
+      "Rock",
+      "Arcanist",
+      "Frontman"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        40,
+        60,
+        90
+      ],
+      "MaxHealthGainAP": [
+        220,
+        275,
+        400
+      ],
+      "DamagePassiveTransformed": [
+        20,
+        30,
+        48
+      ],
+      "DamageIncreaseForSubsequentCasts": [
+        5,
+        8,
+        12
+      ],
+      "HealAndDamageTickRate": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "HealAPForSubsequentCasts": [
+        275,
+        350,
+        475
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 30
+  },
+  "Tibbers": {
+    "en": "Tibbers",
+    "fourth": {
+      "AutoAttackDamage": 150,
+      "EnrageHealth": 1200,
+      "ShieldDuration": 4,
+      "DecayOverSeconds": 6,
+      "ShieldAP": 1000,
+      "EnrageAS": 2,
+      "EnrageAD": 1,
+      "EnrageThreshold": 0.3
+    },
+    "name": "泰貝爾",
+    "id": "tibbers",
+    "cost": 3,
+    "role": "AttackTank",
+    "range": 1,
+    "mana": 40,
+    "maxMana": 100,
+    "armor": 50,
+    "mr": 50,
+    "as": 0.65,
+    "life": [
+      1000,
+      1800,
+      3240
+    ],
+    "damage": [
+      50,
+      75,
+      112.5
+    ],
+    "nativeTags": [
+      "IonicSpark",
+      "Bodyguard"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        50,
+        75,
+        112.5
+      ],
+      "EnrageHealth": [
+        300,
+        500,
+        800
+      ],
+      "ShieldDuration": [
+        4,
+        4,
+        4
+      ],
+      "DecayOverSeconds": [
+        6,
+        6,
+        6
+      ],
+      "ShieldAP": [
+        550,
+        650,
+        800
+      ],
+      "EnrageAS": [
+        2,
+        2,
+        2
+      ],
+      "EnrageAD": [
+        1,
+        1,
+        1
+      ],
+      "EnrageThreshold": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "release": 11,
+    "projectile": null,
+    "lock": 22
+  },
+  "Zac": {
+    "en": "Zac",
+    "fourth": {
+      "AutoAttackDamage": 195,
+      "ChargeDuration": 2,
+      "HealHPPercent": 0.12,
+      "Durability": 0.5,
+      "HealAP": 9999,
+      "DamageAP": 9999,
+      "KnockupDuration": 99,
+      "HealTickRate": 0.25,
+      "HealPercentInitial": 0.4,
+      "HexRangeAOE": 1
+    },
+    "name": "札克",
+    "id": "zac",
+    "cost": 4,
+    "role": "MagicTank",
+    "range": 1,
+    "mana": 60,
+    "maxMana": 110,
+    "armor": 60,
+    "mr": 60,
+    "as": 0.6,
+    "life": [
+      1300,
+      2340,
+      4212
+    ],
+    "damage": [
+      65,
+      97.5,
+      146.25
+    ],
+    "nativeTags": [
+      "BeachPop",
+      "Juggernaut"
+    ],
+    "model": "expansion",
+    "ability": {
+      "AutoAttackDamage": [
+        65,
+        97.5,
+        146.25
+      ],
+      "ChargeDuration": [
+        2,
+        2,
+        1
+      ],
+      "HealHPPercent": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "Durability": [
+        0.15,
+        0.15,
+        0.5
+      ],
+      "HealAP": [
+        475,
+        525,
+        1500
+      ],
+      "DamageAP": [
+        250,
+        375,
+        3500
+      ],
+      "KnockupDuration": [
+        0.5,
+        0.5,
+        4
+      ],
+      "HealTickRate": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "HealPercentInitial": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "HexRangeAOE": [
+        1,
+        1,
+        2
+      ]
+    },
+    "release": 9,
+    "projectile": null,
+    "lock": 30
+  }
+}

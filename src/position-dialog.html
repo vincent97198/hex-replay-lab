@@ -1,0 +1,46 @@
+<dialog id="load" aria-labelledby="loadTitle">
+  <div class="pos-title"><h2 id="loadTitle">匯入站位</h2><button id="cancel" aria-label="關閉匯入視窗">✕</button></div>
+  <div class="pos-body">
+    <section id="posStart">
+      <button id="posPick" class="pos-drop" type="button">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 21v4q0 2 2 2h18q2 0 2-2v-4M16 22V5m-7 7 7-7 7 7"/></svg>
+        <strong>拖入對戰截圖，或直接貼上</strong>
+        <span>按 Ctrl+V 貼上 MetaTFT 雙方棋盤，或點這裡選檔</span>
+        <em>選擇圖片或站位檔</em>
+      </button>
+      <input type="file" hidden id="file" accept="image/png,image/jpeg,image/webp,.txt,.json" aria-label="選取圖片或站位檔">
+      <div class="pos-or"><span>或用站位碼與文字</span></div>
+      <textarea id="posText" rows="4" spellcheck="false" aria-label="站位碼或文字" placeholder="貼上 TFT19 站位碼，或每行輸入一位角色&#10;A1 燼 2星 無盡之刃,巨人殺手&#10;D5 伊芙琳 3星"></textarea>
+      <p class="pos-note">A–G 由左到右，1–4 為上方，5–8 為下方。圖片只在本機辨識。</p>
+    </section>
+    <section id="posReview" hidden>
+      <div class="pos-left">
+        <div class="pos-switch"><strong id="posSummary">匯入預覽</strong><button id="posAdjust">調整截圖範圍</button></div>
+        <div id="posMini" aria-label="預覽棋盤"></div>
+        <div id="posCrop" hidden>
+          <canvas id="posFrame" width="480" height="440" aria-label="拖曳框選完整雙方棋盤"></canvas>
+          <p class="pos-note">拖曳框選整張對戰圖，讓格心對準棋子。可拖移框線內部微調。</p>
+          <div class="pos-switch"><button id="posAuto">自動定位</button><button id="posRescan" class="primary">重新辨識</button></div>
+        </div>
+        <p class="pos-note" id="posMiniHint">點空格補上角色，點頭像修正星級或裝備。</p>
+      </div>
+      <div class="pos-right">
+        <div class="pos-switch"><label for="posScope">套用範圍</label><select id="posScope"><option value="both">雙方</option><option value="0">只換上方</option><option value="1">只換下方</option></select></div>
+        <div id="posReviewList"></div>
+        <div id="posEdit" hidden>
+          <div class="pos-switch"><strong id="posEditName">編輯</strong><button id="posRemove">移除此格</button></div>
+          <p class="pos-note" id="posIssues"></p>
+          <label>角色<select id="posHero"></select></label>
+          <label>星級<select id="posStar"><option value="1">一星</option><option value="2">二星</option><option value="3">三星</option></select></label>
+          <div id="posGear"></div>
+          <p id="posError" role="alert"></p>
+          <div class="pos-edit-actions"><button id="posKeep">取消編輯</button><button id="posSave" class="primary">確認此格</button></div>
+        </div>
+      </div>
+    </section>
+    <div id="posBusy" hidden role="status">辨識中…</div>
+    <p id="report" role="status" aria-live="polite"></p>
+  </div>
+  <div class="pos-footer"><button id="posReturn" hidden>重新匯入</button><button id="posCopy">複製目前站位</button><button id="posParse" class="primary" disabled>預覽站位</button><button id="posApply" class="primary" hidden>套用站位</button></div>
+</dialog>
+<div id="fileDrop" hidden>放開以預覽站位</div>

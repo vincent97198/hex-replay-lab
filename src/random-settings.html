@@ -1,0 +1,44 @@
+<div id="rollBar" role="group" aria-label="隨機種子與重擲">
+  <button id="rollRound" type="button" disabled title="重擲未鎖定的種子，立即開戰">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="6" r="1.5"/><circle cx="14" cy="6" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="6" cy="14" r="1.5"/><circle cx="14" cy="14" r="1.5"/></svg>
+    重擲開戰
+  </button>
+  <div class="seedUnit">
+    <button id="rollCrit" type="button">暴擊 <span id="critValue">1</span></button>
+    <button id="lockCrit" class="seedLock" type="button" aria-label="鎖定暴擊種子" aria-pressed="false">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="8" width="11" height="8" rx="2"/><path d="M5.5 8V5a3.5 3.5 0 0 1 7 0v3"/></svg>
+    </button>
+  </div>
+  <div class="seedUnit">
+    <button id="rollPath" type="button">尋路 <span id="pathValue">19</span></button>
+    <button id="lockPath" class="seedLock" type="button" aria-label="鎖定索敵與尋路種子" aria-pressed="false">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="8" width="11" height="8" rx="2"/><path d="M5.5 8V5a3.5 3.5 0 0 1 7 0v3"/></svg>
+    </button>
+  </div>
+  <button id="critSettings" type="button" aria-haspopup="dialog" title="指定、複製種子或更改開戰模式">固定重播 ▾</button>
+</div>
+<dialog id="settings" aria-labelledby="rollTitle">
+  <div class="row split"><h2 id="rollTitle">暴擊與尋路</h2><button id="dismiss" type="button" aria-label="關閉隨機設定">✕</button></div>
+  <p>點棋盤下方的「暴擊」或「尋路」可分別重擲。鎖定後，重擲會保留那顆種子。</p>
+  <div class="seedFields">
+    <label>開戰模式<select id="roundPolicy"><option value="fixed">固定重播</option><option value="auto">每場重抽</option></select></label>
+    <label>傷害模式<select id="critMode"><option value="roll">逐次抽取暴擊</option><option value="mean">平均傷害</option></select></label>
+    <label>暴擊種子<input type="number" min="1" max="999999" step="1" id="seed" value="1" required></label>
+    <label>索敵與尋路種子<input type="number" min="1" max="999999" step="1" id="tieSeed" value="19" required></label>
+    <label class="seedKeep"><input type="checkbox" id="keepCrit">鎖定暴擊</label>
+    <label class="seedKeep"><input type="checkbox" id="keepPath">鎖定索敵與尋路</label>
+  </div>
+  <p id="policyHint"></p>
+  <div class="seedPair">
+    <input type="text" id="seedPair" autocomplete="off" spellcheck="false" aria-label="暴擊／尋路種子組合" placeholder="暴擊 / 尋路">
+    <button id="copySeeds" type="button">複製種子</button>
+  </div>
+  <p id="seedNote" role="status">可以直接貼上種子組合。暴擊在前，尋路在後。</p>
+  <details>
+    <summary>種子影響哪些結果？</summary>
+    <p>暴擊種子決定每次暴擊抽值。平均傷害模式按期望值計算，不抽暴擊。無盡之刃、寶石手套或啟動叛逆者可讓技能暴擊。</p>
+    <p>尋路種子影響同級等距的索敵、搶格與部分技能和臨時裝備的抽選。若只有一條可行路線，換種子也可能走同一路。</p>
+    <p>搜尋站位與比較唱片面會另取多組種子，每組都用相同種子比較雙方方案。</p>
+  </details>
+  <div class="seedActions"><button id="next" type="button">暴擊種子 +1</button><button class="go" id="apply" type="button">套用並回到開場</button></div>
+</dialog>

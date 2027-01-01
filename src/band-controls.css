@@ -1,0 +1,18 @@
+#bandControls{border:1px solid #354c5f;background:#0e1826;border-radius:9px;padding:8px;margin:0 0 9px;font-size:12px}
+#bandControls[hidden]{display:none}
+#bandControls .bandSpot,#bandControls .bandSinger{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#bandControls .bandSpot strong{color:#ffd275}
+#bandControls .bandSpot button{padding:4px 6px;color:#ffe2a4;border-color:#806c3c;background:#302b1f;font-size:12px}
+#bandControls .bandSpot button[aria-pressed=true]{color:#28200d;background:#ffdc84}
+#bandControls .bandSpot+.bandSinger{margin-top:9px;border-top:1px solid #36424c;padding-top:7px}
+#bandControls .bandSinger strong{color:#ffc3ea}
+#bandControls .bandSinger small{color:#a1b7cd;font-size:11px}
+#bandControls .bandSinger .thumb{width:25px;height:25px;border-radius:5px;background-size:cover}
+#bandControls select{width:100%;padding:4px 6px;font-size:12px;margin-top:5px}
+@media(max-width:1130px){#bandControls{max-width:260px;margin:5px 0}}
+#quickTypes{flex-wrap:wrap}
+#quickTypes button{flex:1 0 auto}
+#shopFilter{flex-wrap:wrap}
+#shopFilter button{padding:4px 7px}
+#trayGrid button .thumb[data-radiant]{border-color:#ffdf79}
+#workshop .gearLegend{color:#ffe795}

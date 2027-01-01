@@ -1,0 +1,14 @@
+#gear .worn button[data-worn]{touch-action:none}
+#gear .worn:has(.eject) button[data-worn]{cursor:grab}
+#gear .worn button[data-worn][aria-pressed=true]{box-shadow:inset 0 0 0 2px #ffda74;background:#423824;color:#ffe2a2}
+#arrangeBar #cancelTransfer{border-color:#8c7549;color:#ffdf96;background:#322c20}
+#arrangeBar #cancelTransfer:hover{background:#463820}
+#arrangeBar #cancelTransfer[hidden]{display:none}
+#reserveZone #itemDropHint[hidden],#reserveZone.removing-item #offBoardHint{display:none}
+#reserveZone.removing-item{color:#ffdaca;background:#452820;border-color:#c97b62}
+#reserveZone.removing-item #itemDropHint{font-weight:600}
+#dragThumb[data-unequip=true] .thumb{border-color:#ff987a;box-shadow:0 0 0 3px #ff987a42}
+#dragThumb[data-unequip=true]::after{
+  content:'×';position:absolute;top:-6px;right:-6px;border-radius:50%;
+  width:22px;height:22px;text-align:center;background:#ff987a;color:#29100b;font:700 18px/22px sans-serif
+}

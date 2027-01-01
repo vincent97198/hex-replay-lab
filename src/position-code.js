@@ -1,0 +1,295 @@
+// Portable opening positions. No art, runtime battle state, roster defaults,
+// browser storage, network calls, or catalog indices in the interchange format.
+(function(root){
+'use strict';
+const Loadout=typeof module==='object'?require('./loadout'):root.Loadout;
+const {catalog}=typeof module==='object'?require('./equipment'):root.Equipment;
+const prefix='TFT19:';
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const norm=s=>s.normalize('NFKC').replace(/\uFE0F/g,'').trim();
+const fold=s=>norm(s).toLowerCase().replace(/[\s'’‘._\-·/]+/g,'');
+const cell=u=>String.fromCharCode(65+u.c)+(u.r+1);
+const heroes=new Map(),items=new Map();
+const itemCode=p=>p.category==='光明'?'r_'+p.key:p.key;
+const localized=typeof module==='object'?require('./locale-data.cjs')():null;
+const namesFor=name=>localized?.[name]||root.SiteLocale?.aliases(name)||[];
+function aliases(map,key,names){
+  for(const name of names)if(name)map.set(fold(name),key);
+}
+for(const [en,p] of Object.entries(Loadout.pool))aliases(heroes,en,[en,p.name,...namesFor(p.name)]);
+for(const [name,p] of Object.entries(catalog))aliases(items,name,[name,itemCode(p),p.icon,...namesFor(name)]);
+for(const [en,names] of Object.entries({
+  Akali_TrueDamage:['Akali TD','TD Akali','True Damage Akali','阿卡莉 True Damage','TD 阿卡莉'],
+  AkaliKDA:['KDA Akali','KDA 阿卡莉'],SeraphineIndie:['Seraphine','瑟拉芬'],
+  Nunu:['Nunu & Willump','Nunu and Willump'],DrMundo:['Mundo','蒙多'],RenataGlasc:['Renata'],
+  BaronNashor:['Baron','巴龍納什'],Jhin:['烬'],Jinx:['金克絲','金克丝'],Vi:['蔚','菲愛','非愛'],Ahri:['阿離'],Yuumi:['貓咪','猫咪'],
+  Shyvana:['龍女','龙女'],MissFortune:['MF'],TwistedFate:['TF'],Kaisa:['卡莎'],
+  Qiyana:['奇亞娜','奇亚娜'],Kennen:['凱南'],Yasuo:['亞索','亚索'],Vladimir:['吸血鬼']
+}))if(own(Loadout.pool,en))aliases(heroes,en,names);
+const extraItems={
+  infinity:['IE','無盡'],giant:['GS','巨殺'],plate:['Gargoyle Stoneplate','Gargoyle','石像鬼'],
+  visage:['Spirit Visage','振奮'],spark:['Ionic Spark'],sunfire:['Sunfire Cape','日炎'],
+  warmog:["Warmog's Armor",'好戰'],dragon:["Dragon's Claw",'龍爪'],bramble:['Bramble Vest','反甲'],
+  vow:["Protector's Vow"],steadfast:['Steadfast Heart'],even:['Evenshroud'],slayer:['Slayer Emblem'],
+  rageblade:['Guinsoo','鬼索','羊刀'],deathcap:['死帽','大帽'],shojin:['青龍刀'],
+  jeweled:['JG','法爆'],gunblade:['科技槍'],justice:['HoJ','正義'],titan:['泰坦'],
+  quicksilver:['QSS','水銀'],blue:['藍霸符'],red:['紅霸符'],whisper:['LW','耳語']
+};
+for(const [name,p] of Object.entries(catalog))aliases(items,name,extraItems[itemCode(p)]||[]);
+function fail(i,why){throw Error('第 '+i+' 行，'+why)}
+function lookup(map,token,i){
+  const key=typeof token==='string'?fold(token):'';
+  if(map.has(key))return map.get(key);
+  if(map===heroes&&['akali','阿卡莉'].includes(key))fail(i,'阿卡莉請指定 TD 或 K/DA');
+  const shown=typeof token==='string'?'「'+token.slice(0,60)+'」':'';
+  fail(i,(map===heroes?'無法辨識角色':'無法辨識裝備')+shown);
+}
+function coordinates(token,i){
+  const match=typeof token==='string'&&/^([A-G])([1-8])$/i.exec(norm(token));
+  if(!match)fail(i,'座標應為 A1 至 G8，例如 D5');
+  return {c:match[1].toUpperCase().charCodeAt(0)-65,r:+match[2]-1};
+}
+const teamKeys=['spotlight','rising','seraphineForm'];
+function checkRecord(o,line,fields){
+  if(!o||typeof o!=='object'||Array.isArray(o))fail(line,'設定必須是物件');
+  const proto=Object.getPrototypeOf(o);
+  if(proto!==null&&Object.getPrototypeOf(proto)!==null)fail(line,'設定包含不允許的欄位');
+  for(const k of Object.keys(o)){
+    if(k==='constructor'||k==='prototype'||k==='__proto__'||fields&&!fields.includes(k))
+      fail(line,'設定包含不允許的欄位');
+  }
+}
+// The exporter accepts a full UI settings array, but only these three
+// choices leave the page. The decoder never spreads untrusted objects.
+function options(raw,project=false,lines=[]){
+  if(!Array.isArray(raw)||raw.length!==2)fail(1,'teams 必須包含上下兩隊的設定');
+  return [0,1].map(k=>{
+    const source=raw[k],line=lines[k]||1,out={};
+    checkRecord(source,line,project?null:teamKeys);
+    for(const key of teamKeys){
+      if(!own(source,key)||source[key]===undefined)continue;
+      const value=source[key];
+      if(key==='spotlight'){
+        checkRecord(value,line,['r','c']);
+        const {r,c}=value;
+        if(!own(value,'r')||!own(value,'c')||!Number.isInteger(r)||!Number.isInteger(c)||
+           c<0||c>6||Math.floor(r/4)!==k)fail(line,'聚光燈必須位於己方半場');
+        out.spotlight={r,c};
+      }else if(key==='rising'){
+        if(!Number.isSafeInteger(value)||value<0)fail(line,'累計三星數必須是非負整數');
+        out.rising=value;
+      }else{
+        if(![1,2,3].includes(value))fail(line,'瑟菈紛形態必須為 1、2 或 3');
+        out.seraphineForm=value;
+      }
+    }
+    return out;
+  });
+}
+function attach(data,teams){
+  if(teams?.some(t=>Object.keys(t).length))data.teams=teams;
+  return data;
+}
+function readTeam(line,i,teams,seen){
+  const [head,...fields]=norm(line).split(':');
+  if(!/^@[01]$/.test(head)||!fields.length)fail(i,'隊伍設定格式錯誤');
+  const k=+head[1];
+  if(seen.has(k))fail(i,'隊伍設定重複');
+  seen.add(k);
+  for(const field of fields){
+    const match=/^(spotlight|rising|seraphineForm)=([^=]+)$/.exec(field);
+    if(!match)fail(i,'設定包含不允許的欄位');
+    const [,key,value]=match;
+    if(own(teams[k],key))fail(i,'隊伍設定重複');
+    if(key==='spotlight')teams[k].spotlight=coordinates(value,i);
+    else{
+      if(!/^[0-9]{1,16}$/.test(value))fail(i,'隊伍設定格式錯誤');
+      teams[k][key]=Number(value);
+    }
+  }
+}
+// All import paths, including JSON and the encoder, share validation. Only
+// canonical opening fields are passed on; arbitrary derived stats are ignored.
+function collect(entries){
+  const rows=[],bench=[],warnings=[],occupied=new Map();
+  for(const {line:i,unit:o,reserve} of entries){
+    if(!o||typeof o!=='object'||Array.isArray(o))fail(i,'棋子資料必須是物件');
+    checkRecord(o,i);
+    const {c,r}=own(o,'cell')?coordinates(o.cell,i):o;
+    if(!Number.isInteger(c)||!Number.isInteger(r)||c<0||c>6||r<0||r>7)
+      fail(i,'座標超出棋盤，欄 c 為 0–6，列 r 為 0–7');
+    if((own(o,'c')&&o.c!==c)||(own(o,'r')&&o.r!==r))fail(i,'格號和列欄座標互相矛盾');
+    const team=r<4?0:1;
+    if(own(o,'team')&&![0,1].includes(o.team))fail(i,'隊伍 team 必須是 0 或 1');
+    if(own(o,'team')&&o.team!==team)fail(i,'隊伍與 '+cell({c,r})+' 所在半場不符');
+    const en=lookup(heroes,own(o,'en')?o.en:o.name,i);
+    const star=own(o,'star')?o.star:own(o,'stars')?o.stars:1;
+    if(own(o,'stars')&&o.stars!==star)fail(i,'星級欄位互相矛盾');
+    if(!Number.isInteger(star)||star<1||star>3)fail(i,'星級必須是 1 至 3 的整數');
+    if(star>Loadout.cap(en))fail(i,Loadout.pool[en].name+'為四費以上角色，最多二星');
+    const names=own(o,'items')?o.items:[];
+    if(!Array.isArray(names)||names.length>3)fail(i,'items 必須是最多三件裝備的陣列');
+    const gear=Array.from(names,n=>lookup(items,n,i));
+    if(own(o,'bias')&&typeof o.bias!=='boolean')fail(i,'主推 bias 必須是布林值');
+    const err=Loadout.reason(en,gear);
+    if(err)fail(i,err);
+    const u=Loadout.row({en,c,r,team,star,items:gear,bias:o.bias});
+    if(o.bias&&!u.bias)fail(i,'主推僅適用於心鋼之聲成員');
+    if(own(o,'oldIndex')){
+      if(!reserve||!Number.isInteger(o.oldIndex)||o.oldIndex<0||o.oldIndex>=56)
+        fail(i,'只有備戰棋子可指定原索引 0–55');
+      u.oldIndex=o.oldIndex;
+    }
+    if(reserve){bench.push(u);continue}
+    const pos=cell(u);
+    if(occupied.has(pos))fail(i,pos+' 重複放置，已在第 '+occupied.get(pos)+' 行使用');
+    occupied.set(pos,i);rows.push(u);
+  }
+  // Preserve insertion order across both teams. The absolute actor index
+  // participates in target and critical-hit draws, even after a team switch.
+  return {rows,bench,warnings};
+}
+function fromArrays(rows,bench,lines={}){
+  if(!Array.isArray(rows)||!Array.isArray(bench))fail(1,'rows 與 bench 必須是陣列');
+  if(rows.length>56||bench.length>56)fail(1,'每份站位最多 56 格');
+  const entries=[];
+  for(const [key,list] of [['rows',rows],['bench',bench]]){
+    for(const [j,unit] of list.entries())
+      entries.push({unit,reserve:key==='bench',line:lines[key]?.[j]??entries.length+1});
+  }
+  return collect(entries);
+}
+function serialize(rows,bench,compact,teams){
+  const data=fromArrays(rows,bench);
+  function print(u,reserve){
+    const start=(reserve?(compact?'~':'備戰 '):'')+cell(u);
+    const parts=[start,compact?u.en:u.name,compact?u.star:u.star+'星'];
+    if(u.items.length)parts.push(compact?u.items.map(n=>itemCode(catalog[n])).join('+'):u.items.join('、'));
+    if(u.bias)parts.push(compact?'!':'主推');
+    if(reserve&&own(u,'oldIndex'))parts.push('@'+u.oldIndex);
+    return parts.join(compact?':':' ');
+  }
+  const records=[...data.rows.map(u=>print(u,false)),...data.bench.map(u=>print(u,true))];
+  if(teams!==undefined){
+    const safe=options(teams,true);
+    if(!records.length&&safe.some(t=>Object.keys(t).length))records.push('[]');
+    for(const [k,settings] of safe.entries()){
+      const cols=Object.entries(settings).map(([key,v])=>key+'='+(key==='spotlight'?cell(v):v));
+      if(cols.length)records.push('@'+k+':'+cols.join(':'));
+    }
+  }
+  return (compact?prefix:'')+(records.length?records.join(compact?';':'\n'):'[]');
+}
+// Find top-level array element lines in an already valid JSON document.
+// Strings, item lists and nested profile fields never count as extra rows.
+function jsonLines(s){
+  const result={rows:[],bench:[],teams:[]},stack=[];
+  let line=1,name='';
+  for(const match of s.matchAll(/"(?:[^"\\]|\\.)*"|\n|[{}\[\],:]|[^\s{}\[\],:"]+/g)){
+    const t=match[0],parent=stack.at(-1);
+    if(t==='\n'){line++;continue}
+    if(parent?.key){
+      if(t===',')parent.next=true;
+      else if(t!==']'&&parent.next){result[parent.key].push(line);parent.next=false}
+    }
+    if(stack.length===1&&parent.type==='{'&&t[0]==='"')name=JSON.parse(t);
+    if(t==='{'||t==='['){
+      const key=t==='['&&(!stack.length?'rows':stack.length===1&&parent.type==='{'&&
+        ['rows','bench','teams'].includes(name)?name:null);
+      stack.push({type:t,key,next:true});
+    }else if(t==='}'||t===']')stack.pop();
+  }
+  return result;
+}
+function json(s){
+  let data;
+  try{data=JSON.parse(s)}catch(e){
+    const at=/position (\d+)/i.exec(e.message);
+    const line=/line (\d+)/i.exec(e.message);
+    fail(line?+line[1]:s.slice(0,at?+at[1]:s.length).split('\n').length,'JSON 格式錯誤，請檢查雙引號、逗號和括號');
+  }
+  if(Array.isArray(data))data={rows:data};
+  checkRecord(data,1);
+  const lines=jsonLines(s);
+  return attach(fromArrays(data.rows,own(data,'bench')?data.bench:[],lines),
+    own(data,'teams')?options(data.teams,false,lines.teams):undefined);
+}
+function take(tokens,map,i){
+  // Longest match handles names containing spaces such as Miss Fortune,
+  // K/DA Akali and Hand of Justice. Delimiters remain hard boundaries.
+  let key,count=0;
+  for(let n=1;n<=Math.min(6,tokens.length);n++){
+    if(tokens[n-1]==='|')break;
+    const id=fold(tokens.slice(0,n).join(' '));
+    if(map.has(id)){key=map.get(id);count=n}
+  }
+  if(!count)return lookup(map,tokens[0],i);
+  tokens.splice(0,count);
+  return key;
+}
+function lineUnit(raw,i){
+  let s=norm(raw).replace(/K\s*\/\s*DA/gi,'KDA');
+  const reserve=/^(?:~|備戰(?:區)?|备战(?:区)?|bench\b)/i.test(s);
+  if(reserve)s=s.replace(/^(?:~|備戰(?:區)?|备战(?:区)?|bench\b)[\s:|,]*/i,'');
+  const position=/^([A-Za-z]\d+)/.exec(s);
+  const coords=coordinates(position?.[1],i);
+  s=s.slice(position[1].length).replace(/^[-\s:|,、;]+/,'')
+    .replace(/([a-z\u3400-\u9fff])(?=[\d*★☆⭐])/gi,'$1 ')
+    .replace(/(\d)\s*-\s*(stars?)\b/gi,'$1$2')
+    .replace(/(\d星|[★☆⭐*]+)(?=[a-z\u3400-\u9fff])/gi,'$1 ')
+    .replace(/[,;:|+、/]+/g,' | ').replace(/\s+[-–—]\s+/g,' | ').trim();
+  const tokens=s?s.split(/\s+/):[];
+  const unit={...coords,en:take(tokens,heroes,i),items:[]};
+  while(tokens.length){
+    const t=tokens[0];
+    if(t==='|'){tokens.shift();continue}
+    if(t==='!'||t==='主推'){
+      if(unit.bias)fail(i,'主推標記重複');
+      unit.bias=true;tokens.shift();continue;
+    }
+    if(/^@\d+$/.test(t)){
+      if(own(unit,'oldIndex'))fail(i,'備戰原索引重複');
+      unit.oldIndex=+t.slice(1);tokens.shift();continue;
+    }
+    const mark=/^(?:[x*★☆⭐])?(\d+|[一二三四五])(?:星|[★☆⭐*]|stars?)?$/i.exec(t);
+    if(mark||/^[★☆⭐*]+$/.test(t)){
+      if(own(unit,'star'))fail(i,'星級重複，請只指定一次');
+      unit.star=mark?(/^\d+$/.test(mark[1])?+mark[1]:' 一二三四五'.indexOf(mark[1])):t.length;
+      tokens.shift();
+      if(/^(?:星|stars?|[★☆⭐*])$/i.test(tokens[0]||'')&&mark)tokens.shift();
+      continue;
+    }
+    unit.items.push(take(tokens,items,i));
+    if(unit.items.length>3)fail(i,'每位角色最多三件裝備');
+  }
+  return {line:i,unit,reserve};
+}
+function parse(raw){
+  if(typeof raw==='string'&&raw.length>131072)fail(1,'站位文字過長，請限制在 128K 字元內');
+  if(typeof raw!=='string'||!raw.trim())fail(1,'請貼上站位碼、JSON 或棋子資料');
+  const s=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  if(/^\s*[\[{]/.test(s))return json(s);
+  const code=/^\s*TFT19[:：]/i.test(s);
+  const payload=code?s.trim().replace(/^TFT19[:：]/i,''):s;
+  if(code&&payload.trim()==='[]')return fromArrays([],[]);
+  const lines=payload.split(code?/[;；\n]/:'\n');
+  const entries=[],teams=[{},{}],seen=new Set(),teamLines=[];
+  for(const [i,line] of lines.entries()){
+    if(!line.trim())continue;
+    if(code&&line.trim().startsWith('@')){
+      readTeam(line,i+1,teams,seen);
+      teamLines[+line.trim()[1]]=i+1;
+      continue;
+    }
+    if(code&&i===0&&line.trim()==='[]')continue;
+    entries.push(lineUnit(line,i+1));
+    if(entries.length>112)fail(i+1,'每份站位最多 56 格');
+  }
+  if(!entries.length&&!(code&&lines[0].trim()==='[]'))fail(1,'找不到棋子，請檢查站位碼');
+  return attach(collect(entries),seen.size?options(teams,false,teamLines):undefined);
+}
+const PositionCode=Object.freeze({encode:(rows,bench=[],teams=undefined)=>serialize(rows,bench,true,teams),
+  text:(rows,bench=[])=>serialize(rows,bench,false),parse});
+if(typeof module==='object'&&module.exports)module.exports=PositionCode;
+else root.PositionCode=PositionCode;
+})(globalThis);

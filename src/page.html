@@ -1,0 +1,259 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>陣容編輯與戰鬥模擬 · S19</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1016;--panel:#131922;--line:#283240;--fg:#f3f6fb;--muted:#9aaabe;--coral:#ff927c;--mint:#56e3c2;--ice:#93c3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Segoe UI","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;cursor:pointer}button,select{background:#1c2633;border:1px solid #303e4f;padding:6px 12px;border-radius:8px}button:hover,select:hover{background:#293748}button:focus-visible,select:focus-visible{outline:2px solid var(--ice)}
+button svg{width:16px;height:16px;vertical-align:-3px;fill:currentColor}button:disabled{opacity:.4;cursor:default}
+header,main{max-width:1380px;width:96%;margin:auto}header{display:flex;align-items:center;gap:13px;height:64px}
+header h1{font-size:19px;letter-spacing:1.6px;margin:0}header small{border-left:1px solid var(--line);padding-left:12px;font:600 12px/1.5 Consolas,monospace;color:var(--muted);letter-spacing:1px}
+header>button{margin-left:auto;font-size:13px;color:#c8d5e6}header>svg{width:29px}
+main{height:calc(100dvh - 82px);min-height:598px;max-height:1050px;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(348px,1fr);gap:16px}
+main>section,aside{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:0}
+.row{display:flex;align-items:center;gap:10px}.split{justify-content:space-between}
+.score{padding:11px 20px 9px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.score div:last-child{text-align:right}.score strong{font:700 22px/1 Consolas,monospace;vertical-align:-2px}.score .b strong{margin-left:6px}.score .a strong{margin-right:6px}
+.score span{font-size:13px;color:#c1cbd8}.a{color:var(--coral)}.b{color:var(--mint)}#status{padding:3px 12px;font-size:13px;border-radius:16px;background:#232e3d;color:#deebf9;text-align:center;white-space:nowrap}
+#health{display:flex;gap:3px;height:4px}#health span{display:block;flex:1;background:#293243}#health i{display:block;height:100%;background:currentColor}#health .a i{margin-left:auto}
+.arena{position:relative;flex:auto;min-height:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#1b2937 0%,#101822 70%,#10151d)}
+canvas{display:block;position:absolute;width:100%;height:100%;touch-action:manipulation}
+#panel{border-top:1px solid var(--line);padding:8px 16px 12px}#slider{width:100%;margin:0;accent-color:var(--mint);height:13px}
+.controls{margin-top:6px;gap:7px}.controls button{padding:6px 9px}.controls #play{background:var(--mint);color:#071e1a;font-weight:700;min-width:83px;border-color:transparent}
+.controls #play:hover{background:#91f2dc}#clock{font:700 14px/1.4 Consolas,monospace;white-space:nowrap;margin-left:4px}#clock small{color:var(--muted);font-weight:400}
+#rate{margin-left:auto;font-size:13px;padding:6px}#lines{font-size:12px}#lines[aria-pressed="true"]{color:var(--mint);border-color:#377f73}
+aside{padding:15px 16px 9px}#inspect{min-height:145px}#selected{font-size:19px;font-weight:700}#stars{color:#ffce6e;letter-spacing:2px;font-size:13px}
+#label{font-size:11px;color:#bbc9d9;background:#222e3f;border-radius:5px;padding:3px 7px;margin-left:auto}
+#gear{font-size:12px;color:#b5c4d7;margin:6px 0 8px;line-height:1.55}
+.life{height:6px;position:relative;background:#2a3340;overflow:hidden;border-radius:4px;margin:7px 0}
+.life i{display:block;background:currentColor;height:100%}#metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0 12px}
+#metrics div{border-right:1px solid var(--line)}#metrics div:last-child{border:0}
+#metrics b{display:block;font:600 18px/1.45 Consolas,monospace}
+#focus,#hp{font-size:12px}#focus{color:var(--ice)}.sub,small{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}nav button{background:none;border:none;color:var(--muted);padding:10px 3px;font-weight:600;border-radius:0;border-bottom:2px solid transparent}
+nav button.active{color:var(--fg);border-bottom-color:var(--mint)}
+#list{flex:1;overflow-y:auto;min-height:0;scrollbar-color:#394859 transparent;scrollbar-width:thin;padding:5px 4px 0 0}
+#list button{border:none;text-align:left;background:none;padding:5px 8px;border-radius:6px;display:flex;align-items:center;gap:9px;width:100%;min-height:34px;font-size:13px}
+#list button:hover,#list .sel{background:#212e3d}#list button>span{line-height:1.5}#list button .dot{width:7px;height:7px;flex-shrink:0;border-radius:50%;background:currentColor}
+#list .out{color:#8290a0}#list .name{width:78px;flex-shrink:0}#list .bar{flex:1;display:block;background:#25303f;height:5px;border-radius:4px}
+.bar i{display:block;height:100%;border-radius:4px;background:currentColor}.num{font:600 13px Consolas,monospace;text-align:right;min-width:50px}#list .sel .name{color:white;font-weight:bold}
+#list time{font:12px Consolas,monospace;color:var(--muted);width:41px}.right{margin-left:auto}
+.foot{margin:6px 0 0;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+dialog{max-width:min(590px,94vw);padding:22px;background:#151f2b;border:1px solid #394659;border-radius:14px;color:var(--fg);line-height:1.8}
+dialog::backdrop{background:#050810bd}dialog h2{margin:0;font-size:18px}dialog p{color:#c2d0df}dialog b{color:var(--mint)}dialog a{color:var(--ice)}
+@media(max-width:930px){main{gap:9px;grid-template-columns:minmax(0,1.5fr) minmax(292px,1fr)}aside{padding:12px}#panel{padding:8px}.controls{gap:4px}#clock small{display:none}#lines{font-size:11px}.controls button{padding:6px}#label{font-size:10px}.score{gap:8px;padding:10px}.score span{font-size:12px}}
+@media(max-width:735px){main{display:flex;flex-direction:column;height:auto;max-height:none;padding-bottom:12px}.arena{height:92vw;max-height:680px;flex:none}header{height:53px;gap:7px}header h1{font-size:16px}header small{font-size:10px;letter-spacing:.3px;padding-left:6px}header>button{font-size:12px;padding:4px 7px}aside{height:555px}.score strong{font-size:18px}.score{gap:3px}.controls #play{min-width:60px}#clock{font-size:12px;margin-left:0}.controls button{padding:5px}#status{padding:2px 8px}#rate{padding:4px}#label{font-size:11px}}
+header #import{margin-left:auto;color:var(--mint)}header #help{margin-left:0}
+@media(max-width:560px){header small{display:none}header h1{font-size:15px}header>svg{width:22px}}
+#report{color:var(--mint)}#file{width:100%;padding:12px;background:#0c131c;border-radius:8px}
+#decision{border-radius:8px;background:#1c2735;font-size:12px;color:#cad8e9;padding:7px 10px;margin-bottom:10px;line-height:1.55}
+#decision b{color:#ffd589;margin-right:7px}#decision button{border:0;color:#abd6ff;padding:1px 4px;float:right;font-size:12px}
+#decision::after{display:block;content:"";clear:both}
+#list button .explain{font-size:11px;color:#a8bbd1;display:block;line-height:1.55}
+#list button .detail{flex:1}
+#decision:empty{display:none}#about select{font-size:13px;margin-bottom:8px;max-width:100%}
+.tag{font-size:11px;padding:2px 5px;border-radius:4px;color:#c2cddd;background:#253042}
+@media(max-width:440px){#label{font-size:10px;padding:2px}#selected{font-size:16px}#stars{font-size:10px}.row{gap:6px}}
+#critSettings{font-size:13px;padding:6px 9px;color:#ffda90;margin-left:auto}header #import{margin-left:0}
+#settings{width:min(94%,520px)}#settings input,#settings select{border:1px solid var(--line);background:#0e171f;padding:7px;border-radius:6px;max-width:125px}
+#settings label{display:flex;align-items:center;justify-content:space-between;margin:10px 0;color:#dbe6f3}
+#settings .go{background:var(--mint);color:#11261e;font-weight:700}.gold{color:#ffd580}nav{gap:13px}nav button{font-size:13px}
+#critbar{font-size:12px;border-bottom:1px solid var(--line);padding:8px 2px;color:#bfd1e3}
+@media(max-width:960px){nav{justify-content:space-between;gap:0}nav button{font-size:12px}#critSettings{font-size:12px}}
+@media(max-width:490px){header>svg{display:none}header{gap:5px}header h1{letter-spacing:0}#critSettings,header>button{font-size:11px;padding:5px}}
+#record{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;min-height:46px;background:#151f29;padding:6px 16px;border-bottom:1px solid var(--line);font-size:13px}
+#record b{font-family:"Segoe UI",sans-serif;letter-spacing:.3px;color:#d6e2eb}
+#record button{font-size:13px;font-weight:650;padding:4px 13px;background:transparent;border:none;border-radius:6px;color:#bacbdf}
+#record button[aria-pressed=true]{background:var(--mint);color:#092722}
+#record .sides{display:inline-flex;align-items:center;background:#0a1118;padding:3px;border:1px solid #334151;border-radius:8px}
+#sideHint{font-size:12px;color:#adbed0}#compare{font-size:12px;margin-left:auto;background:transparent;border:0;color:#b7d9ff;padding:0}
+#summary{width:min(93vw,640px);max-height:89vh}
+#summary table{width:100%;border-collapse:collapse;text-align:right;font-size:13px}
+#summary th,#summary td{padding:7px 4px;border-bottom:1px solid #374254}
+#summary th:first-child,#summary td:first-child{text-align:left}
+#summary th{color:#aabcd1}#summary a{display:inline-block}
+#detail{font-size:12px;padding:6px 0;color:#a4bbd2}
+#detail em{color:#d1e7f7;font-style:normal}
+#list .section{padding:10px 5px;line-height:1.65;border-bottom:1px solid var(--line);color:#bdcede;font-size:13px}
+#list .section strong{font-weight:650;color:#f0f3f8}
+nav{justify-content:space-between;gap:0}
+@media(max-width:970px){#sideHint{width:100%;order:3}#record{gap:5px;padding:5px 10px}nav button{font-size:12px;padding-left:0;padding-right:0}main{min-height:670px}}
+@media(max-width:735px){aside{height:650px}#summary{padding:12px}#record .row{gap:6px}#record button{padding:4px 9px}}
+#stage{font-size:13px;color:#c9dbef}#summary tr:nth-child(odd){background:#ffffff03}
+#about ul{padding-left:18px;color:#bacadd}#about{width:min(94vw,720px)}#about h3{color:#e7edf4;font-size:15px;margin-bottom:3px}
+#about p{margin:8px 0 14px}#about h2+button{flex-shrink:0}
+@media(max-width:620px){header{flex-wrap:wrap;height:auto;margin:8px auto}header #stage{padding:4px;font-size:11px}header h1{font-size:14px}header #critSettings{margin-left:0}}
+#searchBtn{background:#56e3c2;color:#091e1b;border-color:#56e3c2;font-weight:700;margin-left:auto}#searchBtn:hover,#usePlan:hover{background:#8cf2db}
+header #critSettings{margin-left:0}
+#optBar:not([hidden]){display:flex;align-items:center;justify-content:space-between;padding:6px 16px;font-size:12px;background:#14332f;color:#9bf0df}
+#optBar button{font-size:12px;padding:3px 9px}
+#finder{width:min(94vw,725px);max-width:94vw;max-height:94dvh;overflow-y:auto;padding:20px 24px}
+#finder h2{display:flex;gap:12px;align-items:center}
+#finder h2 small{font-weight:400}
+#finder .filters{margin:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#finder select{font-size:13px;padding:6px}
+#runSearch{margin-left:auto}
+#finder p{font-size:13px;margin:8px 0;line-height:1.6}
+#usePlan{background:var(--mint);border:0;color:#0f2020;font-weight:bold}
+#finder #preview{position:static;display:block;margin:8px auto;max-width:100%;width:min(43vh,410px);height:auto}
+#finder .resultBar{border-top:1px solid #344454;border-bottom:1px solid #344454;display:flex;justify-content:space-evenly;padding:8px 0;margin:10px 0;background:#101721}
+#finder .resultBar span{text-align:center}
+#finder .resultBar strong{display:block;font:700 24px Consolas,monospace}
+#finder .resultBar small{display:block}#moveList{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#moveList span{background:#222e3d;font-size:13px;padding:3px 10px;border-radius:6px}#moveList b{padding-left:6px;color:#ffd482}
+#finder .bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#finder .bottom button{white-space:nowrap}#finder progress{accent-color:var(--mint);width:100%;height:12px}
+#finder #finderStatus{color:var(--muted)}#finder #confidence{color:#a2f3dc}
+@media(max-width:830px){header small{display:none}header{gap:6px}header button{font-size:12px;padding:5px 7px}}
+@media(max-width:620px){header #searchBtn{margin-left:0}#finder{padding:14px}#finder #runSearch{margin-left:0}#finder .bottom{flex-wrap:wrap}.filters label{font-size:12px}}
+#currentRow{border:1px solid #314254;background:#101721;border-radius:8px;padding:8px 12px;color:var(--muted);font-size:13px}
+#searchBase{color:var(--fg);margin-top:3px}
+#runSearch,#runCompare{background:var(--mint);color:#0c2120;border:0;font-weight:700}
+#runCompare{margin-top:10px}
+#arrangeBar{display:flex;gap:6px;align-items:center;min-height:38px;padding:5px 14px;background:#151e28;border-top:1px solid var(--line)}
+#arrangeBar button{padding:3px 9px;font-size:12px;white-space:nowrap}
+#arrangeBar span{margin-right:auto;color:#b8c9da;font-size:12px}
+#arrangeBar #backToEdit{color:var(--mint);border-color:#356258}
+#arrangeBar span[data-bad=true]{color:var(--coral)}
+#map{touch-action:none;user-select:none}
+#summary progress{width:100%;accent-color:var(--mint)}
+#optBar button{white-space:nowrap}
+@media(max-width:640px){#arrangeBar{padding:5px 8px;flex-wrap:wrap}#arrangeBar span{flex:1 1 auto}#arrangeBar button{padding:3px 6px}}
+/*SHOP_CSS*/
+</style><style id="thumbRules"></style></head><body>
+<header><svg viewBox="0 0 32 32" fill="none" stroke-width="3"><path d="M3 23V9L16 2L29 9L16 16" stroke="#ff927c"/><path d="M29 9V23L16 30L3 23L16 16" stroke="#56e3c2"/></svg><h1>戰鬥模擬器</h1><small>S19 / 19.2b · v15</small><select id="stage" aria-label="對戰階段" title="階段影響鬥士攻速"><option value="2">階段 1–2</option><option value="3">階段 3</option><option value="4" selected>階段 4</option><option value="5">階段 5</option><option value="6">階段 6+</option></select><button id="searchBtn">搜尋站位</button><button id="teamConfig">戰鬥設定</button><button id="import" title="也可直接按 Ctrl+V 貼上截圖或站位碼">匯入站位</button><button id="help">機制核對</button><button id="guideOpen">操作指南</button>
+<select id="language" data-keep-language aria-label="Language / 語言" title="Language / 語言">
+<option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
+<dialog id="guide" aria-labelledby="guideHeading">
+<div class="row split"><h2 id="guideHeading">從組隊到開戰</h2><button id="guideClose">關閉</button></div>
+<ol>
+<li><b>從空棋盤開始</b><p>按 Ctrl+V 貼上 MetaTFT 對戰截圖或站位碼，也可以直接把圖片拖進來。預覽可修正角色、星級與裝備，確認後才會上場。「複製站位」可保存雙方的棋子、星級和裝備。</p></li>
+<li><b>放置角色</b><p>從角色庫拖到任一格，或點角色後再點格子。所在半場決定隊伍。落點已有棋子時，舊棋子移到附近的空格。</p></li>
+<li><b>調站位、星級和裝備</b><p>拖曳棋子移動或互換，跨過中線就會換隊。雙擊編輯星級與三個裝備欄。從裝備庫拖給棋子，點 × 卸下。要移裝可直接拖棋盤上的裝備，或先點道具再點接收者。點對方裝備能指定交換，Esc 取消。</p></li>
+<li><b>聚光格與變身</b><p>湊齊兩名經紀人後，點「指定聚光格」再點己方格子。選取瑟菈紛可切換型態，預設依隊伍累計三星數決定。</p></li>
+<li><b>英雄與裝備</b><p>點棋子頭上的星星循環切換，或直接用滾輪升降星。下方的隊伍按鈕只把一星升為二星。角色庫可預選新增星級。拖出棋盤可移除角色或單件裝備。</p></li>
+<li><b>移除和復原</b><p>把棋子拖出棋盤、按右鍵或點「移除」即可直接刪除。按 Ctrl+Z 復原。按 Esc 可取消放置。</p></li>
+<li><b>核對羈絆，試打</b><p>展開羈絆查看成員、門檻及未模擬項目。雙方都有人時自動抽樣 100 場估算勝率。按「開戰」播放。按「搜尋站位」後仍需手動開始搜尋。</p></li>
+</ol>
+<div class="keys"><kbd>Ctrl Z</kbd> 復原　<kbd>Ctrl Y</kbd> 重做　<kbd>空白鍵</kbd> 播放／暫停　<kbd>← →</kbd> 逐幀</div>
+<p class="notice">「戰鬥設定」可以分隊調整開場條件。到結局後開啟「戰鬥統計」，點時間可回看第一次施法或陣亡。重新整理會清除本次修改。遊戲內判定與本機模型可能不同，詳見「機制核對」。</p>
+</dialog>
+<dialog id="ledger" aria-labelledby="roundHeading">
+<div class="row split"><h2 id="roundHeading">戰鬥統計</h2><button id="roundClose">關閉</button></div>
+<p id="roundHint">點時間回看首次施法或陣亡。承傷包含護盾吸收，治療只計實際回復的生命。被動和強化普攻不一定算施法。</p>
+<div id="roundBody"></div>
+</dialog>
+<!--FINDER_DIALOG-->
+<dialog id="summary"><div class="row split"><h2>比較兩面 · 目前站位</h2><button id="hideSummary">關閉</button></div><p id="compareHint"></p><div id="results" role="status"></div><button id="runCompare">開始比較</button></dialog>
+
+<!--POSITION_DIALOG-->
+<dialog id="workshop" aria-labelledby="shopTitle">
+<div class="shopHead row split"><h2 id="shopTitle">編輯陣容</h2><span id="shopSummary"></span><button id="shopCancel">取消</button><button id="shopSave">套用並回到開場</button></div>
+<div class="shopBody">
+<div id="shopRoster" aria-label="雙方棋子"></div>
+<div class="bench">
+<div class="row shopUnit"><label>角色 <select id="chooseHero" aria-label="選擇角色"></select></label>
+<div id="chooseStar" role="group" aria-label="星級"><button data-star="1">1 星</button><button data-star="2">2 星</button><button data-star="3">3 星</button></div>
+<label id="biasWrap"><input id="biasPick" type="checkbox">心鋼升級</label>
+<button id="unitRestore">還原此格</button></div>
+<p id="heroSkill"></p>
+<div id="shopStats"></div><div id="shopTags"></div>
+<div class="row split"><h3>裝備 <small>先選欄位，再選下方裝備</small></h3><button id="stripItems">卸下全部</button></div>
+<div id="slots"></div>
+<div id="shopFilter" class="row"></div>
+<div id="stock"></div>
+<div id="itemExplain" role="status"></div>
+</div></div>
+</dialog>
+<main>
+<div id="traitRail" data-team="1">
+<div class="traitTitle"><h2>隊伍羈絆</h2><span id="traitTotal"></span></div>
+<div class="teamPick"><button id="traitTop" aria-pressed="false">上方 <b id="traitN0"></b></button><button id="traitBottom" aria-pressed="true">下方 <b id="traitN1"></b></button></div>
+<div id="bandControls" hidden></div>
+<div id="traitList"></div>
+<div class="traitFoot">點羈絆查看成員和效果</div></div>
+<section>
+<div id="optBar" hidden><span id="optState"></span><button id="switchBoard">切回原站位</button></div>
+<div id="emptyHint" hidden><span>拖入對戰截圖，或按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 貼上</span><button id="emptyImport">匯入站位 ↗</button></div>
+<div id="record"><div class="row"><b id="tdCount">True Damage · 0</b><div class="sides" role="group" aria-label="True Damage 唱片面"><button id="sideA" aria-pressed="true">A 面</button><button id="sideB" aria-pressed="false">B 面</button></div></div><span id="sideHint"></span><button id="compare">比較兩面 ↗</button><button id="settlement" hidden>戰鬥統計</button></div>
+<div id="odds" hidden></div>
+<div class="score"><div class="a"><strong id="up">0</strong><span>上方存活</span></div><div id="status">加入雙方棋子</div><div class="b"><span>下方存活</span><strong id="down">0</strong></div></div>
+<div id="health"><span class="a"><i></i></span><span class="b"><i></i></span></div>
+<div class="arena"><canvas id="map" aria-label="七欄八列雙方棋盤，開場時拖曳棋子移動或交換雙方位置，點棋子查看路線和狀態"></canvas></div>
+<div id="reserveZone"><span id="offBoardHint">拖出棋盤或按右鍵可移除，Ctrl+Z 復原</span>
+<div id="rankActions" hidden>
+<span>點 ★ 或滾輪調星 · 拖出移除</span>
+<button id="raiseTop" type="button" disabled title="將上方一星全部升至二星，保留三星" aria-label="將上方一星全部升至二星，保留三星">上方 1★ → 2★</button>
+<button id="raiseBottom" type="button" disabled title="將下方一星全部升至二星，保留三星" aria-label="將下方一星全部升至二星，保留三星">下方 1★ → 2★</button>
+</div></div>
+<div id="arrangeBar"><span id="placeHint" role="status">拖曳雙方棋子移動或互換</span>
+
+<button id="backToEdit" hidden>回到開場調整</button>
+<button id="undoMove" disabled title="復原上一步（Ctrl+Z）">復原</button><button id="redoMove" disabled title="重做（Ctrl+Y）">重做</button>
+<button id="copyLineup" disabled title="複製雙方站位、星級和裝備">複製站位</button><button id="resetBoard" disabled>清空棋盤</button></div>
+<div id="panel"><input id="slider" aria-label="戰鬥時間軸" type="range" value="0" min="0" step="1">
+<div class="controls row">
+<button id="start" title="回到開場" aria-label="回到開場"><svg viewBox="0 0 20 20"><path d="M3 3H5V17H3ZM17 3L6 10L17 17Z"/></svg></button>
+<button id="play" disabled>載入中…</button>
+<button id="end" title="跳至結局" aria-label="跳至結局"><svg viewBox="0 0 20 20"><path d="M15 3H17V17H15ZM3 3L14 10L3 17Z"/></svg></button>
+<div id="clock"></div><select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><button id="lines" aria-pressed="true" title="顯示所選棋子的行走軌跡及金色索敵線">路線</button>
+</div><!--RANDOM_SETTINGS--></div>
+</section>
+<aside><div id="inspect"><div class="row"><div id="portrait"></div><div id="selected"></div><span id="stars"></span><span class="tag" id="job"></span><span id="label"></span></div>
+<div class="editActions"><button id="editUnit">編輯星級與裝備</button><button id="stripWorn" hidden>全部卸下</button><button id="removeUnit" title="移除這枚棋子，可用 Ctrl+Z 復原">移除</button></div>
+<div id="gear"></div><div class="row split hpRow"><span id="hp"></span><span id="focus"></span></div>
+<div class="life"><i id="hpFill"></i></div><div id="detail"></div><div id="metrics"></div><div id="decision"></div></div>
+<div id="trayHeader" class="row">
+<button id="unitTab" aria-pressed="true">角色庫 <small>94</small></button><button id="itemTab" aria-pressed="false">裝備庫 <small>143</small></button>
+
+</div>
+<div id="tray">
+
+<div class="row filters"><input type="search" id="trayQuery" aria-label="搜尋角色或裝備" placeholder="搜尋角色、職業或羈絆"><select id="trayFilter" aria-label="篩選清單"></select></div>
+<div id="quickTypes"></div><div id="trayGrid"></div><div id="trayTip" role="status"></div>
+</div>
+<dialog id="chooseSlot"><div class="row split"><h2 id="slotTitle">替換裝備</h2><button id="slotCancel">取消</button></div><p id="slotNote"></p><div id="slotList"></div></dialog>
+<nav><button class="active">傷害排行</button><button>戰鬥紀錄</button><button>索敵與尋路</button><button>暴擊紀錄</button><button>技能裝備</button></nav><div id="critbar" hidden></div>
+<div id="list"></div><div class="foot" id="foot"></div>
+</aside></main>
+<footer id="policyNote">
+<strong>非官方工具 · 僅供賽後復盤與離線練習</strong> <span>請勿在進行中的對局使用截圖分析、勝率估算或站位建議。</span>
+<details><summary>使用限制與素材聲明</summary>
+<p>本工具以本機模型估算結果，沒有連接遊戲或 Riot 帳號。請只匯入已結束對局或自行建立的練習陣容。</p>
+<p data-keep-language>Hex Replay Lab is an independent fan project. It is not endorsed or sponsored by Riot Games and does not represent the views of Riot Games or its teams. Riot Games and its associated properties are trademarks or registered trademarks of Riot Games, Inc. This project uses assets owned by Riot Games. Public distribution has not been approved.</p>
+<p data-keep-language><a href="https://developer.riotgames.com/docs/tft" target="_blank" rel="noopener noreferrer">TFT developer policy</a> · <a href="https://developer.riotgames.com/policies/general" target="_blank" rel="noopener noreferrer">General policies</a> · <a href="https://www.riotgames.com/en/legal" target="_blank" rel="noopener noreferrer">Legal Jibber Jabber</a></p>
+</details></footer>
+<dialog id="about"><div class="row split"><h2>機制核對 · 19.2b</h2><button id="close">關閉</button></div>
+<h3>換人、裝備與技能</h3>
+<p>點角色後再點格子或直接拖入，依落點加入該半場。若格子已有人，原角色移到鄰近空格。將裝備拖到棋子上即可穿戴。從已穿戴的裝備拖到其他棋子可移交，滿裝時可選要交換的欄位。點裝備旁的 × 可單件卸下，或按「全部卸下」。右鍵或把棋子拖出棋盤可直接移除，Ctrl+Z 可復原。陣容編輯不限制費用和人口。點棋子後按「編輯棋子」，或雙擊開場棋子。一次可編輯多格，按「套用並回到開場」才會更新。調整前後皆逐幀計算普攻、施法、裝備與生效羈絆。換人沿用星級、位置和可用裝備。重複角色只計一次羈絆，K/DA 取同名最高星。心鋼達 3 人可指定一位升級，預設卡桑帝。</p>
+<p>「技能裝備」可點擊技能紀錄跳到出手或命中，查看範圍、受擊者和實際傷害。姬亞娜有原地與位移兩種施放時間，僅在能多命中敵人時衝刺，出手時鎖定射線上的敵人，延伸至主目標後兩格。落點規則及命中採樣時間為模型估計。</p>
+<label>姬亞娜波刃寬度　<select id="waveStyle" aria-label="姬亞娜波刃寬度"><option value="107.25">1 格 · 直線估計</option><option value="220">2.05 格 · 舊模型</option></select></label>
+<p>沿用主目標後兩格的長度。寬度以棋子格心到中線的距離判定，畫面描邊為出手時掃過的棋子。實際傷害仍受飛行時間、免疫、傷亡影響。切換寬度會重算同一陣容。</p>
+<h3>對局條件與限制</h3>
+<p>共 94 種角色配置。四費以上角色限手動選一、二星。K/DA 達 21 星時以每 2.5 秒升一位的模型處理，缺少四星係數的技能沿用可查的最高星級。戰鬥設定可分隊指定主推、樂器、裝備累積與稜彩條件。未填的欄位依預設值計算。</p>
+<p>巴龍計兩人口，樂手以獨立發射點記錄，不當成可被打的九名坦克。陣容編輯仍可超出設定等級以便試算。逆命與開場最近的友軍組成探戈舞伴。未收錄的實戰條件仍可能改變結果。</p>
+<p><b>臨時推薦裝備</b>　在「戰鬥設定」的「羈絆與站位」選祈願卷軸或排笛。4 古風開場給指定持有者一件，5 海灘流行樂的排笛開場及每 5 秒從全隊存活角色中抽一人。右側「臨」標示本場裝備，戰鬥紀錄可查看取得時間。優先處理卷軸，只填空欄且不重複同名。每位角色採本機 6144448 測試版的 8 件推薦清單，候選角色和道具等機率抽取，正式服權重與滿裝規則待確認。</p>
+<p><b>路西恩</b>　施法向鄰格衝刺，原目標必須在落點射程內。優先減少貼身敵人，再挑側移或後撤，條件相同時避免立刻折返，最後以索敵種子抽選。周圍沒有合適空格就原地射擊。落點順序、無空位時的動作為估計。衝刺用 4 幀，普通兩發於施法後第 9、14 幀出手。安可曲於第 7、10、13、16 幀出手。</p>
+<p><b>犽宿</b>　每第三次施法，鄰格直接連擊。模型假設距離超過一格時先發旋風，於第 10 幀發射、第 30 幀銜接連擊，失去目標時取消。觸發距離與飛行時間採估計。免疫控制仍會受到兩刀與落地傷害。</p>
+<h3>已交叉核對</h3>
+<p>角色數值以 19.2b 本機快照為主，部分角色及裝備由其他資料補足。離線版不會自動更新。</p>
+<p><b>階段</b>　階段需自行指定。鬥士攻速加成在階段 1–2、3、4、5 以上分別為 5%、10%、20%、30%，相應套用到伊芙琳、姬亞娜及弗拉迪米爾。預設 4 以便對照舊版。</p>
+<h3>有執行紀錄及測試，尚未經 Riot 實戰驗證</h3>
+<p><b>暴擊</b>　依目前的角色、裝備和羈絆計算各次命中的暴擊率，超出 100% 的部分以一半轉成暴擊傷害。燼同一發穿透彈、姬亞娜同一波攻擊命中的多個目標共用判定，其他事件獨立抽取。分組、連續暴擊與動畫時間尚未經實戰確認。金色 ✦ 代表近期傷害包含暴擊。平均模式則直接用原引擎的傷害與時間軸。</p>
+<p><b>索敵順序</b>　開場遠程先鎖定，近戰才移動。普通索敵先找最近可達的敵人，同距離優先坦克。若原目標仍在射程內，就保持鎖定。目標離開後先找射程內其他敵人，再考慮追原目標一格。伊芙琳的開場跳躍與隱蔽、卡桑帝的嘲諷另行處理。</p>
+<p><b>同距離的職業順序</b>　Riot 的中、英文版 15.1 公告對中間四個職業寫法不同。兩種模式都讓坦克優先。19.2b 角色資料裡坦克威脅 +10、刺客 −10、中間四職沒有差別，所以預設中間四職同級。</p>
+<select id="policy" aria-label="職業優先順序"><option value="tw">繁中版 · 坦克 ＞ 鬥士 ＞ 射手 ＞ 法師 ＞ 專家 ＞ 刺客</option><option value="en" selected>英文版 · 坦克 ＞ 中間四職同級 ＞ 刺客</option></select>
+<p><b>走位假設</b>　每 ⅓ 秒走一格，用廣度優先搜尋找可進入射程的最短路。每一幀先規劃、再分配格子。搶格時按幀交替隊伍順序，同級等距時各攻擊者單獨抽籤，搶格另行判定。兩者使用同一索敵種子，預設為 19。卡桑帝沿軸推一格，若遇阻擋則原地暈眩。嘲諷範圍採相鄰一格、持續 1.5 秒。這些細節尚未用 S19 實戰校正。</p>
+<p><b>True Damage 3</b>　A 面讓凱能、艾克、姬亞娜額外造成 18% 真實傷害，B 面沒有這筆傷害。切換時保留陣容、種子與回放進度，若原本在結局會直接比較結局。</p>
+<p><b>傷害與彈道</b>　遠程普攻與飛彈依發射時的目標與距離排程，飛行中不因施法者移動或暈眩而停住。歐羅拉依射線與當時血量挑選兩個主要目標。梅爾每三層藍調增加 5% 該技能傷害。夜色緣界會在 40% 生命觸發一次保護。</p>
+<p><b>8 枚前排</b>　兩名卡桑帝各自有獨立的魔力、施法及護盾。坦克每次普攻回 5 魔力，受擊按減傷前 1% 和減傷後 3% 估算，單筆最多 42.5。技能、裝備效果和當前統計可在「技能裝備」查看。</p>
+<h3>目前仍為近似或未計入</h3>
+<p>位移、碰撞框、召喚物數值、彈跳軌跡與事件先後是本機模型，未取得伺服器判定。沒有精確數據時採鄰格或時間估算。索娜與希瓦娜的本機生命欄缺值，以一星 1,000 為基準。平均傷害不抽暴擊，依賴實際暴擊的被動不一定能用平均值替代。</p>
+<p>這不是 Riot 引擎。固定輸入和種子只保證本模型可重播。請勿將模擬頻率當成實戰機率。</p>
+<p><b>讀圖方式</b>　點棋子或右側排行選取。白色虛線是走過的格子，金線指向當前目標，圓點是預計路徑。血條上方白色段為護盾，傷害含已吸收的護盾並扣除溢傷。空白鍵播放或暫停，方向鍵逐格檢視。</p>
+<a href="https://github.com/carsonhu/tftsimulator/tree/set19" target="_blank" rel="noopener">單體引擎 ↗</a>　
+<a href="https://teamfighttactics.leagueoflegends.com/zh-tw/news/game-updates/teamfight-tactics-patch-15-1-notes-2025/" target="_blank" rel="noopener">15.1 繁中</a>　
+<a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-1-notes-2025/" target="_blank" rel="noopener">15.1 英文</a>　
+<a href="https://teamfighttactics.leagueoflegends.com/zh-tw/news/game-updates/teamfight-tactics-patch-15-4-notes/" target="_blank" rel="noopener">15.4 開場索敵</a>　
+<a href="https://teamfighttactics.leagueoflegends.com/zh-tw/news/game-updates/teamfight-tactics-patch-17-1/" target="_blank" rel="noopener">17.1 追擊</a>
+</dialog>
+<script id="logic">/*CORE*/</script><script src="./art.js"></script><script>/*DATA*/</script><script>/*LANGUAGE*/</script><script>/*SCAN*/</script><script>/*ARRANGE*/</script><script>/*EFFECTS*/</script><script>/*UI*/</script><script>/*WORKSHOP*/</script><script>/*TRANSFER*/</script><script>/*DRAG*/</script><script>/*FINDER*/</script><script>/*COMPARE*/</script><script>/*TRAY*/</script><script>/*TRAIT_PANEL*/</script><script>/*CONFIG*/</script><script>/*ROUND*/</script><script>/*POSITION_UI*/</script><script>/*RANDOM_UI*/</script><script>/*ODDS*/</script><script>/*STARS*/</script><script>/*BAND_UI*/</script></body></html>

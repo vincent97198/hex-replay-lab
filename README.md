@@ -1,0 +1,91 @@
+![Hex Replay Lab — Move one hex. Replay 100 fights.](docs/cover.svg)
+
+# Hex Replay Lab
+
+**換一格站位，第一個倒下的人會不會變？** 試著把同一場對戰重播兩次。先固定暴擊和索敵，再把主坦往左移一格。看第一波技能打到了誰，接著用 100 場隨機模擬檢查這個差異有多穩定。
+
+An offline, unofficial **post-game analysis** tool for Teamfight Tactics. Rebuild a past fight, change a single variable, and compare the outcome across 100 simulated battles. [English quick start](#english-quick-start)
+
+**目前為本機研究版，尚未獲 Riot 核准公開發行。** 僅供已結束對局的復盤與假設陣容練習。請勿在進行中的對局使用截圖分析、即時勝率或站位建議。[發佈前要處理的事項](docs/RELEASE.md)
+
+[快速開始](#快速開始) · [測試數據](#測試數據) · [Cloudflare Pages](#cloudflare-pages) · [AI 維護規範](AGENTS.md) · [安全性](SECURITY.md)
+
+## 快速開始
+
+本儲存庫包含已建置的靜態網站。開啟 `public/index.html`，並將 `public/art.js` 保留在同一資料夾。瀏覽器會在本機完成模擬，不需 API 金鑰。
+
+1. 從空棋盤開始。選「匯入站位」，把下面三行貼進文字框。也能直接拖入已結束對局的 MetaTFT 雙方棋盤截圖。
+2. 在預覽點格子核對角色、星級與裝備。按「套用雙方站位」，等棋盤上方的進度跑到 **100/100**。
+3. 按「開戰」，到「戰鬥統計」點首次施法或陣亡時間。在同一組種子下只移動一個角色，再比較結果。
+
+```text
+A1 Jhin 2 IE,GS
+D4 Kobuko 3
+D5 Evelynn 3
+```
+
+A–G 由左至右，1–4 排屬於上方，5–8 排屬於下方。示例用來熟悉操作，並非強度推薦。想把有趣的盤面留到明天，離開前先按「複製站位」。站位碼保存兩隊的棋子、格子、星級、手動裝備、聚光格與瑟菈紛的型態設定，種子另行複製。
+
+## 可以試什麼
+
+| 想回答的問題 | 操作 |
+| --- | --- |
+| 坦克有沒有擋到第一波技能？ | 從「索敵與尋路」跳到換目標的時間，按左右鍵逐幀查看。 |
+| 這一場只是剛好暴擊嗎？ | 鎖住尋路種子，只重擲暴擊。也能反過來試，或一起重擲。 |
+| 聚光格應該留給誰？ | 兩位經紀人上場後，在羈絆欄按「指定聚光格」。換人時金框留在原地，回放可查每 5 秒的加成。 |
+| 瑟菈紛變身有什麼差別？ | 在羈絆欄切換型態，或依累計三星人數自動變身。用相同種子對照每次施法和命中。 |
+| 主力能不能多放一輪技能？ | 改星級或拖移一件裝備，對照第一次施法、施法總數和存活時間。 |
+| 有哪些站位值得比較？ | 點「搜尋站位」再開始。固定對手，用相同種子比較候選，再用另一批種子複驗。 |
+
+- **編輯**　拖入角色，或先點角色再點格子。跨半場即換隊。拖出棋盤移除棋子或卸下單件裝備，按 Ctrl+Z 復原。
+- **星級**　點棋子頭上的星星循環切換，或在棋子上直接滾動滾輪。棋盤下方的按鈕能一次把該隊一星升至二星，保留三星。角色庫可預選新增星級，四費以上最多二星。
+- **語言**　繁體中文、简体中文、English、日本語、한국어。可直接切換，保留盤面。部分名稱為社群譯法。
+- **隱私**　辨識與模擬都在瀏覽器執行。頁面不擷取螢幕、不讀取遊戲客戶端、不上傳截圖。只記住語言偏好。
+
+## 測試數據
+
+本機版本以 S19／19.2b 為基礎，收錄 **94 種角色配置、49 項羈絆、143 件裝備與道具**。角色配置包含不同型態。94 組兩星空裝單場檢查記錄了 343 次施法、5,259 筆正傷害命中。[逐角色實測](docs/champions.md) · [角色資料來源與版本差異](docs/champion-patch.md) · [電子舞曲與技能驗證](docs/combat-v14.md)
+
+快速搜尋採分輪篩選與配對複驗。在同一組九對八測例中，上方快速搜尋含複驗的總模擬量由 1,334 場降至 879 場。另一組測例的新候選少贏 3 場。運算量與結果都會隨陣容改變。[搜尋基準與限制](docs/search.md)
+
+100 場是模型估計，接近五五波時上下浮動幾個百分點很常見。部分彈道、施法時間、衝刺與同時觸發順序仍由本機模型推估。不要把模擬結果當作官方實戰勝率或最佳站位保證。
+
+## English quick start
+
+Open `public/index.html` alongside its local `art.js` file, select **English**, then import the sample above. You can paste a board code or drop a screenshot of a completed match. Check the preview before applying it. With two Managers, select **Set spotlight** in the trait panel to pin a starting hex. Choose Seraphine’s form there too, or keep automatic progression. The opening estimate runs 100 fights automatically once both teams are present. Position search runs only when requested. Keep seeds fixed for a controlled comparison, or reroll one source of randomness at a time.
+
+For offline study and post-game review only. No client integration, live scouting, or real-time play recommendations. This local build has not been approved for public distribution.
+
+## Cloudflare Pages
+
+從 Cloudflare 的 **Workers & Pages** 連接這個私人 GitHub 儲存庫，選 Pages 的 Git 整合。只發佈網站資料夾。建立部署前請先確認預期的公開範圍、Riot 審核及素材使用條件。GitHub 私人儲存庫不會自動保護網站或預覽網址。禁止搜尋引擎索引也無法限制存取。
+
+| 欄位 | 設定 |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Root directory | 保留空白，使用儲存庫根目錄 |
+| Build command | `node src/build.cjs` |
+| Build output directory | `public` |
+| Node.js | 22 或 24。無外部套件和金鑰需求。 |
+
+若只需提供已經建置的版本，Build command 也可填 `exit 0`。有變更原始碼時請使用上方建置指令。部署後用無痕視窗檢查正式網址、匯入上方的三行範例並確認出現 100/100。Riot 的 Product URL 應填能供審核人員瀏覽的正式網站，依要求另做所有權驗證。
+
+[Cloudflare 靜態 HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) · [GitHub 整合](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) · [預覽存取權](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
+
+## Build and test
+
+Use Node.js 22 or 24. Run the following commands in the repository root. No package installation is needed.
+
+```sh
+node src/build.cjs
+node --test "src/*.test.cjs"
+```
+
+The site uses local scripts and images. The build regenerates the page and its script hashes in `public/_headers`. Keep the versioned thumbnail bundle in `public/art.js`. The private checkout omits upstream working trees, personal screenshots, raw match fixtures and historical calibration traces. The bundled tests use synthetic boards. Historical reports in `docs/` refer to a separate research workspace.
+
+## Contributing
+
+**AI agents and maintainers** should read [AGENTS.md](AGENTS.md) before editing, then follow the [security checklist](SECURITY.md) and [release checklist](docs/RELEASE.md). Keep all languages, the local build and the test suite in sync. Share reproducible cases with board codes and seeds, without player names, secrets or private screenshots.
+
+Hex Replay Lab is an independent fan project. Riot Games does not endorse or sponsor it. Opinions and model results are the authors’ own. Riot Games and its associated properties are trademarks or registered trademarks of Riot Games, Inc. Assets remain the property of their respective owners. This repository does not grant rights to redistribute them. [Riot general policies](https://developer.riotgames.com/policies/general) · [TFT policies](https://developer.riotgames.com/docs/tft) · [Legal Jibber Jabber](https://www.riotgames.com/en/legal)

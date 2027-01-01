@@ -1,0 +1,50 @@
+#rollBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
+#rollBar button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:29px;padding:4px 8px;font-size:12px;line-height:1.4;white-space:nowrap;color:#cddbea}
+#rollBar #rollRound{color:#9ef3de;background:#183438;border-color:#316963;font-weight:600}
+#rollBar #rollRound:not(:disabled):hover{background:#24514f}
+#rollBar .seedUnit{display:flex;flex:none}
+#rollBar .seedUnit>button:first-child{border-radius:7px 0 0 7px}
+#rollBar .seedUnit span{min-width:6ch;font:600 12px Consolas,monospace;color:#ffda90;text-align:right}
+#rollBar .seedUnit #pathValue{color:#aed3ff}
+#rollBar .seedLock{padding:4px 6px;border-radius:0 7px 7px 0;border-left:0;color:#a6b7ca}
+#rollBar .seedLock svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#rollBar .seedLock[aria-pressed=false] path{transform:translateX(4px)}
+#rollBar .seedLock[aria-pressed=true]{color:#ffda90;background:#403423;border-color:#80653f}
+#rollBar .seedLock[aria-pressed=true] rect{fill:currentColor}
+#rollBar #critSettings{margin-left:auto;border-color:transparent;background:none;color:#acc5e0}
+#rollBar #critSettings[data-auto=true]{color:#7bf0d5}
+#rollBar #critSettings:hover{background:#263646}
+#settings{width:min(94vw,490px);padding:18px 20px;max-height:92dvh;overflow:auto}
+#settings h2{font-size:18px;margin:0}
+#settings p,#settings details{font-size:13px;line-height:1.65;color:#bdcde0;margin:10px 0}
+#settings summary{cursor:pointer;color:#a8d4ff}
+#settings #dismiss{background:none;border:none;padding:5px 7px}
+#settings .seedFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;margin:14px 0}
+#settings .seedFields label{display:flex;align-items:stretch;flex-direction:column;gap:4px;margin:0;font-size:13px;color:#dce8f4}
+#settings .seedFields label.seedKeep{flex-direction:row;align-items:center;justify-content:flex-start;gap:6px}
+#settings input,#settings select{width:100%;max-width:none;min-width:0;border:1px solid #3c4d62;color:#eff6ff;line-height:1.5}
+#settings input{cursor:text}
+#settings input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:var(--mint);cursor:pointer}
+#settings input:disabled,#settings button:disabled{opacity:.45}
+#settings .seedPair,#settings .seedActions{display:flex;align-items:center;gap:8px}
+#settings .seedPair button{flex:none}
+#settings #seedPair{font-family:Consolas,monospace}
+#settings #seedNote{margin-top:4px;font-size:12px;color:#aebed1}
+#settings #seedNote[data-invalid=true]{color:#ffb89f}
+#settings .seedActions{margin-top:14px;justify-content:space-between;flex-wrap:wrap}
+@media(max-height:780px),(max-width:1020px){
+  #rollBar{gap:4px;margin-top:5px}
+  #rollBar button{padding:3px 5px;font-size:11px;gap:3px;min-height:26px}
+  #rollBar .seedUnit span{font-size:11px}
+  #rollBar .seedLock{padding:3px 4px}
+}
+@media(max-width:450px){
+  #rollBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rollBar #critSettings{grid-area:1/2;margin-left:0}
+  #rollBar .seedUnit>button:first-child{flex:1}
+  #rollBar button{font-size:12px;min-height:31px}
+  #rollBar .seedLock{padding:4px 7px}
+  #settings{padding:13px}
+  #settings .seedFields{gap:9px 7px}
+  #settings button{padding:6px 8px;font-size:13px}
+}
