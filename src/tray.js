@@ -71,11 +71,12 @@
       Object.keys(catalog).filter(n=>f==='全部'||catalog[n].category===f).map(item=>({item}));
     grid.innerHTML=tokens.filter(t=>{
       const label=describe(t)+' '+(t.en?t.en+' '+Loadout.pool[t.en].nativeTags.join(' '):catalog[t.item].icon+catalog[t.item].key);
-      return globalThis.SiteLocale?.matches(label,q)??label.toLowerCase().includes(q);
+      const u=Loadout.pool[t.en],names=u?[u.name,...u.nativeTags.map(k=>traitNames[k]||k)]:[t.item];
+      return globalThis.SiteLocale?.matches(label,q,names)??label.toLowerCase().includes(q);
     }).map(t=>{
         const u=Loadout.pool[t.en],key=t.en||t.item,name=u?.name||key;
         return '<button '+(u?'aria-pressed="'+String(chosen?.en===key)+'" data-en':'data-item')+'="'+key+'" aria-label="'+(u?'選擇放置':'穿戴')+name+
-          '" style="--edge:'+(u?tierColor[(u.shopCost??u.cost)]:'#405267')+'" title="'+describe(t)+'">'+thumb(key)+
+          '" style="--edge:'+(u?tierColor[u.tier??u.cost]:'#405267')+'" title="'+describe(t)+'">'+thumb(key)+
           '<span>'+name+'</span>'+(u?'<small>'+(u.shopCost??u.cost)+'</small>':'')+'</button>';
       }).join('')||'<span>找不到符合的項目</span>';
     grid.scrollTop=0;tip.textContent=prompt();

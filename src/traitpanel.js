@@ -3,7 +3,7 @@
 (function(root){
   'use strict';
   const S=typeof module==='object'?require('./synergy'):root.Synergy;
-  const info=typeof module==='object'?require('./traits-ui.json'):TRAIT_INFO;
+  const info=typeof module==='object'?require('./riot-data').traits:TRAIT_INFO;
   function summarize(units,active,team){
     const tags=new Map();
     for(const [i,u] of units.entries()){
@@ -69,7 +69,8 @@
     if(b.dataset.member!=null){select(+b.dataset.member);display();return}
     if(b.dataset.filtertag){
       $('unitTab').click();
-      $('trayQuery').value=b.dataset.filtertag;
+      const key=b.dataset.filtertag;
+      $('trayQuery').value=root.SiteLocale?.translate(info[key]?.name||key)??key;
       $('trayQuery').oninput();return;
     }
     expanded=expanded===b.dataset.trait?'':b.dataset.trait;

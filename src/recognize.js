@@ -211,7 +211,7 @@ function library(images,pool,catalog){
     if(/^data:image\/svg\+xml/i.test(src?.src||''))continue;
     if(!src||src.complete===false||src.naturalWidth===0){lib.missing.push(key);continue}
     const img=rgba(src),sizes=face?[102,96,109]:[23,25];
-    const ref={key,cost:profile?.cost,img,
+    const ref={key,cost:profile?.tier??profile?.cost,img,
       vecs:sizes.map(size=>model(img,face?facePoints:itemPoints,size,key==='殺戮者徽章'))};
     if(!face){
       ref.family=catalog[key].key||key;

@@ -1,7 +1,8 @@
 'use strict';
 // Offline thumbnails are outside the worker source.
 const images={},tierColor=['','#b8c4d5','#54d6a1','#71b4ff','#cd90ff','#ffcc68','#ffcc68','#fba8ed'];
-const thumb=(key,extra='')=>'<i class="thumb '+extra+'" data-pic="'+key+'" aria-hidden="true"></i>';
+const thumb=(key,extra='')=>'<i class="thumb '+extra+'" data-pic="'+key+'" aria-hidden="true">'+
+  (globalThis.RiotArt?.picture(key)||'')+'</i>';
 const artCSS=[];
 for(const [key,url] of Object.entries(ART)){
   const img=images[key]=new Image();img.src=url;
@@ -9,7 +10,7 @@ for(const [key,url] of Object.entries(ART)){
 }
 document.getElementById('thumbRules').textContent=artCSS.join('');
 function drawToken(ctx,u,x,y,frame=null,form=null,editableRank=false){
-  const icon=images[form||u.en],accent=tierColor[u.cost]||'#d4b9ff';
+  const icon=images[form||u.en],accent=tierColor[u.tier??u.cost]||'#d4b9ff';
   if(u.summoned){
     ctx.save();ctx.fillStyle='#2f2945';ctx.fillRect(x-48,y-48,96,96);ctx.textAlign='center';
     ctx.font='bold 15px "Microsoft JhengHei",sans-serif';ctx.fillStyle='#f9dc92';ctx.fillText('◆',x,y-12);

@@ -12,6 +12,7 @@
   const Emblems=typeof module==='object'?require('./emblems'):root.Emblems;
   const Supports=typeof module==='object'?require('./supports'):root.Supports;
   const Components=typeof module==='object'?require('./components'):root.Components;
+  const ids=typeof module==='object'?require('./riot/ids.json'):RIOT_IDS;
   const T=30, catalog=Object.create(null);
   // An empty icon means the public single-attacker checkout has no PNG.
   function add(name,key,category,icon,stats,effect,unique=false) {
@@ -21,7 +22,9 @@
     const flat=['hp','armor','mr','manaRegen'];
     const desc=Object.entries(stats).map(([k,v])=>labels[k]+' +'+
       (flat.includes(k)?v:Math.round(v*100)+'%')).join('、')+(Object.keys(stats).length?'。':'')+effect;
-    catalog[name]=Object.freeze({key,category,icon,stats:Object.freeze(stats),
+    const riotId=ids.item[(category==='光明'?'r_':'')+key];
+    if(!riotId)throw Error('Missing item ID for '+key);
+    catalog[name]=Object.freeze({key,riotId,category,icon,stats:Object.freeze(stats),
       unique:unique||category==='徽章',desc});
   }
   add('巨人殺手','giant','物攻','GiantSlayer',{adFactor:.15,ap:.15,speedFactor:.15,amp:.15},

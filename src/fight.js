@@ -25,7 +25,7 @@ const Artifacts=typeof module==='object'?require('./artifacts.js'):root.Artifact
 const Relics=typeof module==='object'?require('./relics.js'):root.Relics;
 const Progress=typeof module==='object'?require('./progress.js'):root.Progress;
 const Festival=typeof module==='object'?require('./festival.js'):root.Festival;
-const profiles=typeof module==='object'?require('./champs.json'):CHAMPS;
+const profiles=typeof module==='object'?require('./riot-data').pool:CHAMPS;
 const models={session:Festival,guest:Guests,carry:Carries,legend:Legends,special:Special,defender:Defenders};
 const driver=u=>u.model==='expansion'?(/Tank/.test(u.role)?ExpansionTanks:ExpansionCasts):models[u.model];
 const Front=typeof module==='object'?require('./front.js'):root.Front;

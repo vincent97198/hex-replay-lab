@@ -4,6 +4,7 @@
 'use strict';
 const Emblems=typeof module==='object'?require('./emblems'):root.Emblems;
 const Bands=typeof module==='object'?require('./ensembles'):root.Ensembles;
+const traitIds=(typeof module==='object'?require('./riot/ids.json'):RIOT_IDS).trait;
 const groups={
   Jhin:['Classical','Encore'], Lucian:['Jazz','Hitmaker','Encore'], Mel:['RnB','Arcanist'],
   Smeech:['Jazz','Slayer'], Vladimir:['Classical','Arcanist'], Galio:['Jazz','Frontman'],
@@ -63,6 +64,7 @@ function prepare(units,stage=4,teams=[]){
     u.settings=teams?.[u.team]??u.settings??{};
     if(u.settings.collab?.includes(u.en))extra.push('Collab');
     u.tags=[...new Set([...native.map(normalize),...extra])];
+    u.traitIds=u.tags.map(k=>traitIds[k]).filter(Boolean);
     u.stage=stage;
   }
   const active=[{},{}];

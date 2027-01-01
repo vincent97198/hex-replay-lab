@@ -16,7 +16,7 @@ module.exports=html=>{
     .filter(m=>!m[1].includes('src=')).map(m=>"'sha256-"+createHash('sha256').update(m[2]).digest('base64')+"'");
   if(!inline.length||!html.includes('<script src="./art.js"></script>'))throw Error('Missing page scripts');
   const csp=["default-src 'none'","base-uri 'none'","form-action 'none'","frame-ancestors 'none'",
-    "img-src 'self' data: blob:","worker-src 'self' blob:","style-src 'unsafe-inline'",
+    "img-src 'self' data: blob: https://ddragon.leagueoflegends.com","worker-src 'self' blob:","style-src 'unsafe-inline'",
     "script-src 'self' "+inline.join(' ')].join('; ');
   const headers=['/*',
     '  Content-Security-Policy: '+csp,

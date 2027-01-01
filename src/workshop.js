@@ -19,7 +19,7 @@
   function inventory(reset=false){
     const q=$('itemQuery').value.trim().toLowerCase(),u=unit(),stock=$('stock'),scroll=stock.scrollTop;
     const all=Object.entries(catalog).filter(([name,o])=>(filter==='全部'||filter===o.category)&&
-      (globalThis.SiteLocale?.matches(name+o.desc+o.icon+o.key,q)??(name+o.desc+o.icon+o.key).toLowerCase().includes(q)));
+      (globalThis.SiteLocale?.matches(name+o.desc+o.icon+o.key,q,[name])??(name+o.desc+o.icon+o.key).toLowerCase().includes(q)));
     stock.innerHTML=all.map(([name,o])=>{
       const error=Loadout.reason(u.en,fitted(name)),n=u.items.filter(i=>i===name).length;
       return '<button draggable="true" data-item="'+name+'" aria-label="'+name+'" title="'+(error||o.desc)+'" '+(error?'disabled':'')+

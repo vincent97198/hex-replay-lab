@@ -77,6 +77,40 @@ For offline study and post-game review only. No client integration, live scoutin
 
 [Cloudflare 靜態 HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) · [GitHub 整合](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) · [預覽存取權](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
 
+## Riot Data Dragon
+
+v17 把 [Riot 的 TFT 靜態資料](https://developer.riotgames.com/docs/tft#data-dragon) 和戰鬥模型分開維護。開啟「機制核對」可查看資料版本。Data Dragon 16.24.1 提供名稱、圖示、費用與稀有度。技能、裝備效果、羈絆門檻、索敵和加時沿用 19.2b 模型。資料版本更新不代表戰鬥平衡已同步。
+
+| 支援項目 | 可依正式 ID 直接對應 | 例外 |
+| --- | ---: | --- |
+| 英雄 | 94 / 94 | 阿卡莉兩種配置另加 TD、K/DA 標記。瑟菈紛兩張變身圖沿用本機版。 |
+| 裝備 | 140 / 143 | 不世之才徽章核對名稱後借用官方暫用項目的名稱和圖示。經紀人、超流行徽章沿用原有資料。 |
+| 羈絆 | 49 / 49 | 顯示名稱可以隨語言變換，戰鬥條件仍用既有代號。 |
+
+輸入支援繁中、英文、簡中、日文、韓文、舊名、俗稱和 Riot ID。新版 `TFT19:` 站位碼使用 Riot ID，仍能讀入舊碼。可在角色或裝備庫搜尋 `DA_19_Ahri` 或 `DA_TitansResolve_Radiant`。JSON 的 `riotId`、`itemIds` 若和舊欄位衝突，匯入會標出行號。
+
+網站先顯示本機縮圖。已核對相同的 134 張會直接使用，其餘 150 張從 Riot 圖片 CDN 匿名載入，失敗時保留原圖。直接開啟本機 HTML 不會請求外部圖片。站位、截圖和模擬資料都留在本機。
+
+### Updating official data
+
+The weekly GitHub Actions check has read-only access. Run the same check manually in **Actions → Check Riot TFT data** or use the commands below. No API key is required. The normal site build reads only files in the repository.
+
+```sh
+node scripts/riot-data.cjs
+node scripts/riot-data.cjs --ci
+```
+
+The first command reports changes since the pinned release. The CI command exits with 1 on differences or fallback warnings and 2 on retrieval or validation errors. Review all five locales and any changed IDs, image paths, tiers and prices. To pin an approved version, replace the example version below. The optional icon command checks HTTP headers and updates the list of matching local images. It does not download or replace the artwork.
+
+```sh
+node scripts/riot-data.cjs --write --version 16.24.1
+node scripts/riot-icons.cjs --write
+node src/build.cjs
+node --test "src/*.test.cjs"
+```
+
+Review `src/riot/catalog.json` and `src/riot/bundled.json` before committing. Maintain the connection to local combat keys in `src/riot/ids.json`. A new entry in the upstream catalog does not enable an unimplemented champion, trait or item. Keep the legacy dictionaries and unit profiles for compatibility and offline use.
+
 ## Build and test
 
 Use Node.js 22 or 24. Run the following commands in the repository root. No package installation is needed.
@@ -86,7 +120,7 @@ node src/build.cjs
 node --test "src/*.test.cjs"
 ```
 
-The site uses local scripts and images. The build regenerates the page and its script hashes in `public/_headers`. Keep the versioned thumbnail bundle in `public/art.js`. The deployment repository omits upstream working trees, personal screenshots, raw match fixtures and historical calibration traces. The bundled tests use synthetic boards. Historical reports in `docs/` refer to a separate research workspace.
+The site uses local scripts and bundled fallback images. Hosted pages can also load images directly from Riot Data Dragon. The build regenerates the page and its script hashes in `public/_headers`. Keep the versioned thumbnail bundle in `public/art.js`. The deployment repository omits upstream working trees, personal screenshots, raw match fixtures and historical calibration traces. The bundled tests use synthetic boards. Historical reports in `docs/` refer to a separate research workspace.
 
 ## Contributing
 

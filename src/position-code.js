@@ -11,6 +11,10 @@ const fold=s=>norm(s).toLowerCase().replace(/[\s'’‘._\-·/]+/g,'');
 const cell=u=>String.fromCharCode(65+u.c)+(u.r+1);
 const heroes=new Map(),items=new Map();
 const itemCode=p=>p.category==='光明'?'r_'+p.key:p.key;
+const RiotData=typeof module==='object'?require('./riot-data'):root.RiotData;
+const byChampionId=new Map(),byItemId=new Map(),championIds=new Map(),itemIds=new Map();
+const bareAkali=['Akali','阿卡莉','阿卡丽','アカリ','아칼리'];
+const ambiguous=new Set(bareAkali.map(fold));
 const localized=typeof module==='object'?require('./locale-data.cjs')():null;
 const namesFor=name=>localized?.[name]||root.SiteLocale?.aliases(name)||[];
 function aliases(map,key,names){
@@ -36,13 +40,70 @@ const extraItems={
   quicksilver:['QSS','水銀'],blue:['藍霸符'],red:['紅霸符'],whisper:['LW','耳語']
 };
 for(const [name,p] of Object.entries(catalog))aliases(items,name,extraItems[itemCode(p)]||[]);
+// The data catalog is optional in legacy browser embeds. In normal builds
+// it supplies verified IDs, distinct standard/Radiant keys and five names.
+// Labels never replace a roster's internal actor identifier or item key.
+const byItemKey=new Map(Object.entries(catalog).map(([n,p])=>[itemCode(p),n]));
+for(const label of RiotData?.labels()||[]){
+  const {group,key,legacy,names,id}=label;
+  if(!/^DA_[a-z0-9_]+$/i.test(id))continue;
+  if(group==='champion'&&own(Loadout.pool,key)){
+    byChampionId.set(id,key);championIds.set(key,id);
+    aliases(heroes,key,[id,legacy,...names]);
+  }else if(group==='item'){
+    const name=byItemKey.get(key)??(own(catalog,legacy)?legacy:null);
+    if(!name)continue;
+    byItemId.set(id,name);itemIds.set(name,id);
+    aliases(items,name,[id,legacy,...names]);
+  }
+}
+for(const name of bareAkali){
+  for(const [key,variants] of [['AkaliKDA',['K/DA']],['Akali_TrueDamage',['TD','True Damage','真实伤害']]]){
+    if(own(Loadout.pool,key))for(const tag of variants)
+      aliases(heroes,key,[name+' '+tag,tag+' '+name,name+' ('+tag+')']);
+  }
+  heroes.delete(fold(name));
+}
+items.delete(fold('TFT_Emblem_CHANGEME'));
 function fail(i,why){throw Error('第 '+i+' 行，'+why)}
 function lookup(map,token,i){
   const key=typeof token==='string'?fold(token):'';
   if(map.has(key))return map.get(key);
-  if(map===heroes&&['akali','阿卡莉'].includes(key))fail(i,'阿卡莉請指定 TD 或 K/DA');
+  if(map===heroes&&ambiguous.has(key))fail(i,'阿卡莉請指定 TD 或 K/DA');
   const shown=typeof token==='string'?'「'+token.slice(0,60)+'」':'';
   fail(i,(map===heroes?'無法辨識角色':'無法辨識裝備')+shown);
+}
+function official(map,token,i){
+  if(typeof token!=='string'||!map.has(token))fail(i,map===byChampionId?'無法辨識角色 riotId':'無法辨識裝備 itemIds');
+  return map.get(token);
+}
+function champion(o,i,external){
+  // A JSON object may include both a legacy label and a Riot ID. In an
+  // editable row those IDs are derived fields and may still describe the
+  // previous selection. On export always regenerate them from en/items.
+  const hasEn=own(o,'en');
+  if(!own(o,'riotId')||(!external&&hasEn))return lookup(heroes,hasEn?o.en:o.name,i);
+  const en=official(byChampionId,o.riotId,i);
+  for(const field of ['en','name']){
+    if(!own(o,field))continue;
+    const value=o[field];
+    // The official base display name is shared by both Akali variants.
+    // An explicit ID is sufficient to disambiguate that name.
+    if(typeof value==='string'&&ambiguous.has(fold(value))&&['AkaliKDA','Akali_TrueDamage'].includes(en))continue;
+    if(lookup(heroes,value,i)!==en)fail(i,'riotId 與角色不符');
+  }
+  return en;
+}
+function equipment(o,i,external){
+  const legacy=own(o,'items'),ids=own(o,'itemIds')&&(external||!legacy);
+  if(legacy&&(!Array.isArray(o.items)||o.items.length>3))fail(i,'items 必須是最多三件裝備的陣列');
+  if(ids&&(!Array.isArray(o.itemIds)||o.itemIds.length>3))fail(i,'itemIds 必須是最多三件裝備的陣列');
+  const names=legacy?Array.from(o.items,n=>lookup(items,n,i)):[];
+  if(!ids)return names;
+  const mapped=Array.from(o.itemIds,id=>official(byItemId,id,i));
+  if(legacy&&(names.length!==mapped.length||names.some((n,j)=>n!==mapped[j])))
+    fail(i,'itemIds 與裝備不符');
+  return mapped;
 }
 function coordinates(token,i){
   const match=typeof token==='string'&&/^([A-G])([1-8])$/i.exec(norm(token));
@@ -110,7 +171,7 @@ function readTeam(line,i,teams,seen){
 }
 // All import paths, including JSON and the encoder, share validation. Only
 // canonical opening fields are passed on; arbitrary derived stats are ignored.
-function collect(entries){
+function collect(entries,external=false){
   const rows=[],bench=[],warnings=[],occupied=new Map();
   for(const {line:i,unit:o,reserve} of entries){
     if(!o||typeof o!=='object'||Array.isArray(o))fail(i,'棋子資料必須是物件');
@@ -122,14 +183,12 @@ function collect(entries){
     const team=r<4?0:1;
     if(own(o,'team')&&![0,1].includes(o.team))fail(i,'隊伍 team 必須是 0 或 1');
     if(own(o,'team')&&o.team!==team)fail(i,'隊伍與 '+cell({c,r})+' 所在半場不符');
-    const en=lookup(heroes,own(o,'en')?o.en:o.name,i);
+    const en=champion(o,i,external);
     const star=own(o,'star')?o.star:own(o,'stars')?o.stars:1;
     if(own(o,'stars')&&o.stars!==star)fail(i,'星級欄位互相矛盾');
     if(!Number.isInteger(star)||star<1||star>3)fail(i,'星級必須是 1 至 3 的整數');
     if(star>Loadout.cap(en))fail(i,Loadout.pool[en].name+'為四費以上角色，最多二星');
-    const names=own(o,'items')?o.items:[];
-    if(!Array.isArray(names)||names.length>3)fail(i,'items 必須是最多三件裝備的陣列');
-    const gear=Array.from(names,n=>lookup(items,n,i));
+    const gear=equipment(o,i,external);
     if(own(o,'bias')&&typeof o.bias!=='boolean')fail(i,'主推 bias 必須是布林值');
     const err=Loadout.reason(en,gear);
     if(err)fail(i,err);
@@ -149,7 +208,7 @@ function collect(entries){
   // participates in target and critical-hit draws, even after a team switch.
   return {rows,bench,warnings};
 }
-function fromArrays(rows,bench,lines={}){
+function fromArrays(rows,bench,lines={},external=false){
   if(!Array.isArray(rows)||!Array.isArray(bench))fail(1,'rows 與 bench 必須是陣列');
   if(rows.length>56||bench.length>56)fail(1,'每份站位最多 56 格');
   const entries=[];
@@ -157,14 +216,30 @@ function fromArrays(rows,bench,lines={}){
     for(const [j,unit] of list.entries())
       entries.push({unit,reserve:key==='bench',line:lines[key]?.[j]??entries.length+1});
   }
-  return collect(entries);
+  return collect(entries,external);
+}
+const heroCode=u=>championIds.get(u.en)??u.riotId??u.en;
+const gearCodes=u=>u.items.map((name,i)=>itemIds.get(name)??u.itemIds?.[i]??itemCode(catalog[name]));
+function portableJson(rows,bench=[],teams){
+  const data=fromArrays(rows,bench);
+  const portable=unit=>{
+    const {en,c,r,team,star,bias,items}=unit;
+    const out={en,team,c,r,star,items,bias};
+    const id=heroCode(unit),ids=gearCodes(unit);
+    if(byChampionId.has(id))out.riotId=id;
+    if(ids.every(id=>byItemId.has(id)))out.itemIds=ids;
+    if(own(unit,'oldIndex'))out.oldIndex=unit.oldIndex;
+    return out;
+  };
+  return JSON.stringify(attach({rows:data.rows.map(portable),bench:data.bench.map(portable)},
+    teams===undefined?undefined:options(teams,true)));
 }
 function serialize(rows,bench,compact,teams){
   const data=fromArrays(rows,bench);
   function print(u,reserve){
     const start=(reserve?(compact?'~':'備戰 '):'')+cell(u);
-    const parts=[start,compact?u.en:u.name,compact?u.star:u.star+'星'];
-    if(u.items.length)parts.push(compact?u.items.map(n=>itemCode(catalog[n])).join('+'):u.items.join('、'));
+    const parts=[start,compact?heroCode(u):u.name,compact?u.star:u.star+'星'];
+    if(u.items.length)parts.push(compact?gearCodes(u).join('+'):u.items.join('、'));
     if(u.bias)parts.push(compact?'!':'主推');
     if(reserve&&own(u,'oldIndex'))parts.push('@'+u.oldIndex);
     return parts.join(compact?':':' ');
@@ -211,7 +286,7 @@ function json(s){
   if(Array.isArray(data))data={rows:data};
   checkRecord(data,1);
   const lines=jsonLines(s);
-  return attach(fromArrays(data.rows,own(data,'bench')?data.bench:[],lines),
+  return attach(fromArrays(data.rows,own(data,'bench')?data.bench:[],lines,true),
     own(data,'teams')?options(data.teams,false,lines.teams):undefined);
 }
 function take(tokens,map,i){
@@ -289,7 +364,7 @@ function parse(raw){
   return attach(collect(entries),seen.size?options(teams,false,teamLines):undefined);
 }
 const PositionCode=Object.freeze({encode:(rows,bench=[],teams=undefined)=>serialize(rows,bench,true,teams),
-  text:(rows,bench=[])=>serialize(rows,bench,false),parse});
+  text:(rows,bench=[])=>serialize(rows,bench,false),json:portableJson,parse});
 if(typeof module==='object'&&module.exports)module.exports=PositionCode;
 else root.PositionCode=PositionCode;
 })(globalThis);

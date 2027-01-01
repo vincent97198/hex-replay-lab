@@ -2,7 +2,7 @@
 // stacks or its item-adjusted stats as input to the next battle.
 (function(root){
 'use strict';
-const pool=typeof module==='object'?require('./champs.json'):CHAMPS;
+const pool=typeof module==='object'?require('./riot-data').pool:CHAMPS;
 const equipment=typeof module==='object'?require('./equipment'):root.Equipment;
 const emblems=(typeof module==='object'?require('./emblems'):root.Emblems).tags;
 function reason(en,items){
@@ -24,7 +24,7 @@ function row(o){
   if(error)throw Error(error);
   if(![1,2,3].includes(star))throw Error('請選擇 1 至 3 星');
   const hero=pool[en];
-  return {...hero,id:en==='KSante'?'ksante'+(1+team):hero.id,team,c,r,star,items:items.slice(),
+  return {...hero,id:en==='KSante'?'ksante'+(1+team):hero.id,team,c,r,star,items:items.slice(),itemIds:items.map(name=>equipment.catalog[name].riotId),
     hp:hero.life[star-1],ad:hero.damage[star-1],live:true,
     bias:!!o.bias&&(hero.nativeTags.includes('Heartsteel')||items.some(n=>emblems[n]==='Heartsteel'))};
 }

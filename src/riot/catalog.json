@@ -1,0 +1,4381 @@
+{
+  "cdnVersion": "16.24.1",
+  "version": "16.24.1",
+  "locales": [
+    "zh_TW",
+    "en_US",
+    "zh_CN",
+    "ja_JP",
+    "ko_KR"
+  ],
+  "champion": {
+    "DA_19_Ahri": {
+      "names": [
+        "阿璃",
+        "Ahri",
+        "阿狸",
+        "アーリ",
+        "아리"
+      ],
+      "image": {
+        "full": "DA_19_Ahri_Splash.png",
+        "icon": "DA_19_Ahri.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_AkaliKDA19": {
+      "names": [
+        "阿卡莉",
+        "Akali",
+        "阿卡丽",
+        "アカリ",
+        "아칼리"
+      ],
+      "image": {
+        "full": "DA_AkaliKDA19_Splash.png",
+        "icon": "DA_AkaliKDA19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Akali_TrueDamage19": {
+      "names": [
+        "阿卡莉",
+        "Akali",
+        "阿卡丽",
+        "アカリ",
+        "아칼리"
+      ],
+      "image": {
+        "full": "DA_Akali_TrueDamage19_Splash.png",
+        "icon": "DA_Akali_TrueDamage19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Alistar19": {
+      "names": [
+        "亞歷斯塔",
+        "Alistar",
+        "阿利斯塔",
+        "アリスター",
+        "알리스타"
+      ],
+      "image": {
+        "full": "DA_Alistar19_Splash.png",
+        "icon": "DA_Alistar19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Alune19": {
+      "names": [
+        "亞盧妮",
+        "Alune",
+        "拉露恩",
+        "アルーン",
+        "알룬"
+      ],
+      "image": {
+        "full": "DA_Alune19_Splash.png",
+        "icon": "DA_Alune19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Amumu19": {
+      "names": [
+        "阿姆姆",
+        "Amumu",
+        "阿木木",
+        "アムム",
+        "아무무"
+      ],
+      "image": {
+        "full": "DA_Amumu19_Splash.png",
+        "icon": "DA_Amumu19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Annie19": {
+      "names": [
+        "安妮",
+        "Annie",
+        "安妮",
+        "アニー",
+        "애니"
+      ],
+      "image": {
+        "full": "DA_Annie19_Splash.png",
+        "icon": "DA_Annie19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Aphelios19": {
+      "names": [
+        "亞菲利歐",
+        "Aphelios",
+        "厄斐琉斯",
+        "アフェリオス",
+        "아펠리오스"
+      ],
+      "image": {
+        "full": "DA_Aphelios19_Splash.png",
+        "icon": "DA_Aphelios19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Ashe19": {
+      "names": [
+        "艾希",
+        "Ashe",
+        "艾希",
+        "アッシュ",
+        "애쉬"
+      ],
+      "image": {
+        "full": "DA_Ashe19_Splash.png",
+        "icon": "DA_Ashe19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Aurora19": {
+      "names": [
+        "歐羅拉",
+        "Aurora",
+        "阿萝拉",
+        "オーロラ",
+        "오로라"
+      ],
+      "image": {
+        "full": "DA_Aurora19_Splash.png",
+        "icon": "DA_Aurora19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Bard19": {
+      "names": [
+        "巴德",
+        "Bard",
+        "巴德",
+        "バード",
+        "바드"
+      ],
+      "image": {
+        "full": "DA_Bard19_Splash.png",
+        "icon": "DA_Bard19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_BaronNashor19": {
+      "names": [
+        "巴龍納什",
+        "Baron Nashor",
+        "纳什男爵",
+        "バロンナッシャー",
+        "내셔 남작"
+      ],
+      "image": {
+        "full": "DA_BaronNashor19_Splash.png",
+        "icon": "DA_BaronNashor19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 7
+    },
+    "DA_Braum19": {
+      "names": [
+        "布郎姆",
+        "Braum",
+        "布隆",
+        "ブラウム",
+        "브라움"
+      ],
+      "image": {
+        "full": "DA_Braum19_Splash.png",
+        "icon": "DA_Braum19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Briar19": {
+      "names": [
+        "布蕾爾",
+        "Briar",
+        "贝蕾亚",
+        "ブライアー",
+        "브라이어"
+      ],
+      "image": {
+        "full": "DA_Briar19_Splash.png",
+        "icon": "DA_Briar19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Camille19": {
+      "names": [
+        "卡蜜兒",
+        "Camille",
+        "卡蜜尔",
+        "カミール",
+        "카밀"
+      ],
+      "image": {
+        "full": "DA_Camille19_Splash.png",
+        "icon": "DA_Camille19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_DrMundo19": {
+      "names": [
+        "蒙多醫生",
+        "Dr. Mundo",
+        "蒙多医生",
+        "ドクター・ムンド",
+        "문도 박사"
+      ],
+      "image": {
+        "full": "DA_DrMundo19_Splash.png",
+        "icon": "DA_DrMundo19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Draven19": {
+      "names": [
+        "達瑞文",
+        "Draven",
+        "德莱文",
+        "ドレイヴン",
+        "드레이븐"
+      ],
+      "image": {
+        "full": "DA_Draven19_Splash.png",
+        "icon": "DA_Draven19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Ekko19": {
+      "names": [
+        "艾克",
+        "Ekko",
+        "艾克",
+        "エコー",
+        "에코"
+      ],
+      "image": {
+        "full": "DA_Ekko19_Splash.png",
+        "icon": "DA_Ekko19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Elise19": {
+      "names": [
+        "伊莉絲",
+        "Elise",
+        "伊莉丝",
+        "エリス",
+        "엘리스"
+      ],
+      "image": {
+        "full": "DA_Elise19_Splash.png",
+        "icon": "DA_Elise19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Evelynn19": {
+      "names": [
+        "伊芙琳",
+        "Evelynn",
+        "伊芙琳",
+        "イブリン",
+        "이블린"
+      ],
+      "image": {
+        "full": "DA_Evelynn19_Splash.png",
+        "icon": "DA_Evelynn19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Ezreal19": {
+      "names": [
+        "伊澤瑞爾",
+        "Ezreal",
+        "伊泽瑞尔",
+        "エズリアル",
+        "이즈리얼"
+      ],
+      "image": {
+        "full": "DA_Ezreal19_Splash.png",
+        "icon": "DA_Ezreal19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Galio19": {
+      "names": [
+        "加里歐",
+        "Galio",
+        "加里奥",
+        "ガリオ",
+        "갈리오"
+      ],
+      "image": {
+        "full": "DA_Galio19_Splash.png",
+        "icon": "DA_Galio19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Garen19": {
+      "names": [
+        "蓋倫",
+        "Garen",
+        "盖伦",
+        "ガレン",
+        "가렌"
+      ],
+      "image": {
+        "full": "DA_Garen19_Splash.png",
+        "icon": "DA_Garen19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Gnar19": {
+      "names": [
+        "吶兒",
+        "Gnar",
+        "纳尔",
+        "ナー",
+        "나르"
+      ],
+      "image": {
+        "full": "DA_Gnar19_Splash.png",
+        "icon": "DA_Gnar19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Gragas19": {
+      "names": [
+        "古拉格斯",
+        "Gragas",
+        "古拉加斯",
+        "グラガス",
+        "그라가스"
+      ],
+      "image": {
+        "full": "DA_Gragas19_Splash.png",
+        "icon": "DA_Gragas19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Graves19": {
+      "names": [
+        "葛雷夫",
+        "Graves",
+        "格雷福斯",
+        "グレイブス",
+        "그레이브즈"
+      ],
+      "image": {
+        "full": "DA_Graves19_Splash.png",
+        "icon": "DA_Graves19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Gwen19": {
+      "names": [
+        "關",
+        "Gwen",
+        "格温",
+        "グウェン",
+        "그웬"
+      ],
+      "image": {
+        "full": "DA_Gwen19_Splash.png",
+        "icon": "DA_Gwen19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Illaoi19": {
+      "names": [
+        "伊羅旖",
+        "Illaoi",
+        "俄洛伊",
+        "イラオイ",
+        "일라오이"
+      ],
+      "image": {
+        "full": "DA_Illaoi19_Splash.png",
+        "icon": "DA_Illaoi19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Janna19": {
+      "names": [
+        "珍娜",
+        "Janna",
+        "迦娜",
+        "ジャンナ",
+        "잔나"
+      ],
+      "image": {
+        "full": "DA_Janna19_Splash.png",
+        "icon": "DA_Janna19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Jax19": {
+      "names": [
+        "賈克斯",
+        "Jax",
+        "贾克斯",
+        "ジャックス",
+        "잭스"
+      ],
+      "image": {
+        "full": "DA_Jax19_Splash.png",
+        "icon": "DA_Jax19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Jhin19": {
+      "names": [
+        "燼",
+        "Jhin",
+        "烬",
+        "ジン",
+        "진"
+      ],
+      "image": {
+        "full": "DA_Jhin19_Splash.png",
+        "icon": "DA_Jhin19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Jinx19": {
+      "names": [
+        "吉茵珂絲",
+        "Jinx",
+        "金克丝",
+        "ジンクス",
+        "징크스"
+      ],
+      "image": {
+        "full": "DA_Jinx19_Splash.png",
+        "icon": "DA_Jinx19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_KSante19": {
+      "names": [
+        "卡桑帝",
+        "K'Sante",
+        "奎桑提",
+        "カ・サンテ",
+        "크산테"
+      ],
+      "image": {
+        "full": "DA_KSante19_Splash.png",
+        "icon": "DA_KSante19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Kaisa19": {
+      "names": [
+        "凱莎",
+        "Kai'Sa",
+        "卡莎",
+        "カイ＝サ",
+        "카이사"
+      ],
+      "image": {
+        "full": "DA_Kaisa19_Splash.png",
+        "icon": "DA_Kaisa19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Karthus19": {
+      "names": [
+        "卡爾瑟斯",
+        "Karthus",
+        "卡尔萨斯",
+        "カーサス",
+        "카서스"
+      ],
+      "image": {
+        "full": "DA_Karthus19_Splash.png",
+        "icon": "DA_Karthus19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Katarina19": {
+      "names": [
+        "卡特蓮娜",
+        "Katarina",
+        "卡特琳娜",
+        "カタリナ",
+        "카타리나"
+      ],
+      "image": {
+        "full": "DA_Katarina19_Splash.png",
+        "icon": "DA_Katarina19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Kayle19": {
+      "names": [
+        "凱爾",
+        "Kayle",
+        "凯尔",
+        "ケイル",
+        "케일"
+      ],
+      "image": {
+        "full": "DA_Kayle19_Splash.png",
+        "icon": "DA_Kayle19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Kayn19": {
+      "names": [
+        "慨影",
+        "Kayn",
+        "凯隐",
+        "ケイン",
+        "케인"
+      ],
+      "image": {
+        "full": "DA_Kayn19_Splash.png",
+        "icon": "DA_Kayn19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Kennen19": {
+      "names": [
+        "凱能",
+        "Kennen",
+        "凯南",
+        "ケネン",
+        "케넨"
+      ],
+      "image": {
+        "full": "DA_Kennen19_Splash.png",
+        "icon": "DA_Kennen19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Kobuko19": {
+      "names": [
+        "柯布柯",
+        "Kobuko",
+        "可酷伯",
+        "コブコ",
+        "코부코"
+      ],
+      "image": {
+        "full": "DA_Kobuko19_Splash.png",
+        "icon": "DA_Kobuko19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_LeeSin19": {
+      "names": [
+        "李星",
+        "Lee Sin",
+        "李青",
+        "リー・シン",
+        "리 신"
+      ],
+      "image": {
+        "full": "DA_LeeSin19_Splash.png",
+        "icon": "DA_LeeSin19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Leona19": {
+      "names": [
+        "雷歐娜",
+        "Leona",
+        "蕾欧娜",
+        "レオナ",
+        "레오나"
+      ],
+      "image": {
+        "full": "DA_Leona19_Splash.png",
+        "icon": "DA_Leona19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Lillia19": {
+      "names": [
+        "莉莉亞",
+        "Lillia",
+        "莉莉娅",
+        "リリア",
+        "릴리아"
+      ],
+      "image": {
+        "full": "DA_Lillia19_Splash.png",
+        "icon": "DA_Lillia19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Locke19": {
+      "names": [
+        "洛克",
+        "Locke",
+        "洛克",
+        "ロック",
+        "로크"
+      ],
+      "image": {
+        "full": "DA_Locke19_Splash.png",
+        "icon": "DA_Locke19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Lucian19": {
+      "names": [
+        "路西恩",
+        "Lucian",
+        "卢锡安",
+        "ルシアン",
+        "루시안"
+      ],
+      "image": {
+        "full": "DA_Lucian19_Splash.png",
+        "icon": "DA_Lucian19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Lulu19": {
+      "names": [
+        "露璐",
+        "Lulu",
+        "璐璐",
+        "ルル",
+        "룰루"
+      ],
+      "image": {
+        "full": "DA_Lulu19_Splash.png",
+        "icon": "DA_Lulu19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Lux19": {
+      "names": [
+        "拉克絲",
+        "Lux",
+        "拉克丝",
+        "ラックス",
+        "럭스"
+      ],
+      "image": {
+        "full": "DA_Lux19_Splash.png",
+        "icon": "DA_Lux19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Malzahar19": {
+      "names": [
+        "馬爾札哈",
+        "Malzahar",
+        "玛尔扎哈",
+        "マルザハール",
+        "말자하"
+      ],
+      "image": {
+        "full": "DA_Malzahar19_Splash.png",
+        "icon": "DA_Malzahar19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Mel19": {
+      "names": [
+        "梅爾",
+        "Mel",
+        "梅尔",
+        "メル",
+        "멜"
+      ],
+      "image": {
+        "full": "DA_Mel19_Splash.png",
+        "icon": "DA_Mel19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_MissFortune19": {
+      "names": [
+        "好運姐",
+        "Miss Fortune",
+        "厄运小姐",
+        "ミス・フォーチュン",
+        "미스 포츈"
+      ],
+      "image": {
+        "full": "DA_MissFortune19_Splash.png",
+        "icon": "DA_MissFortune19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Mordekaiser19": {
+      "names": [
+        "魔鬥凱薩",
+        "Mordekaiser",
+        "莫德凯撒",
+        "モルデカイザー",
+        "모데카이저"
+      ],
+      "image": {
+        "full": "DA_Mordekaiser19_Splash.png",
+        "icon": "DA_Mordekaiser19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Nasus19": {
+      "names": [
+        "納瑟斯",
+        "Nasus",
+        "内瑟斯",
+        "ナサス",
+        "나서스"
+      ],
+      "image": {
+        "full": "DA_Nasus19_Splash.png",
+        "icon": "DA_Nasus19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Neeko19": {
+      "names": [
+        "妮可",
+        "Neeko",
+        "妮蔻",
+        "ニーコ",
+        "니코"
+      ],
+      "image": {
+        "full": "DA_Neeko19_Splash.png",
+        "icon": "DA_Neeko19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Nidalee19": {
+      "names": [
+        "奈德麗",
+        "Nidalee",
+        "奈德丽",
+        "ニダリー",
+        "니달리"
+      ],
+      "image": {
+        "full": "DA_Nidalee19_Splash.png",
+        "icon": "DA_Nidalee19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Nunu19": {
+      "names": [
+        "努努和威朗普",
+        "Nunu & Willump",
+        "努努和威朗普",
+        "ヌヌ＆ウィルンプ",
+        "누누와 윌럼프"
+      ],
+      "image": {
+        "full": "DA_Nunu19_Splash.png",
+        "icon": "DA_Nunu19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Olaf19": {
+      "names": [
+        "歐拉夫",
+        "Olaf",
+        "奥拉夫",
+        "オラフ",
+        "올라프"
+      ],
+      "image": {
+        "full": "DA_Olaf19_Splash.png",
+        "icon": "DA_Olaf19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Pyke19": {
+      "names": [
+        "派克",
+        "Pyke",
+        "派克",
+        "パイク",
+        "파이크"
+      ],
+      "image": {
+        "full": "DA_Pyke19_Splash.png",
+        "icon": "DA_Pyke19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Qiyana19": {
+      "names": [
+        "姬亞娜",
+        "Qiyana",
+        "奇亚娜",
+        "キヤナ",
+        "키아나"
+      ],
+      "image": {
+        "full": "DA_Qiyana19_Splash.png",
+        "icon": "DA_Qiyana19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Rakan19": {
+      "names": [
+        "銳空",
+        "Rakan",
+        "洛",
+        "ラカン",
+        "라칸"
+      ],
+      "image": {
+        "full": "DA_Rakan19_Splash.png",
+        "icon": "DA_Rakan19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 7
+    },
+    "DA_Rell19": {
+      "names": [
+        "銳兒",
+        "Rell",
+        "芮尔",
+        "レル",
+        "렐"
+      ],
+      "image": {
+        "full": "DA_Rell19_Splash.png",
+        "icon": "DA_Rell19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_RenataGlasc19": {
+      "names": [
+        "睿娜妲．格萊斯克",
+        "Renata Glasc",
+        "烈娜塔·戈拉斯克",
+        "レナータ・グラスク",
+        "레나타 글라스크"
+      ],
+      "image": {
+        "full": "DA_RenataGlasc19_Splash.png",
+        "icon": "DA_RenataGlasc19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Renekton19": {
+      "names": [
+        "雷尼克頓",
+        "Renekton",
+        "雷克顿",
+        "レネクトン",
+        "레넥톤"
+      ],
+      "image": {
+        "full": "DA_Renekton19_Splash.png",
+        "icon": "DA_Renekton19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Samira19": {
+      "names": [
+        "煞蜜拉",
+        "Samira",
+        "莎弥拉",
+        "サミーラ",
+        "사미라"
+      ],
+      "image": {
+        "full": "DA_Samira19_Splash.png",
+        "icon": "DA_Samira19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Senna19": {
+      "names": [
+        "姍娜",
+        "Senna",
+        "赛娜",
+        "セナ",
+        "세나"
+      ],
+      "image": {
+        "full": "DA_Senna19_Splash.png",
+        "icon": "DA_Senna19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Seraphine19_Indie": {
+      "names": [
+        "瑟菈紛",
+        "Seraphine",
+        "萨勒芬妮",
+        "セラフィーン",
+        "세라핀"
+      ],
+      "image": {
+        "full": "DA_Seraphine19_Indie_Splash.png",
+        "icon": "DA_Seraphine19_Indie.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_Sett19": {
+      "names": [
+        "賽特",
+        "Sett",
+        "瑟提",
+        "セト",
+        "세트"
+      ],
+      "image": {
+        "full": "DA_Sett19_Splash.png",
+        "icon": "DA_Sett19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Shyvana19": {
+      "names": [
+        "希瓦娜",
+        "Shyvana",
+        "希瓦娜",
+        "シヴァーナ",
+        "쉬바나"
+      ],
+      "image": {
+        "full": "DA_Shyvana19_Splash.png",
+        "icon": "DA_Shyvana19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Smeech19": {
+      "names": [
+        "斯米奇",
+        "Smeech",
+        "史密奇",
+        "スミーチ",
+        "스미치"
+      ],
+      "image": {
+        "full": "DA_Smeech19_Splash.png",
+        "icon": "DA_Smeech19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 7
+    },
+    "DA_Sona19": {
+      "names": [
+        "索娜",
+        "Sona",
+        "娑娜",
+        "ソナ",
+        "소나"
+      ],
+      "image": {
+        "full": "DA_Sona19_Splash.png",
+        "icon": "DA_Sona19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 7
+    },
+    "DA_Swain19": {
+      "names": [
+        "斯溫",
+        "Swain",
+        "斯维因",
+        "スウェイン",
+        "스웨인"
+      ],
+      "image": {
+        "full": "DA_Swain19_Splash.png",
+        "icon": "DA_Swain19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Syndra19": {
+      "names": [
+        "星朵拉",
+        "Syndra",
+        "辛德拉",
+        "シンドラ",
+        "신드라"
+      ],
+      "image": {
+        "full": "DA_Syndra19_Splash.png",
+        "icon": "DA_Syndra19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Taliyah19": {
+      "names": [
+        "塔莉雅",
+        "Taliyah",
+        "塔莉垭",
+        "タリヤ",
+        "탈리야"
+      ],
+      "image": {
+        "full": "DA_Taliyah19_Splash.png",
+        "icon": "DA_Taliyah19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Taric19": {
+      "names": [
+        "塔里克",
+        "Taric",
+        "塔里克",
+        "タリック",
+        "타릭"
+      ],
+      "image": {
+        "full": "DA_Taric19_Splash.png",
+        "icon": "DA_Taric19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Teemo19": {
+      "names": [
+        "提摩",
+        "Teemo",
+        "提莫",
+        "ティーモ",
+        "티모"
+      ],
+      "image": {
+        "full": "DA_Teemo19_Splash.png",
+        "icon": "DA_Teemo19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Thresh19": {
+      "names": [
+        "瑟雷西",
+        "Thresh",
+        "锤石",
+        "スレッシュ",
+        "쓰레쉬"
+      ],
+      "image": {
+        "full": "DA_Thresh19_Splash.png",
+        "icon": "DA_Thresh19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Tibbers19": {
+      "names": [
+        "泰貝爾",
+        "Tibbers",
+        "提伯斯",
+        "ティバーズ",
+        "티버"
+      ],
+      "image": {
+        "full": "DA_Tibbers19_Splash.png",
+        "icon": "DA_Tibbers19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Tristana19": {
+      "names": [
+        "崔絲塔娜",
+        "Tristana",
+        "崔丝塔娜",
+        "トリスターナ",
+        "트리스타나"
+      ],
+      "image": {
+        "full": "DA_Tristana19_Splash.png",
+        "icon": "DA_Tristana19.png",
+        "group": "tft-champion"
+      },
+      "tier": 2,
+      "cost": 2
+    },
+    "DA_TwistedFate19": {
+      "names": [
+        "逆命",
+        "Twisted Fate",
+        "崔斯特",
+        "ツイステッド・フェイト",
+        "트위스티드 페이트"
+      ],
+      "image": {
+        "full": "DA_TwistedFate19_Splash.png",
+        "icon": "DA_TwistedFate19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Varus19": {
+      "names": [
+        "法洛士",
+        "Varus",
+        "韦鲁斯",
+        "ヴァルス",
+        "바루스"
+      ],
+      "image": {
+        "full": "DA_Varus19_Splash.png",
+        "icon": "DA_Varus19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Vayne19": {
+      "names": [
+        "汎",
+        "Vayne",
+        "薇恩",
+        "ヴェイン",
+        "베인"
+      ],
+      "image": {
+        "full": "DA_Vayne19_Splash.png",
+        "icon": "DA_Vayne19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Vi19": {
+      "names": [
+        "菲艾",
+        "Vi",
+        "蔚",
+        "ヴァイ",
+        "바이"
+      ],
+      "image": {
+        "full": "DA_Vi19_Splash.png",
+        "icon": "DA_Vi19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Viego19": {
+      "names": [
+        "維爾戈",
+        "Viego",
+        "佛耶戈",
+        "ヴィエゴ",
+        "비에고"
+      ],
+      "image": {
+        "full": "DA_Viego19_Splash.png",
+        "icon": "DA_Viego19.png",
+        "group": "tft-champion"
+      },
+      "tier": 3,
+      "cost": 3
+    },
+    "DA_Vladimir19": {
+      "names": [
+        "弗拉迪米爾",
+        "Vladimir",
+        "弗拉基米尔",
+        "ブラッドミア",
+        "블라디미르"
+      ],
+      "image": {
+        "full": "DA_Vladimir19_Splash.png",
+        "icon": "DA_Vladimir19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Wukong19": {
+      "names": [
+        "悟空",
+        "Wukong",
+        "孙悟空",
+        "ウーコン",
+        "오공"
+      ],
+      "image": {
+        "full": "DA_Wukong19_Splash.png",
+        "icon": "DA_Wukong19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Xayah19": {
+      "names": [
+        "剎雅",
+        "Xayah",
+        "霞",
+        "ザヤ",
+        "자야"
+      ],
+      "image": {
+        "full": "DA_Xayah19_Splash.png",
+        "icon": "DA_Xayah19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Yasuo19": {
+      "names": [
+        "犽宿",
+        "Yasuo",
+        "亚索",
+        "ヤスオ",
+        "야스오"
+      ],
+      "image": {
+        "full": "DA_Yasuo19_Splash.png",
+        "icon": "DA_Yasuo19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Yone19": {
+      "names": [
+        "犽凝",
+        "Yone",
+        "永恩",
+        "ヨネ",
+        "요네"
+      ],
+      "image": {
+        "full": "DA_Yone19_Splash.png",
+        "icon": "DA_Yone19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Yorick19": {
+      "names": [
+        "約瑞科",
+        "Yorick",
+        "约里克",
+        "ヨリック",
+        "요릭"
+      ],
+      "image": {
+        "full": "DA_Yorick19_Splash.png",
+        "icon": "DA_Yorick19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Yunara19": {
+      "names": [
+        "尤娜拉",
+        "Yunara",
+        "芸阿娜",
+        "ユナラ",
+        "유나라"
+      ],
+      "image": {
+        "full": "DA_Yunara19_Splash.png",
+        "icon": "DA_Yunara19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Yuumi19": {
+      "names": [
+        "悠咪",
+        "Yuumi",
+        "悠米",
+        "ユーミ",
+        "유미"
+      ],
+      "image": {
+        "full": "DA_Yuumi19_Splash.png",
+        "icon": "DA_Yuumi19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Zac19": {
+      "names": [
+        "札克",
+        "Zac",
+        "扎克",
+        "ザック",
+        "자크"
+      ],
+      "image": {
+        "full": "DA_Zac19_Splash.png",
+        "icon": "DA_Zac19.png",
+        "group": "tft-champion"
+      },
+      "tier": 4,
+      "cost": 4
+    },
+    "DA_Zeri19": {
+      "names": [
+        "婕莉",
+        "Zeri",
+        "泽丽",
+        "ゼリ",
+        "제리"
+      ],
+      "image": {
+        "full": "DA_Zeri19_Splash.png",
+        "icon": "DA_Zeri19.png",
+        "group": "tft-champion"
+      },
+      "tier": 5,
+      "cost": 5
+    },
+    "DA_Ziggs19": {
+      "names": [
+        "希格斯",
+        "Ziggs",
+        "吉格斯",
+        "ジグス",
+        "직스"
+      ],
+      "image": {
+        "full": "DA_Ziggs19_Splash.png",
+        "icon": "DA_Ziggs19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    },
+    "DA_Zoe19": {
+      "names": [
+        "柔依",
+        "Zoe",
+        "佐伊",
+        "ゾーイ",
+        "조이"
+      ],
+      "image": {
+        "full": "DA_Zoe19_Splash.png",
+        "icon": "DA_Zoe19.png",
+        "group": "tft-champion"
+      },
+      "tier": 1,
+      "cost": 1
+    }
+  },
+  "item": {
+    "DA_AdaptiveHelm": {
+      "names": [
+        "適性神盔",
+        "Adaptive Helm",
+        "适应性头盔",
+        "アダプティブ ヘルム",
+        "적응형 투구"
+      ],
+      "image": {
+        "full": "DA_AdaptiveHelm.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_AdaptiveHelm_Radiant": {
+      "names": [
+        "聖光適性神盔",
+        "Radiant Adaptive Helm",
+        "光明版适应性头盔",
+        "レディアント アダプティブ ヘルム",
+        "찬란한 적응형 투구"
+      ],
+      "image": {
+        "full": "DA_AdaptiveHelm_Radiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Arcanist19_Emblem": {
+      "names": [
+        "奧術大師徽章",
+        "Arcanist Emblem",
+        "法师纹章",
+        "アルカニストの紋章",
+        "비전 마법사 상징"
+      ],
+      "image": {
+        "full": "DA_Arcanist19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_ArchangelsStaff": {
+      "names": [
+        "大天使之杖",
+        "Archangel's Staff",
+        "大天使之杖",
+        "アークエンジェル スタッフ",
+        "대천사의 지팡이"
+      ],
+      "image": {
+        "full": "DA_ArchangelsStaff.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_ArchangelsStaffRadiant": {
+      "names": [
+        "聖光大天使之杖",
+        "Radiant Archangel's Staff",
+        "光明版大天使之杖",
+        "レディアント アークエンジェル スタッフ",
+        "찬란한 대천사의 지팡이"
+      ],
+      "image": {
+        "full": "DA_ArchangelsStaffRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_AegisOfDawn": {
+      "names": [
+        "黎明聖盾",
+        "Aegis of Dawn",
+        "黎明圣盾",
+        "夜明けの加護",
+        "새벽의 방패"
+      ],
+      "image": {
+        "full": "DA_Artifact_AegisOfDawn.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_AegisOfDusk": {
+      "names": [
+        "黃昏聖盾",
+        "Aegis of Dusk",
+        "黄昏圣盾",
+        "夕闇の加護",
+        "황혼의 방패"
+      ],
+      "image": {
+        "full": "DA_Artifact_AegisOfDusk.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_BlightingJewel": {
+      "names": [
+        "枯萎寶石",
+        "Blighting Jewel",
+        "枯萎珠宝",
+        "枯死の宝石",
+        "역병의 보석"
+      ],
+      "image": {
+        "full": "DA_Artifact_BlightingJewel.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_CappaJuice": {
+      "names": [
+        "帽帽果汁",
+        "Cappa Juice",
+        "帽子饮品",
+        "帽子ジュース",
+        "카파 주스"
+      ],
+      "image": {
+        "full": "DA_Artifact_CappaJuice.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_Dawncore": {
+      "names": [
+        "破曉之核",
+        "Dawncore",
+        "黎明核心",
+        "ドーンコア",
+        "새벽심장"
+      ],
+      "image": {
+        "full": "DA_Artifact_Dawncore.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_DeathsDefiance": {
+      "names": [
+        "死亡之蔑",
+        "Death's Defiance",
+        "死亡蔑视",
+        "デス ディファイアンス",
+        "죽음의 저항"
+      ],
+      "image": {
+        "full": "DA_Artifact_DeathsDefiance.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_EternalPact": {
+      "names": [
+        "永恆契約",
+        "Eternal Pact",
+        "永恒契约",
+        "不滅の協定",
+        "영원한 서약"
+      ],
+      "image": {
+        "full": "DA_Artifact_EternalPact.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_Fishbones": {
+      "names": [
+        "惡鯊火箭",
+        "Fishbones",
+        "鱼骨头",
+        "フィッシュボーン",
+        "생선대가리"
+      ],
+      "image": {
+        "full": "DA_Artifact_Fishbones.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_ForbiddenIdol": {
+      "names": [
+        "禁忌之像",
+        "Forbidden Idol",
+        "禁忌雕像",
+        "フォビドゥン アイドル",
+        "금지된 우상"
+      ],
+      "image": {
+        "full": "DA_Artifact_ForbiddenIdol.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_GamblersBlade": {
+      "names": [
+        "賭徒之刀",
+        "Gambler's Blade",
+        "投机者之刃",
+        "ギャンブラーの剣",
+        "도박꾼의 칼날"
+      ],
+      "image": {
+        "full": "DA_Artifact_GamblersBlade.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_GoldCollector": {
+      "names": [
+        "金幣蒐集者",
+        "Gold Collector",
+        "金币收集者",
+        "ゴールド コレクター",
+        "황금 징수의 총"
+      ],
+      "image": {
+        "full": "DA_Artifact_GoldCollector.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_HellfireHatchet": {
+      "names": [
+        "獄火手斧",
+        "Hellfire Hatchet",
+        "恶火小斧",
+        "獄炎のハチェット",
+        "지옥불 손도끼"
+      ],
+      "image": {
+        "full": "DA_Artifact_HellfireHatchet.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_HorizonFocus": {
+      "names": [
+        "視界專注",
+        "Horizon Focus",
+        "视界专注",
+        "ホライゾン フォーカス",
+        "지평선의 초점"
+      ],
+      "image": {
+        "full": "DA_Artifact_HorizonFocus.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_Hullcrusher": {
+      "names": [
+        "碎船戰斧",
+        "Hullcrusher",
+        "碎舰者",
+        "ハルクラッシャー",
+        "선체분쇄자"
+      ],
+      "image": {
+        "full": "DA_Artifact_Hullcrusher.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_InfinityForce": {
+      "names": [
+        "無盡之力",
+        "Infinity Force",
+        "三相之力",
+        "インフィニティ フォース",
+        "무한한 삼위일체"
+      ],
+      "image": {
+        "full": "DA_Artifact_InfinityForce.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_LichBane": {
+      "names": [
+        "巫妖之禍",
+        "Lich Bane",
+        "巫妖之祸",
+        "リッチ ベイン",
+        "리치베인"
+      ],
+      "image": {
+        "full": "DA_Artifact_LichBane.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_LightshieldCrest": {
+      "names": [
+        "光盾之紋",
+        "Lightshield Crest",
+        "光盾徽章",
+        "ライトシールドのクレスト",
+        "라이트실드 문장"
+      ],
+      "image": {
+        "full": "DA_Artifact_LightshieldCrest.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_LudensTempest": {
+      "names": [
+        "盧登驟雨",
+        "Luden's Tempest",
+        "卢登的激荡",
+        "ルーデン テンペスト",
+        "루덴의 폭풍"
+      ],
+      "image": {
+        "full": "DA_Artifact_LudensTempest.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_Manazane": {
+      "names": [
+        "魔力之蘊",
+        "Manazane",
+        "魔蕴",
+        "マナザネ",
+        "마나자네"
+      ],
+      "image": {
+        "full": "DA_Artifact_Manazane.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_Mittens": {
+      "names": [
+        "小手套",
+        "Mittens",
+        "连指手套",
+        "ミトン",
+        "방한 장갑"
+      ],
+      "image": {
+        "full": "DA_Artifact_Mittens.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_MogulsMail": {
+      "names": [
+        "權貴之甲",
+        "Mogul's Mail",
+        "大亨之铠",
+        "モーグル メイル",
+        "거물의 갑옷"
+      ],
+      "image": {
+        "full": "DA_Artifact_MogulsMail.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_NavoriFlickerblade": {
+      "names": [
+        "閃刃",
+        "Flickerblades",
+        "纳沃利烁刃",
+        "フリッカーブレード",
+        "명멸검"
+      ],
+      "image": {
+        "full": "DA_Artifact_NavoriFlickerblade.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_RapidFireCannon": {
+      "names": [
+        "衝擊火炮",
+        "Rapid Firecannon",
+        "疾射火炮",
+        "ラピッド ファイアキャノン",
+        "고속 연사포"
+      ],
+      "image": {
+        "full": "DA_Artifact_RapidFireCannon.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_SeekersArmguard": {
+      "names": [
+        "探索者護腕",
+        "Seeker's Armguard",
+        "探索者的护臂",
+        "シーカー アームガード",
+        "추적자의 팔목 보호대"
+      ],
+      "image": {
+        "full": "DA_Artifact_SeekersArmguard.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_SilvermereDawn": {
+      "names": [
+        "銀織黎明",
+        "Silvermere Dawn",
+        "密银黎明",
+        "シルバーミアの夜明け",
+        "은빛 여명"
+      ],
+      "image": {
+        "full": "DA_Artifact_SilvermereDawn.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_StatikkShiv": {
+      "names": [
+        "史提克彈簧刀",
+        "Statikk Shiv",
+        "斯塔缇克电刃",
+        "スタティック シヴ",
+        "스태틱의 단검"
+      ],
+      "image": {
+        "full": "DA_Artifact_StatikkShiv.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_TheIndomitable": {
+      "names": [
+        "不屈鬥魂",
+        "The Indomitable",
+        "顽强不屈",
+        "不屈",
+        "불굴"
+      ],
+      "image": {
+        "full": "DA_Artifact_TheIndomitable.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_TitanicHydra": {
+      "names": [
+        "泰坦九頭蛇",
+        "Titanic Hydra",
+        "巨型九头蛇",
+        "タイタン ハイドラ",
+        "거대한 히드라"
+      ],
+      "image": {
+        "full": "DA_Artifact_TitanicHydra.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_VoidGauntlet": {
+      "names": [
+        "虛空武鬥場",
+        "Void Gauntlet",
+        "虚空护手",
+        "ヴォイド ガントレット",
+        "공허 건틀릿"
+      ],
+      "image": {
+        "full": "DA_Artifact_VoidGauntlet.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_WitsEnd": {
+      "names": [
+        "智慧末刃",
+        "Wit's End",
+        "智慧末刃",
+        "ウィッツ エンド",
+        "마법사의 최후"
+      ],
+      "image": {
+        "full": "DA_Artifact_WitsEnd.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Artifact_ZhonyasParadox": {
+      "names": [
+        "中婭悖論之鐘",
+        "Zhonya's Paradox",
+        "中娅悖论",
+        "ゾーニャの遡時計",
+        "존야의 역설"
+      ],
+      "image": {
+        "full": "DA_Artifact_ZhonyasParadox.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Bard19_UniqueItem": {
+      "names": [
+        "巴德的漂泊旅人號角",
+        "Bard's Horn of the Traveler",
+        "巴德的旅者号角",
+        "バードの旅人の角笛",
+        "바드의 여행자 나팔"
+      ],
+      "image": {
+        "full": "DA_Bard19_UniqueItem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Bloodthirster": {
+      "names": [
+        "嗜血者",
+        "Bloodthirster",
+        "饮血剑",
+        "ブラッドサースター",
+        "피바라기"
+      ],
+      "image": {
+        "full": "DA_Bloodthirster.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_BloodthirsterRadiant": {
+      "names": [
+        "聖光嗜血者",
+        "Radiant Bloodthirster",
+        "光明版饮血剑",
+        "レディアント ブラッドサースター",
+        "찬란한 피바라기"
+      ],
+      "image": {
+        "full": "DA_BloodthirsterRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_BlueBuff": {
+      "names": [
+        "藍Buff",
+        "Blue Buff",
+        "蓝霸符",
+        "ブルーバフ",
+        "푸른 파수꾼"
+      ],
+      "image": {
+        "full": "DA_BlueBuff.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_BlueBuffRadiant": {
+      "names": [
+        "聖光藍Buff",
+        "Radiant Blue Buff",
+        "光明版蓝霸符",
+        "レディアント ブルーバフ",
+        "찬란한 푸른 파수꾼"
+      ],
+      "image": {
+        "full": "DA_BlueBuffRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Bodyguard19_Emblem": {
+      "names": [
+        "保鑣徽章",
+        "Bodyguard Emblem",
+        "护卫纹章",
+        "ボディーガードの紋章",
+        "경호대 상징"
+      ],
+      "image": {
+        "full": "DA_Bodyguard19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_BrambleVest": {
+      "names": [
+        "刺藤胸甲",
+        "Bramble Vest",
+        "棘刺背心",
+        "ブランブル ベスト",
+        "덤불 조끼"
+      ],
+      "image": {
+        "full": "DA_BrambleVest.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_BrambleVestRadiant": {
+      "names": [
+        "聖光刺藤胸甲",
+        "Radiant Bramble Vest",
+        "光明版棘刺背心",
+        "レディアント ブランブル ベスト",
+        "찬란한 덤불 조끼"
+      ],
+      "image": {
+        "full": "DA_BrambleVestRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_ChaliceOfPower": {
+      "names": [
+        "力量聖杯",
+        "Chalice of Power",
+        "能量圣杯",
+        "力の聖杯",
+        "힘의 성배"
+      ],
+      "image": {
+        "full": "DA_ChaliceOfPower.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Choreographer19_Emblem": {
+      "names": [
+        "編舞者徽章",
+        "Choreographer Emblem",
+        "编舞师纹章",
+        "コレオグラファーの紋章",
+        "안무가 상징"
+      ],
+      "image": {
+        "full": "DA_Choreographer19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Component_BFSword": {
+      "names": [
+        "暴風之劍",
+        "B.F. Sword",
+        "暴风大剑",
+        "B.F.ソード",
+        "B.F. 대검"
+      ],
+      "image": {
+        "full": "DA_Component_BFSword.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Component_ChainVest": {
+      "names": [
+        "鎖子甲",
+        "Chain Vest",
+        "锁子甲",
+        "チェイン ベスト",
+        "쇠사슬 조끼"
+      ],
+      "image": {
+        "full": "DA_Component_ChainVest.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Component_FryingPan": {
+      "names": [
+        "平底鍋",
+        "Frying Pan",
+        "金锅锅",
+        "フライパン",
+        "프라이팬"
+      ],
+      "image": {
+        "full": "DA_Component_FryingPan.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Component_GiantsBelt": {
+      "names": [
+        "巨人腰帶",
+        "Giant's Belt",
+        "巨人腰带",
+        "ジャイアント ベルト",
+        "거인의 허리띠"
+      ],
+      "image": {
+        "full": "DA_Component_GiantsBelt.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Component_NeedlesslyLargeRod": {
+      "names": [
+        "巨型魔棒",
+        "Needlessly Large Rod",
+        "无用大棒",
+        "ムダニ デカイ ロッド",
+        "쓸데없이 큰 지팡이"
+      ],
+      "image": {
+        "full": "DA_Component_NeedlesslyLargeRod.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Component_NegatronCloak": {
+      "names": [
+        "負極斗篷",
+        "Negatron Cloak",
+        "负极斗篷",
+        "ネガトロン クローク",
+        "음전자 망토"
+      ],
+      "image": {
+        "full": "DA_Component_NegatronCloak.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Component_RecurveBow": {
+      "names": [
+        "反曲弓",
+        "Recurve Bow",
+        "反曲之弓",
+        "リカーブ ボウ",
+        "곡궁"
+      ],
+      "image": {
+        "full": "DA_Component_RecurveBow.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Component_SparringGloves": {
+      "names": [
+        "格鬥手套",
+        "Sparring Gloves",
+        "拳套",
+        "スパーリング グローブ",
+        "연습용 장갑"
+      ],
+      "image": {
+        "full": "DA_Component_SparringGloves.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Component_Spatula": {
+      "names": [
+        "鍋鏟",
+        "Spatula",
+        "金铲铲",
+        "へら",
+        "뒤집개"
+      ],
+      "image": {
+        "full": "DA_Component_Spatula.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Component_TearOfTheGoddess": {
+      "names": [
+        "女神之淚",
+        "Tear Of The Goddess",
+        "女神之泪",
+        "女神の涙",
+        "여신의 눈물"
+      ],
+      "image": {
+        "full": "DA_Component_TearOfTheGoddess.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Consumable_ChampionDuplicator": {
+      "names": [
+        "英雄複製裝置",
+        "Champion Duplicator",
+        "英雄复制器",
+        "チャンピオン複製器",
+        "챔피언 복제기"
+      ],
+      "image": {
+        "full": "DA_Consumable_ChampionDuplicator.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Consumable_GoldenItemRemover": {
+      "names": [
+        "黃金裝備移除器",
+        "Golden Item Remover",
+        "金制装备拆卸器",
+        "黄金のアイテム除去装置",
+        "황금 아이템 제거기"
+      ],
+      "image": {
+        "full": "DA_Consumable_GoldenItemRemover.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Consumable_ItemRemover": {
+      "names": [
+        "裝備移除器",
+        "Item Remover",
+        "装备拆卸器",
+        "アイテム除去装置",
+        "아이템 제거기"
+      ],
+      "image": {
+        "full": "DA_Consumable_ItemRemover.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Consumable_LesserChampionDuplicator": {
+      "names": [
+        "初級英雄複製裝置",
+        "Lesser Champion Duplicator",
+        "次级英雄复制器",
+        "小型チャンピオン複製器",
+        "하급 챔피언 복제기"
+      ],
+      "image": {
+        "full": "DA_Consumable_LesserChampionDuplicator.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Crownguard": {
+      "names": [
+        "皇冠守衛",
+        "Crownguard",
+        "冕卫",
+        "クラウンガード",
+        "크라운가드"
+      ],
+      "image": {
+        "full": "DA_Crownguard.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_CrownguardRadiant": {
+      "names": [
+        "聖光皇冠守衛",
+        "Radiant Crownguard",
+        "光明版冕卫",
+        "レディアント クラウンガード",
+        "찬란한 크라운가드"
+      ],
+      "image": {
+        "full": "DA_CrownguardRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Deathblade": {
+      "names": [
+        "死神之刃",
+        "Deathblade",
+        "死亡之刃",
+        "デスブレード",
+        "죽음의 검"
+      ],
+      "image": {
+        "full": "DA_Deathblade.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_DeathbladeRadiant": {
+      "names": [
+        "聖光死神之刃",
+        "Radiant Deathblade",
+        "光明版死亡之刃",
+        "レディアント デスブレード",
+        "찬란한 죽음의 검"
+      ],
+      "image": {
+        "full": "DA_DeathbladeRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_DemonVision19_Emblem": {
+      "names": [
+        "搖滾徽章",
+        "Rock Emblem",
+        "摇滚恶魔纹章",
+        "ロックの紋章",
+        "락 상징"
+      ],
+      "image": {
+        "full": "DA_DemonVision19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_DragonsClaw": {
+      "names": [
+        "龍之爪",
+        "Dragon's Claw",
+        "巨龙之爪",
+        "ドラゴン クロウ",
+        "용의 발톱"
+      ],
+      "image": {
+        "full": "DA_DragonsClaw.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_DragonsClawRadiant": {
+      "names": [
+        "聖光龍之爪",
+        "Radiant Dragon's Claw",
+        "光明版巨龙之爪",
+        "レディアント ドラゴン クロウ",
+        "찬란한 용의 발톱"
+      ],
+      "image": {
+        "full": "DA_DragonsClawRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_EdgeOfNight": {
+      "names": [
+        "夜色緣界",
+        "Edge of Night",
+        "夜之锋刃",
+        "ナイト エッジ",
+        "밤의 끝자락"
+      ],
+      "image": {
+        "full": "DA_EdgeOfNight.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_EdgeOfNightRadiant": {
+      "names": [
+        "聖光夜色緣界",
+        "Radiant Edge of Night",
+        "光明版夜之锋刃",
+        "レディアント ナイト エッジ",
+        "찬란한 밤의 끝자락"
+      ],
+      "image": {
+        "full": "DA_EdgeOfNightRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Evenshroud": {
+      "names": [
+        "均等法衣",
+        "Evenshroud",
+        "薄暮法袍",
+        "イーブンシュラウド",
+        "저녁갑주"
+      ],
+      "image": {
+        "full": "DA_Evenshroud.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_EvenshroudRadiant": {
+      "names": [
+        "聖光均等法衣",
+        "Radiant Evenshroud",
+        "光明版薄暮法袍",
+        "レディアント イーブンシュラウド",
+        "찬란한 저녁갑주"
+      ],
+      "image": {
+        "full": "DA_EvenshroudRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Frontman19_Emblem": {
+      "names": [
+        "主唱徽章",
+        "Frontman Emblem",
+        "主唱纹章",
+        "フロントマンの紋章",
+        "프론트맨 상징"
+      ],
+      "image": {
+        "full": "DA_Frontman19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_GargoyleStoneplate": {
+      "names": [
+        "石像鬼磐核",
+        "Gargoyle Stoneplate",
+        "石像鬼石板甲",
+        "ガーゴイル ストーンプレート",
+        "가고일 돌갑옷"
+      ],
+      "image": {
+        "full": "DA_GargoyleStoneplate.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_GargoyleStoneplate_Radiant": {
+      "names": [
+        "聖光石像鬼磐核",
+        "Radiant Gargoyle Stoneplate",
+        "光明版石像鬼石板甲",
+        "レディアント ガーゴイル ストーンプレート",
+        "찬란한 가고일 돌갑옷"
+      ],
+      "image": {
+        "full": "DA_GargoyleStoneplate_Radiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_GiantSlayer": {
+      "names": [
+        "巨人殺手",
+        "Giant Slayer",
+        "巨人杀手",
+        "ジャイアント スレイヤー",
+        "거인 학살자"
+      ],
+      "image": {
+        "full": "DA_GiantSlayer.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_GiantSlayer_Radiant": {
+      "names": [
+        "聖光巨人殺手",
+        "Radiant Giant Slayer",
+        "光明版巨人杀手",
+        "レディアント ジャイアント スレイヤー",
+        "찬란한 거인 학살자"
+      ],
+      "image": {
+        "full": "DA_GiantSlayer_Radiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_GuinsoosRageblade": {
+      "names": [
+        "鬼索的狂暴之刃",
+        "Guinsoo's Rageblade",
+        "鬼索的狂暴之刃",
+        "グインソー レイジブレード",
+        "구인수의 격노검"
+      ],
+      "image": {
+        "full": "DA_GuinsoosRageblade.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_GuinsoosRagebladeRadiant": {
+      "names": [
+        "聖光鬼索的狂暴之刃",
+        "Radiant Guinsoo's Rageblade",
+        "光明版鬼索的狂暴之刃",
+        "レディアント グインソー レイジブレード",
+        "찬란한 구인수의 격노검"
+      ],
+      "image": {
+        "full": "DA_GuinsoosRagebladeRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_HandOfJustice": {
+      "names": [
+        "正義手套",
+        "Hand Of Justice",
+        "正义之手",
+        "ハンド オブ ジャスティス",
+        "정의의 손길"
+      ],
+      "image": {
+        "full": "DA_HandOfJustice.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_HandOfJusticeRadiant": {
+      "names": [
+        "聖光正義手套",
+        "Radiant Hand of Justice",
+        "光明版正义之手",
+        "レディアント ハンド オブ ジャスティス",
+        "찬란한 정의의 손길"
+      ],
+      "image": {
+        "full": "DA_HandOfJusticeRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Heartsteel19_Emblem": {
+      "names": [
+        "心鋼之聲徽章",
+        "Heartsteel Emblem",
+        "心之钢纹章",
+        "Heartsteelの紋章",
+        "HEARTSTEEL 상징"
+      ],
+      "image": {
+        "full": "DA_Heartsteel19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Heartsteel19_PrismaticQuestItem": {
+      "names": [
+        "心鋼之聲稜鏡任務",
+        "Heartsteel Prismatic Quest",
+        "【心之钢】棱彩任务",
+        "Heartsteel プリズムクエスト",
+        "HEARTSTEEL 프리즘 퀘스트"
+      ],
+      "image": {
+        "full": "DA_Heartsteel19_PrismaticQuestItem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Heavenscale19_DangerousItem": {
+      "names": [
+        "饕餮之卷",
+        "Scroll of The Beast",
+        "异兽绘卷",
+        "野獣の書",
+        "야수의 두루마리"
+      ],
+      "image": {
+        "full": "DA_Heavenscale19_DangerousItem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Heavenscale19_HeavenlyPrayer": {
+      "names": [
+        "天祈之卷",
+        "Scroll of Heavenly Prayer",
+        "天祈绘卷",
+        "天の祈りの書",
+        "천상의 기도 두루마리"
+      ],
+      "image": {
+        "full": "DA_Heavenscale19_HeavenlyPrayer.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_HextechGunblade": {
+      "names": [
+        "海克斯科技槍刃",
+        "Hextech Gunblade",
+        "海克斯科技枪刃",
+        "ヘクステック ガンブレード",
+        "마법공학 총검"
+      ],
+      "image": {
+        "full": "DA_HextechGunblade.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_HextechGunbladeRadiant": {
+      "names": [
+        "聖光海克斯科技槍刃",
+        "Radiant Hextech Gunblade",
+        "光明版海克斯科技枪刃",
+        "レディアント ヘクステック ガンブレード",
+        "찬란한 마법공학 총검"
+      ],
+      "image": {
+        "full": "DA_HextechGunbladeRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Hitmaker19_Emblem": {
+      "names": [
+        "金曲製造機徽章",
+        "Hitmaker Emblem",
+        "音乐制作人纹章",
+        "ヒットメーカーの紋章",
+        "스타 제조기 상징"
+      ],
+      "image": {
+        "full": "DA_Hitmaker19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IllBeats19_Emblem": {
+      "names": [
+        "ILLBEATS徽章",
+        "IllBeats Emblem",
+        "大触打击乐纹章",
+        "ILLBEATSの紋章",
+        "일류 비트 상징"
+      ],
+      "image": {
+        "full": "DA_IllBeats19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_InfinityEdge": {
+      "names": [
+        "無盡之刃",
+        "Infinity Edge",
+        "无尽之刃",
+        "インフィニティ エッジ",
+        "무한의 대검"
+      ],
+      "image": {
+        "full": "DA_InfinityEdge.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_InfinityEdgeRadiant": {
+      "names": [
+        "聖光無盡之刃",
+        "Radiant Infinity Edge",
+        "光明版无尽之刃",
+        "レディアント インフィニティ エッジ",
+        "찬란한 무한의 대검"
+      ],
+      "image": {
+        "full": "DA_InfinityEdgeRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark": {
+      "names": [
+        "Ionic Spark",
+        "Ionic Spark",
+        "离子火花",
+        "アイオニック スパーク",
+        "이온 충격기"
+      ],
+      "image": {
+        "full": "DA_IonicSpark.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_Emblem": {
+      "names": [
+        "Ionic Spark徽章",
+        "Ionic Spark Emblem",
+        "离子火花纹章",
+        "Ionic Sparkの紋章",
+        "Ionic Spark 상징"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_GreaterEncore": {
+      "names": [
+        "安可安可",
+        "Encore",
+        "安可应援",
+        "アンコール",
+        "앙코르"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_GreaterEncore.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_LargeAPConsumable": {
+      "names": [
+        "大型海克斯混搭",
+        "Large Hex Mix",
+        "大型海克斯组合",
+        "ヘックスミックス(大)",
+        "대규모 마법 믹스"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_LargeAPConsumable.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_LargeASConsumable": {
+      "names": [
+        "大型鯊鯊碎片",
+        "Large Shark Chips",
+        "大型鲨鱼薯片",
+        "シャークチップス(大)",
+        "대형 상어 칩"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_LargeASConsumable.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_LargeCritConsumable": {
+      "names": [
+        "大型貓咪捲餅禮包",
+        "Large Purritos Bag",
+        "大型猫咪卷包",
+        "ニャリトスの袋(大)",
+        "대형 냥돌돌 가방"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_LargeCritConsumable.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_LargeHPConsumable": {
+      "names": [
+        "大份切碎芹菜",
+        "Large SHREDDED Celery",
+        "大型芹菜碎粒",
+        "細切りセロリ(大)",
+        "크게 채 썬 셀러리"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_LargeHPConsumable.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_LesserEncore": {
+      "names": [
+        "小型安可",
+        "Small Encore",
+        "小型安可应援",
+        "小さなアンコール",
+        "작은 앙코르"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_LesserEncore.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_PrismaticQuestItem": {
+      "names": [
+        "Ionic Spark稜鏡任務",
+        "Ionic Spark Prismatic Quest",
+        "【离子火花】棱彩任务",
+        "「Ionic Spark」のプリズムクエスト",
+        "Ionic Spark 프리즘 퀘스트"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_PrismaticQuestItem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_SmallADConsumable": {
+      "names": [
+        "無畏護符",
+        "Fearless Charm",
+        "无畏护符",
+        "恐れ知らずのチャーム",
+        "대담한 주술"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_SmallADConsumable.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_SmallAPConsumable": {
+      "names": [
+        "熱情護符",
+        "Passion Charm",
+        "热情护符",
+        "情熱のチャーム",
+        "열정의 주술"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_SmallAPConsumable.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_SmallASConsumable": {
+      "names": [
+        "活力護符",
+        "Energetic Charm",
+        "元气护符",
+        "元気いっぱいのチャーム",
+        "활기찬 주술"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_SmallASConsumable.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_SmallCritConsumable": {
+      "names": [
+        "吉運護符",
+        "Lucky Charm",
+        "幸运护符",
+        "ラッキーチャーム",
+        "행운의 주술"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_SmallCritConsumable.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSpark19_SmallHPConsumable": {
+      "names": [
+        "歡欣護符",
+        "Joyous Charm",
+        "喜悦护符",
+        "喜びのチャーム",
+        "환희의 주술"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19_SmallHPConsumable.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_IonicSparkRadiant": {
+      "names": [
+        "聖光Ionic Spark",
+        "Radiant Ionic Spark",
+        "光明版离子火花",
+        "レディアント アイオニック スパーク",
+        "찬란한 이온 충격기"
+      ],
+      "image": {
+        "full": "DA_IonicSparkRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Item_Artifact_TalismanOfAscension": {
+      "names": [
+        "昇華護符",
+        "Talisman of Ascension",
+        "飞升护符",
+        "超越のタリスマン",
+        "승천의 부적"
+      ],
+      "image": {
+        "full": "DA_Item_Artifact_TalismanOfAscension.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Jazz19_Emblem": {
+      "names": [
+        "爵士樂徽章",
+        "Jazz Emblem",
+        "爵士乐纹章",
+        "ジャズの紋章",
+        "재즈 상징"
+      ],
+      "image": {
+        "full": "DA_Jazz19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_JeweledGauntlet": {
+      "names": [
+        "寶石手套",
+        "Jeweled Gauntlet",
+        "珠光护手",
+        "ジュエル ガントレット",
+        "보석 건틀릿"
+      ],
+      "image": {
+        "full": "DA_JeweledGauntlet.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_JeweledGauntletRadiant": {
+      "names": [
+        "聖光寶石手套",
+        "Radiant Jeweled Gauntlet",
+        "光明版珠光护手",
+        "レディアント ジュエル ガントレット",
+        "찬란한 보석 건틀릿"
+      ],
+      "image": {
+        "full": "DA_JeweledGauntletRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Juggernaut19_Emblem": {
+      "names": [
+        "重裝戰士徽章",
+        "Juggernaut Emblem",
+        "主宰纹章",
+        "ジャガーノートの紋章",
+        "전쟁기계 상징"
+      ],
+      "image": {
+        "full": "DA_Juggernaut19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_KDA19_Emblem": {
+      "names": [
+        "K/DA徽章",
+        "K/DA Emblem",
+        "K/DA纹章",
+        "K/DAの紋章",
+        "K/DA 상징"
+      ],
+      "image": {
+        "full": "DA_KDA19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_KDA19_PrismaticQuestItem": {
+      "names": [
+        "K/DA稜鏡任務",
+        "KDA Prismatic Quest",
+        "【KDA】棱彩任务",
+        "KDA プリズムクエスト",
+        "KDA 프리즘 퀘스트"
+      ],
+      "image": {
+        "full": "DA_KDA19_PrismaticQuestItem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_KrakensFury": {
+      "names": [
+        "海妖之怒",
+        "Kraken's Fury",
+        "海妖之怒",
+        "クラーケンの怒り",
+        "크라켄의 분노"
+      ],
+      "image": {
+        "full": "DA_KrakensFury.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_KrakensFury_Radiant": {
+      "names": [
+        "聖光海妖之怒",
+        "Radiant Kraken's Fury",
+        "光明版海妖之怒",
+        "レディアント クラーケンの怒り",
+        "찬란한 크라켄의 분노"
+      ],
+      "image": {
+        "full": "DA_KrakensFury_Radiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_LastWhisper": {
+      "names": [
+        "最後耳語",
+        "Last Whisper",
+        "最后的轻语",
+        "ラスト ウィスパー",
+        "최후의 속삭임"
+      ],
+      "image": {
+        "full": "DA_LastWhisper.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_LastWhisperRadiant": {
+      "names": [
+        "聖光最後耳語",
+        "Radiant Last Whisper",
+        "光明版最后的轻语",
+        "レディアント ラスト ウィスパー",
+        "찬란한 최후의 속삭임"
+      ],
+      "image": {
+        "full": "DA_LastWhisperRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_LuckyItemChest": {
+      "names": [
+        "幸運道具寶箱",
+        "Lucky Item Chest",
+        "幸运装备宝箱",
+        "幸運のアイテムチェスト",
+        "행운의 아이템 상자"
+      ],
+      "image": {
+        "full": "DA_LuckyItemChest.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_MasterworkUpgrade": {
+      "names": [
+        "傑作升級道具",
+        "Masterwork Upgrade",
+        "杰作升级",
+        "マスターワーク アップグレード",
+        "걸작 업그레이드"
+      ],
+      "image": {
+        "full": "DA_MasterworkUpgrade.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Morellonomicon": {
+      "names": [
+        "黑魔禁書",
+        "Morellonomicon",
+        "莫雷洛秘典",
+        "モレロノミコン",
+        "모렐로노미콘"
+      ],
+      "image": {
+        "full": "DA_Morellonomicon.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_MorellonomiconRadiant": {
+      "names": [
+        "聖光黑魔禁書",
+        "Radiant Morellonomicon",
+        "光明版莫雷洛秘典",
+        "レディアント モレロノミコン",
+        "찬란한 모렐로노미콘"
+      ],
+      "image": {
+        "full": "DA_MorellonomiconRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Mosher19_Emblem": {
+      "names": [
+        "殺戮者徽章",
+        "Slayer Emblem",
+        "舞者纹章",
+        "スレイヤーの紋章",
+        "학살자 상징"
+      ],
+      "image": {
+        "full": "DA_Mosher19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_NashorsTooth": {
+      "names": [
+        "納什之牙",
+        "Nashor's Tooth",
+        "纳什之牙",
+        "ナッシャー トゥース",
+        "내셔의 이빨"
+      ],
+      "image": {
+        "full": "DA_NashorsTooth.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_NashorsToothRadiant": {
+      "names": [
+        "聖光納什之牙",
+        "Radiant Nashor's Tooth",
+        "光明版纳什之牙",
+        "レディアント ナッシャー トゥース",
+        "찬란한 내셔의 이빨"
+      ],
+      "image": {
+        "full": "DA_NashorsToothRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Oceansong19_Emblem": {
+      "names": [
+        "海灘流行樂徽章",
+        "Beach Pop Emblem",
+        "海之歌纹章",
+        "ビーチポップの紋章",
+        "비치 팝 상징"
+      ],
+      "image": {
+        "full": "DA_Oceansong19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Pentakill19_Emblem": {
+      "names": [
+        "殺五社徽章",
+        "Pentakill Emblem",
+        "五杀乐队纹章",
+        "Pentakillの紋章",
+        "펜타킬 상징"
+      ],
+      "image": {
+        "full": "DA_Pentakill19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Pentakill19_PrismaticQuestItem": {
+      "names": [
+        "殺五社稜鏡任務",
+        "Pentakill Prismatic Quest",
+        "【五杀乐队】棱彩任务",
+        "Pentakill プリズムクエスト",
+        "펜타킬 프리즘 퀘스트"
+      ],
+      "image": {
+        "full": "DA_Pentakill19_PrismaticQuestItem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_ProtectorsVow": {
+      "names": [
+        "保衛者之誓",
+        "Protector's Vow",
+        "圣盾使的誓约",
+        "プロテクターの誓い",
+        "수호자의 맹세"
+      ],
+      "image": {
+        "full": "DA_ProtectorsVow.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_ProtectorsVowRadiant": {
+      "names": [
+        "聖光保衛者之誓",
+        "Radiant Protector's Vow",
+        "光明版圣盾使的誓约",
+        "レディアント プロテクターの誓い",
+        "찬란한 수호자의 맹세"
+      ],
+      "image": {
+        "full": "DA_ProtectorsVowRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Quicksilver": {
+      "names": [
+        "水銀兜帽",
+        "Quicksilver",
+        "水银",
+        "クイックシルバー",
+        "수은"
+      ],
+      "image": {
+        "full": "DA_Quicksilver.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_QuicksilverRadiant": {
+      "names": [
+        "聖光水銀兜帽",
+        "Radiant Quicksilver",
+        "光明版水银",
+        "レディアント クイックシルバー",
+        "찬란한 수은"
+      ],
+      "image": {
+        "full": "DA_QuicksilverRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_RabadonsDeathcap": {
+      "names": [
+        "死亡之帽",
+        "Rabadon's Deathcap",
+        "灭世者的死亡之帽",
+        "ラバドン デスキャップ",
+        "라바돈의 죽음모자"
+      ],
+      "image": {
+        "full": "DA_RabadonsDeathcap.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_RabadonsDeathcap_Radiant": {
+      "names": [
+        "聖光死亡之帽",
+        "Radiant Rabadon's Deathcap",
+        "光明版灭世者的死亡之帽",
+        "レディアント ラバドン デスキャップ",
+        "찬란한 라바돈의 죽음모자"
+      ],
+      "image": {
+        "full": "DA_RabadonsDeathcap_Radiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_RadiantLuckyItemChest": {
+      "names": [
+        "聖光幸運道具寶箱",
+        "Radiant Lucky Item Chest",
+        "光明版幸运装备宝箱",
+        "レディアント 幸運のアイテムチェスト",
+        "찬란한 행운의 아이템 상자"
+      ],
+      "image": {
+        "full": "DA_RadiantLuckyItemChest.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_RanduinsOmen": {
+      "names": [
+        "蘭頓之兆",
+        "Randuin's Omen",
+        "兰顿之兆",
+        "ランデュイン オーメン",
+        "란두인의 예언"
+      ],
+      "image": {
+        "full": "DA_RanduinsOmen.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_RedBuff": {
+      "names": [
+        "紅Buff",
+        "Red Buff",
+        "红霸符",
+        "レッドバフ",
+        "붉은 덩굴정령"
+      ],
+      "image": {
+        "full": "DA_RedBuff.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_RedBuffRadiant": {
+      "names": [
+        "聖光紅Buff",
+        "Radiant Red Buff",
+        "光明版红霸符",
+        "レディアント レッドバフ",
+        "찬란한 붉은 덩굴정령"
+      ],
+      "image": {
+        "full": "DA_RedBuffRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Reforger": {
+      "names": [
+        "重鑄器",
+        "Reforger",
+        "装备重铸器",
+        "再合成装置",
+        "재조합기"
+      ],
+      "image": {
+        "full": "DA_Reforger.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Renegade19_Emblem": {
+      "names": [
+        "叛徒徽章",
+        "Renegade Emblem",
+        "非主流纹章",
+        "反逆者の紋章",
+        "무법자 상징"
+      ],
+      "image": {
+        "full": "DA_Renegade19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_ScissorSalvager": {
+      "names": [
+        "回收工具",
+        "Salvager",
+        "打捞术",
+        "サルベージャー",
+        "재활용 전문가"
+      ],
+      "image": {
+        "full": "DA_ScissorSalvager.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_SpearOfShojin": {
+      "names": [
+        "精進之矛",
+        "Spear of Shojin",
+        "朔极之矛",
+        "ショウジンの矛",
+        "쇼진의 창"
+      ],
+      "image": {
+        "full": "DA_SpearOfShojin.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_SpearOfShojinRadiant": {
+      "names": [
+        "聖光精進之矛",
+        "Radiant Spear of Shojin",
+        "光明版朔极之矛",
+        "レディアント ショウジンの矛",
+        "찬란한 쇼진의 창"
+      ],
+      "image": {
+        "full": "DA_SpearOfShojinRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_SpiritVisage": {
+      "names": [
+        "振奮盔甲",
+        "Spirit Visage",
+        "振奋盔甲",
+        "スピリット ビサージュ",
+        "정령의 형상"
+      ],
+      "image": {
+        "full": "DA_SpiritVisage.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_SpiritVisage_Radiant": {
+      "names": [
+        "聖光振奮盔甲",
+        "Radiant Spirit Visage",
+        "光明版振奋盔甲",
+        "レディアント スピリット ビサージュ",
+        "찬란한 정령의 형상"
+      ],
+      "image": {
+        "full": "DA_SpiritVisage_Radiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_SteadfastHeart": {
+      "names": [
+        "堅定之心",
+        "Steadfast Heart",
+        "坚定之心",
+        "揺るがぬ心",
+        "굳건한 심장"
+      ],
+      "image": {
+        "full": "DA_SteadfastHeart.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_SteadfastHeartRadiant": {
+      "names": [
+        "聖光堅定之心",
+        "Radiant Steadfast Heart",
+        "光明版坚定之心",
+        "レディアント 揺るがぬ心",
+        "찬란한 굳건한 심장"
+      ],
+      "image": {
+        "full": "DA_SteadfastHeartRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_SteraksGage": {
+      "names": [
+        "史特拉克手套",
+        "Sterak's Gage",
+        "斯特拉克的挑战护手",
+        "ステラックの篭手",
+        "스테락의 도전"
+      ],
+      "image": {
+        "full": "DA_SteraksGage.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_SteraksGageRadiant": {
+      "names": [
+        "聖光史特拉克手套",
+        "Radiant Sterak's Gage",
+        "光明版斯特拉克的挑战护手",
+        "レディアント ステラックの篭手",
+        "찬란한 스테락의 도전"
+      ],
+      "image": {
+        "full": "DA_SteraksGageRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_StrikersFlail": {
+      "names": [
+        "打手連枷",
+        "Striker's Flail",
+        "强袭者的链枷",
+        "ストライカー フレイル",
+        "타격대의 철퇴"
+      ],
+      "image": {
+        "full": "DA_StrikersFlail.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_StrikersFlailRadiant": {
+      "names": [
+        "聖光打手連枷",
+        "Radiant Striker's Flail",
+        "光明版强袭者的链枷",
+        "レディアント ストライカー フレイル",
+        "찬란한 타격대의 철퇴"
+      ],
+      "image": {
+        "full": "DA_StrikersFlailRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_SunfireCape": {
+      "names": [
+        "日炎斗篷",
+        "Sunfire Cape",
+        "日炎斗篷",
+        "サンファイア ケープ",
+        "태양불꽃 망토"
+      ],
+      "image": {
+        "full": "DA_SunfireCape.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_SunfireCape_Radiant": {
+      "names": [
+        "聖光日炎斗篷",
+        "Radiant Sunfire Cape",
+        "光明版日炎斗篷",
+        "レディアント サンファイア ケープ",
+        "찬란한 태양불꽃 망토"
+      ],
+      "image": {
+        "full": "DA_SunfireCape_Radiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Swiftstriker19_Emblem": {
+      "names": [
+        "迅捷先鋒徽章",
+        "Swiftstriker Emblem",
+        "迅击鼓手纹章",
+        "早業の紋章",
+        "신속타격대 상징"
+      ],
+      "image": {
+        "full": "DA_Swiftstriker19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_TacticiansCape": {
+      "names": [
+        "聯盟棋手披風",
+        "Tactician's Cape",
+        "金锅铲冠冕",
+        "タクティシャンのケープ",
+        "전략가의 망토"
+      ],
+      "image": {
+        "full": "DA_TacticiansCape.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_TacticiansCrown": {
+      "names": [
+        "棋手皇冠",
+        "Tacticians Crown",
+        "金铲铲冠冕",
+        "タクティシャンの王冠",
+        "전략가의 왕관"
+      ],
+      "image": {
+        "full": "DA_TacticiansCrown.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_TacticiansShield": {
+      "names": [
+        "棋手之盾",
+        "Tacticians Shield",
+        "金锅锅冠冕",
+        "タクティシャンの盾",
+        "전략가의 방패"
+      ],
+      "image": {
+        "full": "DA_TacticiansShield.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_ThiefsGloves": {
+      "names": [
+        "竊賊手套",
+        "Thief's Gloves",
+        "窃贼手套",
+        "盗賊のグローブ",
+        "도적의 장갑"
+      ],
+      "image": {
+        "full": "DA_ThiefsGloves.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_ThiefsGlovesRadiant": {
+      "names": [
+        "聖光竊賊手套",
+        "Radiant Thief's Gloves",
+        "光明版窃贼手套",
+        "レディアント 盗賊のグローブ",
+        "찬란한 도적의 장갑"
+      ],
+      "image": {
+        "full": "DA_ThiefsGlovesRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_TitansResolve": {
+      "names": [
+        "泰坦的決意",
+        "Titan's Resolve",
+        "泰坦的坚决",
+        "巨人の誓い",
+        "거인의 결의"
+      ],
+      "image": {
+        "full": "DA_TitansResolve.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_TitansResolve_Radiant": {
+      "names": [
+        "聖光泰坦的決意",
+        "Radiant Titan's Resolve",
+        "光明版泰坦的坚决",
+        "レディアント 巨人の誓い",
+        "찬란한 거인의 결의"
+      ],
+      "image": {
+        "full": "DA_TitansResolve_Radiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_TrueDamage19_Emblem": {
+      "names": [
+        "True Damage徽章",
+        "True Damage Emblem",
+        "真实伤害纹章",
+        "True Damageの紋章",
+        "True Damage 상징"
+      ],
+      "image": {
+        "full": "DA_TrueDamage19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_TrueDamage19_PrismaticQuestItem": {
+      "names": [
+        "True Damage稜鏡任務",
+        "True Damage Prismatic Quest",
+        "【真实伤害】棱彩任务",
+        "True Damage プリズム クエスト",
+        "True Damage 프리즘 퀘스트"
+      ],
+      "image": {
+        "full": "DA_TrueDamage19_PrismaticQuestItem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_Virtuosos19_Emblem": {
+      "names": [
+        "古典樂徽章",
+        "Classical Emblem",
+        "古典乐纹章",
+        "クラシックの紋章",
+        "클래식 상징"
+      ],
+      "image": {
+        "full": "DA_Virtuosos19_Emblem.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_VoidStaff": {
+      "names": [
+        "虛空之杖",
+        "Void Staff",
+        "虚空之杖",
+        "ヴォイド スタッフ",
+        "공허의 지팡이"
+      ],
+      "image": {
+        "full": "DA_VoidStaff.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_VoidStaffRadiant": {
+      "names": [
+        "聖光虛空之杖",
+        "Radiant Void Staff",
+        "光明版虚空之杖",
+        "レディアント ヴォイド スタッフ",
+        "찬란한 공허의 지팡이"
+      ],
+      "image": {
+        "full": "DA_VoidStaffRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_WarmogsArmor": {
+      "names": [
+        "好戰者鎧甲",
+        "Warmog's Armor",
+        "狂徒铠甲",
+        "ワーモグ アーマー",
+        "워모그의 갑옷"
+      ],
+      "image": {
+        "full": "DA_WarmogsArmor.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_WarmogsArmorRadiant": {
+      "names": [
+        "聖光好戰者鎧甲",
+        "Radiant Warmog's Armor",
+        "光明版狂徒铠甲",
+        "レディアント ワーモグ アーマー",
+        "찬란한 워모그의 갑옷"
+      ],
+      "image": {
+        "full": "DA_WarmogsArmorRadiant.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_ZZRotPortal": {
+      "names": [
+        "虛空之門",
+        "Zz'Rot Portal",
+        "兹若特传送门",
+        "ジ＝ロット ポータル",
+        "즈롯 차원문"
+      ],
+      "image": {
+        "full": "DA_ZZRotPortal.png",
+        "group": "tft-item"
+      }
+    },
+    "DA_ZekesHerald": {
+      "names": [
+        "錫柯的號角",
+        "Zeke's Herald",
+        "基克的先驱",
+        "ジークの使者",
+        "지크의 전령"
+      ],
+      "image": {
+        "full": "DA_ZekesHerald.png",
+        "group": "tft-item"
+      }
+    },
+    "TFT_Consumable_ChampionDuplicator_I": {
+      "names": [
+        "小小英雄複製裝置",
+        "Tiny Champion Duplicator",
+        "微型英雄复制器",
+        "小さなチャンピオン複製器",
+        "소형 챔피언 복제기"
+      ],
+      "image": {
+        "full": "TFT_Consumable_ChampionDuplicator_I.png",
+        "group": "tft-item"
+      }
+    },
+    "TFT_Emblem_CHANGEME": {
+      "names": [
+        "不世之才徽章",
+        "Prodigy Emblem",
+        "天才纹章",
+        "プロディジーの紋章",
+        "신동 상징"
+      ],
+      "image": {
+        "full": "TFT_Emblem_CHANGEME.png",
+        "group": "tft-item"
+      }
+    }
+  },
+  "trait": {
+    "DA_Akali_TrueDamage19_UniqueTrait": {
+      "names": [
+        "自由發揮",
+        "Freestyle",
+        "说唱女王",
+        "フリースタイル",
+        "프리스타일"
+      ],
+      "image": {
+        "full": "DA_Akali_TrueDamage19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Alistar19_UniqueTrait": {
+      "names": [
+        "鄉村音樂",
+        "Country",
+        "乡村音乐",
+        "カントリー",
+        "컨트리"
+      ],
+      "image": {
+        "full": "DA_Alistar19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Amumu19_UniqueTrait": {
+      "names": [
+        "情緒搖滾",
+        "Emo",
+        "EMO",
+        "エモ",
+        "이모코어"
+      ],
+      "image": {
+        "full": "DA_Amumu19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Arcanist19": {
+      "names": [
+        "奧術大師",
+        "Arcanist",
+        "法师",
+        "アルカニスト",
+        "비전 마법사"
+      ],
+      "image": {
+        "full": "DA_Arcanist19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_BaronNashor19_UniqueTrait": {
+      "names": [
+        "一怪樂團",
+        "One Monster Band",
+        "一只怪乐团",
+        "ワン モンスター バンド",
+        "원 몬스터 밴드"
+      ],
+      "image": {
+        "full": "DA_BaronNashor19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Bodyguard19": {
+      "names": [
+        "保鑣",
+        "Bodyguard",
+        "护卫",
+        "ボディーガード",
+        "경호대"
+      ],
+      "image": {
+        "full": "DA_Bodyguard19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Choreographer19": {
+      "names": [
+        "編舞者",
+        "Choreographer",
+        "编舞师",
+        "コレオグラファー",
+        "안무가"
+      ],
+      "image": {
+        "full": "DA_Choreographer19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Collab19": {
+      "names": [
+        "合作",
+        "Collab",
+        "合奏",
+        "コラボ",
+        "콜라보"
+      ],
+      "image": {
+        "full": "DA_Collab19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_DemonVision19": {
+      "names": [
+        "搖滾樂",
+        "Rock",
+        "摇滚恶魔",
+        "ロック",
+        "락"
+      ],
+      "image": {
+        "full": "DA_DemonVision19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_DrMundo19_UniqueTrait": {
+      "names": [
+        "音樂界巨頭",
+        "Record Mogul",
+        "唱片大亨",
+        "レコード界の大物",
+        "음반계 거물"
+      ],
+      "image": {
+        "full": "DA_DrMundo19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_EDM19": {
+      "names": [
+        "電子舞曲",
+        "EDM",
+        "电子舞曲",
+        "EDM",
+        "EDM"
+      ],
+      "image": {
+        "full": "DA_EDM19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Encore19": {
+      "names": [
+        "要不要來首安可曲",
+        "Encore",
+        "安可",
+        "アンコール",
+        "앙코르"
+      ],
+      "image": {
+        "full": "DA_Encore19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Frontman19": {
+      "names": [
+        "主唱",
+        "Frontman",
+        "主唱",
+        "フロントマン",
+        "프론트맨"
+      ],
+      "image": {
+        "full": "DA_Frontman19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Garen19_UniqueTrait": {
+      "names": [
+        "合成波",
+        "Synthwave",
+        "合成器浪潮",
+        "シンセウェーブ",
+        "신스웨이브"
+      ],
+      "image": {
+        "full": "DA_Garen19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_GlitterBomb19": {
+      "names": [
+        "超流行",
+        "Hyperpop",
+        "高能流行",
+        "ハイパーポップ",
+        "하이퍼팝"
+      ],
+      "image": {
+        "full": "DA_GlitterBomb19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Gwen19_UniqueTrait": {
+      "names": [
+        "旋律之心",
+        "Melodic Heart",
+        "灵罗吉他",
+        "メロディーハート",
+        "선율의 심장"
+      ],
+      "image": {
+        "full": "DA_Gwen19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Heartsteel19": {
+      "names": [
+        "心鋼之聲",
+        "Heartsteel",
+        "心之钢",
+        "Heartsteel",
+        "HEARTSTEEL"
+      ],
+      "image": {
+        "full": "DA_Heartsteel19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Heavenscale19": {
+      "names": [
+        "古風",
+        "Gu Feng",
+        "国风",
+        "グォ・フォン",
+        "고풍"
+      ],
+      "image": {
+        "full": "DA_Heavenscale19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Hitmaker19": {
+      "names": [
+        "金曲製造機",
+        "Hitmaker",
+        "音乐制作人",
+        "ヒットメーカー",
+        "스타 제조기"
+      ],
+      "image": {
+        "full": "DA_Hitmaker19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Illbeats19": {
+      "names": [
+        "IllBeats",
+        "Illbeats",
+        "大触打击乐",
+        "ILLBEATS",
+        "일류 비트"
+      ],
+      "image": {
+        "full": "DA_Illbeats19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_IonicSpark19": {
+      "names": [
+        "Ionic Spark",
+        "Ionic Spark",
+        "离子火花",
+        "Ionic Spark",
+        "Ionic Spark"
+      ],
+      "image": {
+        "full": "DA_IonicSpark19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Janna19_UniqueTrait": {
+      "names": [
+        "風之女神",
+        "Windblessed",
+        "乐风仙子",
+        "風の祝福",
+        "바람의 축복"
+      ],
+      "image": {
+        "full": "DA_Janna19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Jazz19": {
+      "names": [
+        "爵士樂",
+        "Jazz",
+        "爵士乐",
+        "ジャズ",
+        "재즈"
+      ],
+      "image": {
+        "full": "DA_Jazz19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Juggernaut19": {
+      "names": [
+        "重裝戰士",
+        "Juggernaut",
+        "主宰",
+        "ジャガーノート",
+        "전쟁기계"
+      ],
+      "image": {
+        "full": "DA_Juggernaut19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_KDA19": {
+      "names": [
+        "K/DA",
+        "K/DA",
+        "K/DA",
+        "K/DA",
+        "K/DA"
+      ],
+      "image": {
+        "full": "DA_KDA19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Malzahar19_UniqueTrait": {
+      "names": [
+        "作曲",
+        "Composer",
+        "作曲家",
+        "コンポーザー",
+        "작곡가"
+      ],
+      "image": {
+        "full": "DA_Malzahar19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Manager19": {
+      "names": [
+        "經紀人",
+        "Manager",
+        "经纪人",
+        "マネージャー",
+        "매니저"
+      ],
+      "image": {
+        "full": "DA_Manager19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_MissFortune19_UniqueTrait": {
+      "names": [
+        "8-Bit",
+        "8-Bit",
+        "8比特音乐",
+        "8ビット",
+        "8비트"
+      ],
+      "image": {
+        "full": "DA_MissFortune19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Mosher19": {
+      "names": [
+        "殺戮者",
+        "Slayer",
+        "舞者",
+        "スレイヤー",
+        "학살자"
+      ],
+      "image": {
+        "full": "DA_Mosher19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_MysticInstrument19": {
+      "names": [
+        "神祕樂器",
+        "Mystical Instrument",
+        "神秘乐器",
+        "神秘の楽器",
+        "신비로운 악기"
+      ],
+      "image": {
+        "full": "DA_MysticInstrument19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Nidalee19_UniqueTrait": {
+      "names": [
+        "流浪樂手",
+        "Mariachi",
+        "马里亚奇",
+        "マリアッチ",
+        "마리아치"
+      ],
+      "image": {
+        "full": "DA_Nidalee19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Nunu19_UniqueTrait": {
+      "names": [
+        "迪斯可",
+        "Disco",
+        "迪斯科",
+        "ディスコ",
+        "디스코"
+      ],
+      "image": {
+        "full": "DA_Nunu19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_OceanSong19": {
+      "names": [
+        "海灘流行樂",
+        "Beach Pop",
+        "海之歌",
+        "ビーチポップ",
+        "비치 팝"
+      ],
+      "image": {
+        "full": "DA_OceanSong19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Pentakill19": {
+      "names": [
+        "殺五社",
+        "Pentakill",
+        "五杀乐队",
+        "Pentakill",
+        "펜타킬"
+      ],
+      "image": {
+        "full": "DA_Pentakill19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Prodigy19": {
+      "names": [
+        "不世之才",
+        "Prodigy",
+        "天才",
+        "プロディジー",
+        "신동"
+      ],
+      "image": {
+        "full": "DA_Prodigy19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Rakan19_UniqueTrait": {
+      "names": [
+        "男團",
+        "Boy Band",
+        "幻翎BOYS",
+        "ボーイバンド",
+        "보이 밴드"
+      ],
+      "image": {
+        "full": "DA_Rakan19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Rell19_UniqueTrait": {
+      "names": [
+        "節奏大師",
+        "Beat Master",
+        "节奏大师",
+        "ビートマスター",
+        "비트의 대가"
+      ],
+      "image": {
+        "full": "DA_Rell19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Renegade19": {
+      "names": [
+        "叛徒",
+        "Renegade",
+        "非主流",
+        "反逆者",
+        "무법자"
+      ],
+      "image": {
+        "full": "DA_Renegade19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_RnB19": {
+      "names": [
+        "R&B",
+        "R&B",
+        "R&B",
+        "R&B",
+        "R&B"
+      ],
+      "image": {
+        "full": "DA_RnB19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Seraphine19_IndieTrait": {
+      "names": [
+        "硬地音樂",
+        "Indie",
+        "独立音乐人",
+        "インディー",
+        "인디"
+      ],
+      "image": {
+        "full": "DA_Seraphine19_IndieTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Seraphine19_RisingStarTrait": {
+      "names": [
+        "閃耀新星",
+        "Rising Star",
+        "明日新星",
+        "ライジングスター",
+        "떠오르는 별"
+      ],
+      "image": {
+        "full": "DA_Seraphine19_RisingStarTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Seraphine19_SuperstarTrait": {
+      "names": [
+        "超級巨星",
+        "Superstar",
+        "超级巨星",
+        "スーパースター",
+        "슈퍼스타"
+      ],
+      "image": {
+        "full": "DA_Seraphine19_SuperstarTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Sona19_UniqueTrait": {
+      "names": [
+        "製作人",
+        "Producer",
+        "音乐总监",
+        "プロデューサー",
+        "프로듀서"
+      ],
+      "image": {
+        "full": "DA_Sona19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Swiftstriker19": {
+      "names": [
+        "迅捷先鋒",
+        "Swiftstriker",
+        "迅击鼓手",
+        "早業",
+        "신속타격대"
+      ],
+      "image": {
+        "full": "DA_Swiftstriker19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Teemo19_UniqueTrait": {
+      "names": [
+        "熱潮製造者",
+        "Hype Man",
+        "气氛大王",
+        "ハイプマン",
+        "바람잡이"
+      ],
+      "image": {
+        "full": "DA_Teemo19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Trickshot19": {
+      "names": [
+        "炫技射手",
+        "Trickshot",
+        "花式射手",
+        "トリックショット",
+        "재주꾼"
+      ],
+      "image": {
+        "full": "DA_Trickshot19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_TrueDamage19": {
+      "names": [
+        "True Damage",
+        "True Damage",
+        "真实伤害",
+        "True Damage",
+        "True Damage"
+      ],
+      "image": {
+        "full": "DA_TrueDamage19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_TwistedFate19_UniqueTrait": {
+      "names": [
+        "探戈",
+        "Tango",
+        "探戈",
+        "タンゴ",
+        "탱고"
+      ],
+      "image": {
+        "full": "DA_TwistedFate19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Virtuosos19": {
+      "names": [
+        "古典樂",
+        "Classical",
+        "古典乐",
+        "クラシック",
+        "클래식"
+      ],
+      "image": {
+        "full": "DA_Virtuosos19.png",
+        "group": "tft-trait"
+      }
+    },
+    "DA_Zeri19_UniqueTrait": {
+      "names": [
+        "哥特",
+        "Goth",
+        "哥特",
+        "ゴス",
+        "고스족"
+      ],
+      "image": {
+        "full": "DA_Zeri19_UniqueTrait.png",
+        "group": "tft-trait"
+      }
+    }
+  }
+}
