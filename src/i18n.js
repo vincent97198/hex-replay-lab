@@ -3,6 +3,23 @@
 (function(root){
 'use strict';
 const langs=['zh-Hant','en','zh-Hans','ja','ko'];
+const preferenceKey='hex-replay-locale';
+function systemLanguage(nav={}){
+  // Use the browser's ordered preferences. An explicit script wins over region.
+  const candidates=Array.isArray(nav.languages)?nav.languages:[];
+  for(const tag of [...candidates,nav.language]){
+    if(typeof tag!=='string'||!tag)continue;
+    let locale;
+    try{locale=new Intl.Locale(tag.replaceAll('_','-'))}catch{continue}
+    const {language,script,region}=locale;
+    if(language==='zh'){
+      if(script==='Hant'||script==='Hans')return 'zh-'+script;
+      return ['TW','HK','MO'].includes(region)?'zh-Hant':'zh-Hans';
+    }
+    if(langs.includes(language))return language;
+  }
+  return 'en';
+}
 const source=typeof module==='object'?require('./locale-data.cjs')():LANGUAGE_DATA;
 const keys=Object.keys(source);
 const tree=new Map();
@@ -45,7 +62,7 @@ function matches(s,query){
   const q=norm(query);
   return norm(s).includes(q)||langs.slice(1).some(lang=>norm(translate(s,lang)).includes(q));
 }
-const api={translate,matches,aliases:name=>exact(name)||[],languages:langs,language:()=>langs[active]};
+const api={translate,matches,systemLanguage,aliases:name=>exact(name)||[],languages:langs,language:()=>langs[active]};
 if(typeof module==='object'){module.exports=api;return}
 root.SiteLocale=api;
 if(!root.MutationObserver||!document.documentElement)return;
@@ -78,12 +95,22 @@ function observe(){
   if(!active)return;
   observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:props});
 }
-function set(lang,remember=true){
+function set(preference,remember=true){
   observer.disconnect();
-  active=Math.max(0,langs.indexOf(lang));
-  document.documentElement.lang=langs[active];document.getElementById('language').value=langs[active];
+  const control=document.getElementById('language');
+  const automatic=!langs.includes(preference);
+  const detected=systemLanguage(root.navigator);
+  active=langs.indexOf(automatic?detected:preference);
+  document.documentElement.lang=langs[active];
+  control.value=automatic?'auto':preference;
+  const auto=control.querySelector?.('option[value="auto"]');
+  if(auto)auto.textContent=['自動','Auto','自动','自動','자동'][active]+' · '+
+    ['繁體中文','English','简体中文','日本語','한국어'][langs.indexOf(detected)];
   document.title=translate('陣容編輯與戰鬥模擬 · S19');
-  if(remember)try{localStorage.setItem('hex-replay-locale',langs[active])}catch{}
+  if(remember)try{
+    if(automatic)localStorage.removeItem(preferenceKey);
+    else localStorage.setItem(preferenceKey,preference);
+  }catch{}
   if(typeof render==='function'&&typeof battle!=='undefined'&&battle)render();
   visit(document.body);observe();
 }
@@ -102,9 +129,10 @@ function init(){
     observe();
   });
   let lang;
-  try{lang=localStorage.getItem('hex-replay-locale')}catch{}
+  try{lang=localStorage.getItem(preferenceKey)}catch{}
   control.onchange=()=>set(control.value);
-  set(lang||langs[0],false);
+  set(lang,false);
+  root.addEventListener('languagechange',()=>set(control.value,false));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
 else init();

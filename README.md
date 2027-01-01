@@ -39,7 +39,7 @@ A–G 由左至右，1–4 排屬於上方，5–8 排屬於下方。示例用�
 
 - **編輯**　拖入角色，或先點角色再點格子。跨半場即換隊。拖出棋盤移除棋子或卸下單件裝備，按 Ctrl+Z 復原。
 - **星級**　點棋子頭上的星星循環切換，或在棋子上直接滾動滾輪。棋盤下方的按鈕能一次把該隊一星升至二星，保留三星。角色庫可預選新增星級，四費以上最多二星。
-- **語言**　繁體中文、简体中文、English、日本語、한국어。可直接切換，保留盤面。部分名稱為社群譯法。
+- **語言**　繁體中文、简体中文、English、日本語、한국어。預設依瀏覽器的語言偏好順序選擇，無支援的語言時使用英文。手動指定後會記住選擇，切回「自動」可重新跟隨系統。切換語言會保留盤面。部分名稱為社群譯法。
 - **隱私**　辨識與模擬都在瀏覽器執行。頁面不擷取螢幕、不讀取遊戲客戶端、不上傳截圖。只記住語言偏好。
 
 ## 測試數據
@@ -52,13 +52,13 @@ A–G 由左至右，1–4 排屬於上方，5–8 排屬於下方。示例用�
 
 ## English quick start
 
-Open `public/index.html` alongside its local `art.js` file, select **English**, then import the sample above. You can paste a board code or drop a screenshot of a completed match. Check the preview before applying it. With two Managers, select **Set spotlight** in the trait panel to pin a starting hex. Choose Seraphine’s form there too, or keep automatic progression. The opening estimate runs 100 fights automatically once both teams are present. Position search runs only when requested. Keep seeds fixed for a controlled comparison, or reroll one source of randomness at a time.
+Open `public/index.html` alongside its local `art.js` file, then import the sample above. The language follows your browser preferences by default. A manual selection persists until you choose **Auto**. You can paste a board code or drop a screenshot of a completed match. Check the preview before applying it. With two Managers, select **Set spotlight** in the trait panel to pin a starting hex. Choose Seraphine’s form there too, or keep automatic progression. The opening estimate runs 100 fights automatically once both teams are present. Position search runs only when requested. Keep seeds fixed for a controlled comparison, or reroll one source of randomness at a time.
 
 For offline study and post-game review only. No client integration, live scouting, or real-time play recommendations. This local build has not been approved for public distribution.
 
 ## Cloudflare Pages
 
-從 Cloudflare 的 **Workers & Pages** 連接這個私人 GitHub 儲存庫，選 Pages 的 Git 整合。只發佈網站資料夾。建立部署前請先確認預期的公開範圍、Riot 審核及素材使用條件。GitHub 私人儲存庫不會自動保護網站或預覽網址。禁止搜尋引擎索引也無法限制存取。
+從 Cloudflare 的 **Workers & Pages** 連接這個 GitHub 儲存庫，選 Pages 的 Git 整合。只發佈網站資料夾。建立部署前請先確認預期的公開範圍、Riot 審核及素材使用條件。GitHub 私人儲存庫不會自動保護網站或預覽網址。禁止搜尋引擎索引也無法限制存取。
 
 | 欄位 | 設定 |
 | --- | --- |
@@ -82,7 +82,7 @@ node src/build.cjs
 node --test "src/*.test.cjs"
 ```
 
-The site uses local scripts and images. The build regenerates the page and its script hashes in `public/_headers`. Keep the versioned thumbnail bundle in `public/art.js`. The private checkout omits upstream working trees, personal screenshots, raw match fixtures and historical calibration traces. The bundled tests use synthetic boards. Historical reports in `docs/` refer to a separate research workspace.
+The site uses local scripts and images. The build regenerates the page and its script hashes in `public/_headers`. Keep the versioned thumbnail bundle in `public/art.js`. The deployment repository omits upstream working trees, personal screenshots, raw match fixtures and historical calibration traces. The bundled tests use synthetic boards. Historical reports in `docs/` refer to a separate research workspace.
 
 ## Contributing
 

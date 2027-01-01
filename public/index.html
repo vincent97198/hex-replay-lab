@@ -921,7 +921,7 @@ html:not([lang^="zh"]) #teamOptions .cfg-nav button{font-size:13px}
 </style><style id="thumbRules"></style></head><body>
 <header><svg viewBox="0 0 32 32" fill="none" stroke-width="3"><path d="M3 23V9L16 2L29 9L16 16" stroke="#ff927c"/><path d="M29 9V23L16 30L3 23L16 16" stroke="#56e3c2"/></svg><h1>戰鬥模擬器</h1><small>S19 / 19.2b · v15</small><select id="stage" aria-label="對戰階段" title="階段影響鬥士攻速"><option value="2">階段 1–2</option><option value="3">階段 3</option><option value="4" selected>階段 4</option><option value="5">階段 5</option><option value="6">階段 6+</option></select><button id="searchBtn">搜尋站位</button><button id="teamConfig">戰鬥設定</button><button id="import" title="也可直接按 Ctrl+V 貼上截圖或站位碼">匯入站位</button><button id="help">機制核對</button><button id="guideOpen">操作指南</button>
 <select id="language" data-keep-language aria-label="Language / 語言" title="Language / 語言">
-<option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
+<option value="auto">自動</option><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
 <dialog id="guide" aria-labelledby="guideHeading">
 <div class="row split"><h2 id="guideHeading">從組隊到開戰</h2><button id="guideClose">關閉</button></div>
 <ol>
@@ -9288,6 +9288,23 @@ else root.advise=advise;
 (function(root){
 'use strict';
 const langs=['zh-Hant','en','zh-Hans','ja','ko'];
+const preferenceKey='hex-replay-locale';
+function systemLanguage(nav={}){
+  // Use the browser's ordered preferences. An explicit script wins over region.
+  const candidates=Array.isArray(nav.languages)?nav.languages:[];
+  for(const tag of [...candidates,nav.language]){
+    if(typeof tag!=='string'||!tag)continue;
+    let locale;
+    try{locale=new Intl.Locale(tag.replaceAll('_','-'))}catch{continue}
+    const {language,script,region}=locale;
+    if(language==='zh'){
+      if(script==='Hant'||script==='Hans')return 'zh-'+script;
+      return ['TW','HK','MO'].includes(region)?'zh-Hant':'zh-Hans';
+    }
+    if(langs.includes(language))return language;
+  }
+  return 'en';
+}
 const source=typeof module==='object'?require('./locale-data.cjs')():LANGUAGE_DATA;
 const keys=Object.keys(source);
 const tree=new Map();
@@ -9330,7 +9347,7 @@ function matches(s,query){
   const q=norm(query);
   return norm(s).includes(q)||langs.slice(1).some(lang=>norm(translate(s,lang)).includes(q));
 }
-const api={translate,matches,aliases:name=>exact(name)||[],languages:langs,language:()=>langs[active]};
+const api={translate,matches,systemLanguage,aliases:name=>exact(name)||[],languages:langs,language:()=>langs[active]};
 if(typeof module==='object'){module.exports=api;return}
 root.SiteLocale=api;
 if(!root.MutationObserver||!document.documentElement)return;
@@ -9363,12 +9380,22 @@ function observe(){
   if(!active)return;
   observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:props});
 }
-function set(lang,remember=true){
+function set(preference,remember=true){
   observer.disconnect();
-  active=Math.max(0,langs.indexOf(lang));
-  document.documentElement.lang=langs[active];document.getElementById('language').value=langs[active];
+  const control=document.getElementById('language');
+  const automatic=!langs.includes(preference);
+  const detected=systemLanguage(root.navigator);
+  active=langs.indexOf(automatic?detected:preference);
+  document.documentElement.lang=langs[active];
+  control.value=automatic?'auto':preference;
+  const auto=control.querySelector?.('option[value="auto"]');
+  if(auto)auto.textContent=['自動','Auto','自动','自動','자동'][active]+' · '+
+    ['繁體中文','English','简体中文','日本語','한국어'][langs.indexOf(detected)];
   document.title=translate('陣容編輯與戰鬥模擬 · S19');
-  if(remember)try{localStorage.setItem('hex-replay-locale',langs[active])}catch{}
+  if(remember)try{
+    if(automatic)localStorage.removeItem(preferenceKey);
+    else localStorage.setItem(preferenceKey,preference);
+  }catch{}
   if(typeof render==='function'&&typeof battle!=='undefined'&&battle)render();
   visit(document.body);observe();
 }
@@ -9387,9 +9414,10 @@ function init(){
     observe();
   });
   let lang;
-  try{lang=localStorage.getItem('hex-replay-locale')}catch{}
+  try{lang=localStorage.getItem(preferenceKey)}catch{}
   control.onchange=()=>set(control.value);
-  set(lang||langs[0],false);
+  set(lang,false);
+  root.addEventListener('languagechange',()=>set(control.value,false));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
 else init();
