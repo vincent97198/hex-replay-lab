@@ -1,0 +1,55 @@
+{
+  "加時 ": ["Overtime ", "加时 ", "延長 ", "연장 "],
+  "傷害／攻速": ["DMG/AS", "伤害／攻速", "与ダメ／AS", "피해/공속"],
+  "治療／護盾": ["Heal/shield", "治疗／护盾", "回復／シールド", "회복/보호막"],
+  "控制時間 ": ["CC ", "控制时间 ", "CC時間 ", "CC 시간 "],
+  "免控（估）": ["CC immune (est.)", "免控（估）", "CC無効（推定）", "CC 면역(추정)"],
+  "超時雙敗": ["Time up · Both lose", "超时双败", "時間切れ・両者敗北", "시간 초과 · 양측 패배"],
+  "同歸於盡 · 雙敗": ["Double KO · Both lose", "同归于尽 · 双败", "相打ち・両者敗北", "동시 전멸 · 양측 패배"],
+  "測試截短": ["Test stopped early", "测试截短", "テストで中断", "테스트 조기 종료"],
+  "雙敗": ["Both lose", "双败", "両者敗北", "양측 패배"],
+  "，雙敗 ": [", both lose ", "，双败 ", "、両者敗北 ", ", 양측 패배 "],
+  "加時倍率依序為傷害與攻速、治療與護盾、控制時間。約 38 秒起免控，時間為估計值。": [
+    "Overtime multipliers apply to damage and attack speed, healing and shields, and crowd control duration. Crowd control immunity is estimated to start at 38 seconds.",
+    "加时倍率依次为伤害与攻速、治疗与护盾、控制时间。约 38 秒起免控，时间为估计值。",
+    "延長時の倍率は順にダメージと攻撃速度、回復とシールド、行動妨害の持続時間です。行動妨害無効の開始は約 38 秒と推定しています。",
+    "연장전 배율은 순서대로 피해량과 공격 속도, 회복량과 보호막, 군중 제어 지속시간에 적용됩니다. 군중 제어 면역은 약 38초부터로 추정합니다."
+  ],
+  "依開場陣容獨立抽取 100 組暴擊與索敵種子，雙敗計入總場次。單場鎖定與平均傷害不影響估計。按一下重新估算。": [
+    "The opening lineup runs with 100 independent pairs of crit and targeting seeds. The total includes rounds where both sides lose. Seed locks and average damage mode do not affect the estimate. Click to rerun.",
+    "根据开场阵容独立抽取 100 组暴击与索敌种子，双败计入总场次。单场锁定与平均伤害不影响估算。点击重新估算。",
+    "初期配置でクリティカルとターゲット選択のシードを 100 組、独立に抽選します。両者敗北も総試合数に含めます。シードの固定と平均ダメージは推定に影響しません。クリックで再計算します。",
+    "시작 배치에서 치명타와 대상 선택 시드 100쌍을 독립적으로 추첨합니다. 양측이 패배한 전투도 전체 횟수에 포함합니다. 단일 전투의 시드 고정과 평균 피해 설정은 추정에 영향을 주지 않습니다. 누르면 다시 계산합니다."
+  ],
+  "加時與雙敗": ["Overtime and double losses", "加时与双败", "延長戦と両者敗北", "연장전과 양측 패배"],
+  "第 30 秒進入加時第 1 層，之後每秒加 1 層，最多 15 層。依 19.2 測試資料，傷害與攻速每層約乘 1.1，最後一層約為原來的 4.17 倍。": [
+    "Overtime starts with 1 stack at 30 seconds and gains 1 stack per second, up to 15. Based on 19.2 test data, damage and attack speed multiply by about 1.1 per stack and reach about 4.17 times their original values.",
+    "第 30 秒进入加时第 1 层，之后每秒加 1 层，最多 15 层。根据 19.2 测试数据，伤害与攻速每层约乘 1.1，最后一层约为原来的 4.17 倍。",
+    "30 秒で延長戦に入り、最初の 1 スタックを獲得します。以降は毎秒 1 ずつ、最大 15 スタックまで増加します。19.2 のテストデータではダメージと攻撃速度が 1 スタックごとに約 1.1 倍になり、最終的に元の約 4.17 倍になります。",
+    "30초에 연장전이 1중첩으로 시작되며 매초 1중첩씩 최대 15중첩까지 증가합니다. 19.2 테스트 자료에 따르면 피해량과 공격 속도가 중첩마다 약 1.1배가 되어 마지막에는 원래 수치의 약 4.17배가 됩니다."
+  ],
+  "治療量、護盾量與控制時間每層減少 10 個百分點，最低為原來的 30%。模型估計第 38 秒起免疫控制。": [
+    "Healing, shield strength and crowd control duration drop by 10 percentage points per stack, down to 30% of their original values. The model estimates crowd control immunity starts at 38 seconds.",
+    "治疗量、护盾量与控制时间每层减少 10 个百分点，最低为原来的 30%。模型估计第 38 秒起免疫控制。",
+    "回復量、シールド量、行動妨害の持続時間は 1 スタックごとに 10 ポイントずつ、元の 30% まで低下します。モデルでは 38 秒から行動妨害が無効になると推定しています。",
+    "회복량, 보호막 흡수량, 군중 제어 지속시간이 중첩마다 10%p씩 원래 수치의 30%까지 감소합니다. 모델에서는 38초부터 군중 제어에 면역이 되는 것으로 추정합니다."
+  ],
+  "加時時一般移速增加 700，技能衝刺時間不變。固定攻速、攻速上限及特殊移速規則仍適用。棋子明細顯示當前攻速。": [
+    "Overtime adds 700 to normal movement speed. Dash durations stay the same. Fixed attack speeds, attack speed caps and special movement rules still apply. Unit details show current attack speed.",
+    "加时期间普通移速增加 700，技能冲刺时间不变。固定攻速、攻速上限及特殊移速规则仍适用。棋子详情显示当前攻速。",
+    "延長戦では通常の移動速度が 700 増加します。スキルのダッシュ時間は変わりません。攻撃速度の固定や上限、特殊な移動速度のルールは引き続き有効です。現在の攻撃速度はユニット詳細で確認できます。",
+    "연장전에는 일반 이동 속도가 700 증가하며 스킬 돌진 시간은 그대로입니다. 고정 공격 속도, 공격 속도 상한, 특수 이동 속도 규칙은 계속 적용됩니다. 유닛 상세 정보에서 현재 공격 속도를 확인할 수 있습니다."
+  ],
+  "第 45 秒雙方仍有棋子存活時，判為超時雙敗。雙方最後的棋子同時陣亡時，判為同歸於盡。": [
+    "If both teams have survivors at 45 seconds, both lose on time. If both teams lose their last units at the same time, the result is a double KO.",
+    "第 45 秒双方仍有棋子存活时，判为超时双败。双方最后的棋子同时阵亡时，判为同归于尽。",
+    "45 秒の時点で両チームに生存者がいると、時間切れで両者敗北になります。両チームの最後のユニットが同時に倒れると相打ちになります。",
+    "45초에 양측 모두 생존 유닛이 있으면 시간 초과로 양측이 패배합니다. 양측의 마지막 유닛이 동시에 쓰러지면 동시 전멸로 처리합니다."
+  ],
+  "雙敗算和局。雙方按落敗規則受傷，連勝與連敗都歸零。本工具不扣玩家生命。": [
+    "A double loss counts as a draw. Both players take damage as if they lost, and both win and loss streaks reset. This tool does not deduct player health.",
+    "双败算平局。双方按落败规则受伤，连胜与连败都归零。本工具不扣玩家生命值。",
+    "両者敗北は引き分け扱いです。両プレイヤーが敗北時のダメージを受け、連勝・連敗はともにリセットされます。このツールではプレイヤーの体力を減らしません。",
+    "양측 패배는 무승부로 집계됩니다. 양측 모두 패배 시와 같은 피해를 받고 연승과 연패가 모두 초기화됩니다. 이 도구는 플레이어 체력을 차감하지 않습니다."
+  ]
+}

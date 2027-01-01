@@ -2,6 +2,7 @@
 // the unit's own pinned ability rows. Cast locks with no chrono are estimates.
 (function(root){
 'use strict';
+const OT=typeof module==='object'?require('./overtime'):root.Overtime;
 const G=typeof module==='object'?require('./guests'):root.Guests;
 const H=typeof module==='object'?require('./hex'):root.Hex;
 const skills={
@@ -144,8 +145,10 @@ function surf(c,u,v,ap){
         if(!eligible(land,u,q))return;
         hit(land,u,q,raw,'magic','spell',undefined,launched);
         if(!land.unstoppable?.(q)){
-          q.stun=Math.max(q.stun||0,land.t+up(val(u,'KnockupDuration')));
-          land.evt('stun',u,q,{value:val(u,'KnockupDuration')});
+          const base=up(val(u,'KnockupDuration')),ticks=land.ccTicks?.(base)??base;
+          if(ticks<=0)return;
+          q.stun=Math.max(q.stun||0,land.t+ticks);
+          land.evt('stun',u,q,{value:ticks/30});
         }
       },true);
       if(u.encore)later(now,u,dt+up(.2),land=>hit(land,u,q,raw*u.encore,'magic','spell',undefined,launched+up(.2)),true);
@@ -256,9 +259,9 @@ function act(c,u,v){
   if(c.t<s.busyUntil||u.stepUntil>c.t||u.stun>c.t||!eligible(c,u,v)||v.untargetable||c.D(u,v)>u.range)return;
   s.last=v;
   if(u.en!=='Gnar'&&c.t>=s.ready&&u.mana>=c.maxMana(u)){cast(c,u,v);return}
-  if(s.next===null)s.next=Math.max(1,Math.round(u.release/Math.max(1,u.speedFactor)));
+  if(s.next===null)s.next=Math.max(1,Math.round(u.release/Math.max(1,OT.speed(u,.1)/u.as)));
   if(s.activeTime++<Math.round(s.next))return;
-  s.next+=30/Math.min(5,Math.max(.1,u.as*u.speedFactor));
+  s.next+=30/OT.speed(u,.1);
   v=c.pickAttack?.(u,v)??v;
   if(!eligible(c,u,v)||v.untargetable)return;
   const id=++s.shots,bonus=c.attack(u,id,1,v)??0,V=k=>val(u,k),ad=u.adFactor;

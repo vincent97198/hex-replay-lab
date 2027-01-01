@@ -25,8 +25,10 @@ function hit(ctx,u,v,amount){
 }
 function lift(ctx,u,p,seconds){
   if(!viable(ctx,u,p)||ctx.unstoppable?.(p))return;
-  p.stun=Math.max(p.stun||0,ctx.t+up(seconds));
-  ctx.evt?.('stun',u,p,{value:seconds});
+  const base=up(seconds),ticks=ctx.ccTicks?.(base)??base;
+  if(ticks<=0)return;
+  p.stun=Math.max(p.stun||0,ctx.t+ticks);
+  ctx.evt?.('stun',u,p,{value:ticks/T});
 }
 function grow(u,n){u.max+=n;u.hp+=n}
 function init(u){

@@ -204,8 +204,11 @@
     if(!(fraction>0))return;
     if(g.hydra&&!immediate)cleave(ctx,u,v,fraction,false);
     if(g.silvermere&&other(ctx,u,v)&&!ctx.unstoppable?.(v)){
-      v.stun=Math.max(v.stun||0,ctx.t+24);
-      ctx.evt('stun',u,v,{value:.8});
+      const ticks=ctx.ccTicks?.(24)??24;
+      if(ticks>0){
+        v.stun=Math.max(v.stun||0,ctx.t+ticks);
+        ctx.evt('stun',u,v,{value:ticks/T});
+      }
     }
     if(g.lich&&(g.lichShots.delete(shotId??id??null)||g.lichShots.delete(null))){
       proc(ctx,u,v,[175,275,375,475,575][stage(ctx,u)]*g.lich*fraction,'magic',immediate);

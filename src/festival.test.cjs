@@ -20,7 +20,8 @@ test('Live adapter: all six profiles at each ordinary star level; no overlapping
    const target={...row({en:'Gragas',team:1,star:1,r:4,c:3,items:[]}),hp:1e8,ad:0,as:.01,maxMana:1e7};
    const b=fight([actor,target],ref,{teams:[{rising:4,sonaBand:'KDA'},{}]});
    const u=b.units[0],label=en+' '+star;
-   assert.equal(b.ticks,1800,label);
+   assert.equal(b.ticks,1350,label);
+   assert.equal(b.outcome,'timeout',label);assert.equal(b.winner,-1,label);
    assert.ok(u.castCount>0&&u.dealt>0&&Number.isFinite(u.dealt),label);
    assert.ok(b.events.some(h=>h.type==='hit'&&h.a===0&&h.kind==='spell'&&h.value>0),label);
    assert.ok(b.frames.every(([a,p])=>a.r!==p.r||a.c!==p.c),label);

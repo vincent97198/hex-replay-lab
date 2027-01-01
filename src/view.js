@@ -164,7 +164,7 @@ function render(){
     if(u.shield>0){g.fillStyle='#e0f0ff';g.fillRect(x-34,y+35,68*Math.min(1,u.shield/u.max),3)}
     g.restore();
   });
-  drawSkillEffects(recent,pos);
+  drawSkillEffects(recent,pos,damage);
   if(grab?.moving){
     const {x,y,i,to}=grab;
     g.save();
@@ -208,6 +208,27 @@ function gearRow(item,j,manual){
   return '<span class="worn"><span class="gearLabel'+(temp?' temporary':'')+'" title="'+hint+'">'+
     thumb(name)+(temp?'<b>臨</b>':'')+'<span>'+name+'</span></span></span>';
 }
+function battleResult(b,simulation=false){
+  if(b.winner===0||b.winner===1)return names[b.winner]+'獲勝'+(simulation?' · 模擬':'');
+  if(b.outcome==='timeout')return '超時雙敗';
+  if(b.outcome==='mutual')return '同歸於盡 · 雙敗';
+  return b.outcome==='cutoff'?'測試截短':b.winner===null?'時間到':'雙敗';
+}
+function overtimeLabel(state){return '加時 '+state.stack+'/15'}
+function scoreStatus(t,status){
+  // Use the displayed frame even when paused, scrubbing or replaying a finished round.
+  const state=globalThis.Overtime?.at(t),bar=$('scoreBar'),values=$('otValues');
+  $('status').textContent=state?overtimeLabel(state)+' · '+status:status;
+  const stack=String(state?.stack??0);
+  if(bar.dataset.stack===stack)return;
+  bar.dataset.stack=stack;
+  values.hidden=!state;
+  if(!state)return;
+  const multiplier=x=>'×'+x.toFixed(2);
+  $('otPower').textContent=multiplier(state.mult);
+  $('otRecovery').textContent=multiplier(state.recovery);
+  $('otControl').textContent=state.immune?'免控（估）':'控制時間 '+multiplier(state.cc);
+}
 function panel(t,f){
   const open=position===0&&!playing;
   if(open!==editing){editing=open;document.dispatchEvent(new Event('editor-mode'))}
@@ -222,7 +243,7 @@ function panel(t,f){
   });
   $('slider').value=t;
   $('clock').innerHTML=sec(t)+' <small>/ '+sec(limit)+'</small>';
-  $('status').textContent=t===limit?(battle.winner===null?'時間到':battle.winner<0?'同歸於盡':names[battle.winner]+'獲勝 · 模擬'):(playing?'交戰中':t===0?$('up').textContent+' 對 '+$('down').textContent+' · 準備開戰':'已暫停');
+  scoreStatus(t,t===limit?battleResult(battle,true):(playing?'交戰中':t===0?$('up').textContent+' 對 '+$('down').textContent+' · 準備開戰':'已暫停'));
   $('play').textContent=playing?'Ⅱ 暫停':t===limit?'↻ 重播':t?'▶ 繼續':'▶ 開戰';
   if(!ready){
     $('status').textContent=!units.length?'加入雙方棋子':'請加入'+($('up').textContent==0?'上方':'下方')+'棋子';
@@ -282,8 +303,8 @@ function panel(t,f){
     list.innerHTML=ranked.map(a=>'<button data-i="'+a.i+'" class="'+(a.i===selected?'sel ':'')+(a.hp?'':'out')+'"><span class="dot" style="color:'+colorsFor(a.i)+'"></span>'+thumb(units[a.i].formEn||units[a.i].en)+'<span class="name">'+label(a.i)+(a.hp?'':' ×')+'</span><span class="bar"><i style="color:'+colorsFor(a.i)+';width:'+a.damage/high*100+'%"></i></span><span class="num">'+fmt(a.damage)+'</span></button>').join('');
   }else if(mode===4){
     const baseAD=v.star===4?u.ad:formation[selected]?.ad??u.ad;
-    const attackSpeed=worn.some(item=>Equipment.catalog[item.name].key==='silvermere')?.5:
-      u.en==='Jhin'?(v.star===3?1.04:.84):Math.min(5,u.as*v.speed);
+    const attackSpeed=v.attackSpeed??(worn.some(item=>Equipment.catalog[item.name].key==='silvermere')?.5:
+      u.en==='Jhin'?(v.star===3?1.04:.84):Math.min(5,u.as*v.speed));
     const rows=[['技能 · '+v.casts+' 次施法',skill[u.id]||'召喚物依羈絆規則攻擊。'],
       ['當前數值','物攻 '+fmt(baseAD*(v.ad+(u.en==='Jhin'?.8*Math.max(0,v.speed-1):0)))+'　魔攻 '+fmt(v.ap*100)+'%　攻速 '+attackSpeed.toFixed(2)+'　暴擊 '+fmt(chance*100)+'%'],
       ...(worn.length?worn.map(({name,temp})=>[name+(temp?' <small class="gearSource">臨時 · '+temporarySource(temp)+'</small>':''),Equipment.catalog[name].desc]):[['裝備','目前未裝備道具。']]),

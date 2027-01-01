@@ -104,8 +104,10 @@ function stats(u){
 }
 function stun(ctx,u,v,seconds){
   if(ctx.unstoppable?.(v)||v.gearHiddenUntil>ctx.t)return;
-  v.stun=Math.max(v.stun||0,ctx.t+Math.ceil(seconds*T));
-  ctx.evt?.('stun',u,v,{value:seconds});
+  const base=Math.ceil(seconds*T),ticks=ctx.ccTicks?.(base)??base;
+  if(ticks<=0)return;
+  v.stun=Math.max(v.stun||0,ctx.t+ticks);
+  ctx.evt?.('stun',u,v,{value:ticks/T});
 }
 function setup(ctx){
   for(const team of [0,1]){

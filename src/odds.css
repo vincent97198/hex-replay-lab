@@ -1,5 +1,5 @@
 #odds[hidden],#oddsDraw[hidden]{display:none}
-#odds{background:#101a25;border-bottom:1px solid var(--line)}
+#odds{background:#101a25;border-bottom:1px solid var(--line);container-type:inline-size}
 #oddsRefresh{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;height:34px;padding:0 15px;white-space:nowrap;font-size:12px;line-height:1.25;color:#bdcde1;background:none;border:0;border-radius:0}
 #oddsRefresh:hover{background:#1a2838}
 #oddsRefresh:focus-visible{outline-offset:-2px}
@@ -20,4 +20,12 @@
   #oddsRefresh .oddsAgain span{display:none}
   #oddsRefresh b{font-size:12px}
   #oddsProgress{font-size:11px}
+}
+@container (max-width:510px){
+  #oddsRefresh .oddsAgain span{display:none}
+  #oddsRefresh{padding-inline:6px;gap:3px;font-size:11px}
+  #oddsRefresh b,#oddsProgress{font-size:11px}
+}
+@container (max-width:400px){
+  #oddsRefresh:has(#oddsDraw:not([hidden])) .oddsTitle{max-width:56px;white-space:normal;line-height:1.05}
 }

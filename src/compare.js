@@ -51,7 +51,7 @@
         stop();run.textContent='重新比較';
         const {counts,bottom,medians,flip,first}=data;
         const html=counts.map((wins,i)=>'<tr><td>'+['A','B'][i]+' 面</td><td class="a">'+wins+'</td><td class="b">'+bottom[i]+'</td><td>'+(n-wins-bottom[i])+'</td><td>'+medians[i].toFixed(2)+'</td></tr>').join('');
-        result.innerHTML='<table><thead><tr><th>唱片面</th><th>上方勝</th><th>下方勝</th><th>平局</th><th>中位秒數</th></tr></thead><tbody>'+html+'</tbody></table><p>本次種子 '+first+'–'+(first+n-1)+'。A 面有額外真傷，B 面提供戰後經濟。分組統計只代表目前模擬條件。</p>';
+        result.innerHTML='<table><thead><tr><th>唱片面</th><th>上方勝</th><th>下方勝</th><th>雙敗</th><th>中位秒數</th></tr></thead><tbody>'+html+'</tbody></table><p>本次種子 '+first+'–'+(first+n-1)+'。A 面有額外真傷，B 面提供戰後經濟。分組統計只代表目前模擬條件。</p>';
         if(flip){
           const example=document.createElement('button');
           example.textContent='載入本次勝負翻轉範例 · #'+flip;

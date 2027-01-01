@@ -85,7 +85,7 @@
     '<span id="oddsProgress">0/100</span>'+
     '<span class="oddsAgain" aria-hidden="true">↻ <span>重估</span></span></button>';
   const button=$('oddsRefresh');
-  const info='依開場陣容獨立抽取 100 組暴擊與索敵種子，包含和局。單場鎖定與平均傷害不影響估計。按一下重新估算。';
+  const info='依開場陣容獨立抽取 100 組暴擊與索敵種子，雙敗計入總場次。單場鎖定與平均傷害不影響估計。按一下重新估算。';
   function paint(state){
     box.hidden=!state;
     if(!state)return;
@@ -94,11 +94,11 @@
     $('oddsTop').textContent=percent(0);
     $('oddsBottom').textContent=percent(1);
     $('oddsDraw').hidden=!counts[2];
-    $('oddsDraw').textContent=counts[2]?'和 '+percent(2):'';
+    $('oddsDraw').textContent=counts[2]?'雙敗 '+percent(2):'';
     $('oddsProgress').textContent=error?'請重試':n+'/'+total;
     button.title=error?'估算失敗，按一下重試。'+error:info;
     button.setAttribute('aria-label',error?'開場估計失敗，按一下重試':
-      '開場估計，上方 '+percent(0)+'，下方 '+percent(1)+(counts[2]?'，和局 '+percent(2):'')+
+      '開場估計，上方 '+percent(0)+'，下方 '+percent(1)+(counts[2]?'，雙敗 '+percent(2):'')+
       '，已模擬 '+n+' 場，按一下重新估算');
     button.dataset.state=error?'error':n===total?'done':'running';
     button.style.setProperty?.('--progress',n+'%');

@@ -4,10 +4,11 @@
 // use the current fight context, never the launch tick's damage queue.
 (function(root){
   'use strict';
+  const OT=typeof module==='object'?require('./overtime'):root.Overtime;
   const T=30, ticks=s=>Math.max(0,Math.ceil(T*s-.06));
   const val=(u,key)=>u.star===4?(u.fourth?.[key]??u.ability[key][2]):u.ability[key][u.star-1];
   const cost=(ctx,u)=>ctx.maxMana?.(u)??u.maxMana;
-  const speed=u=>Math.max(.05,Math.min(5,u.as*u.speedFactor));
+  const speed=OT.speed;
   const live=u=>u&&u.hp>0;
   const eligible=(ctx,u,v)=>live(v)&&v.team!==u.team&&!(v.gearHiddenUntil>ctx.t);
   const byTie=(a,b)=>(a.tie??a.i)-(b.tie??b.i);
@@ -259,9 +260,10 @@
           for(const p of nearby(now,u,u,1)){
             hit(now,u,p,val(u,'DamageAP')*u.ap);
             if(now.unstoppable?.(p))continue;
-            const duration=val(u,'StunDuration');
-            p.stun=Math.max(p.stun||0,now.t+duration*T);
-            now.evt('stun',u,p,{value:duration});
+            const base=val(u,'StunDuration')*T,ticks=now.ccTicks?.(base)??base;
+            if(ticks<=0)continue;
+            p.stun=Math.max(p.stun||0,now.t+ticks);
+            now.evt('stun',u,p,{value:ticks/T});
           }
         });
         break;

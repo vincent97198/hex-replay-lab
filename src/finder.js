@@ -208,7 +208,8 @@ function display(res){
     ({better:'這次獨立複驗支持換位。',uncertain:'候選勝場稍多，但尚無法確認穩定改善。',keep:'複驗沒有提高勝率，建議保留原站位。'})[res.verdict];
   $('validate').textContent='複驗 '+fmt(v.n)+' 組，'+names[res.settings.team]+(changed?
     '勝場 '+fmt(v.oldWins)+' → '+fmt(v.newWins)+'。其中 '+fmt(v.plus)+' 組轉勝，'+fmt(v.minus)+' 組由勝轉為未勝。':
-    '勝出 '+fmt(v.oldWins)+' 場。');
+    '勝出 '+fmt(v.oldWins)+' 場。')+
+    (v.oldDraws||v.newDraws?' 雙敗 '+fmt(v.oldDraws)+(changed?' → '+fmt(v.newDraws):'')+' 場。':'');
   $('finderDetail').textContent='複驗種子 '+v.first+'–'+v.last+'。結果僅適用於目前對手與模擬設定。';
   $('usePlan').disabled=!changed;
   $('usePlan').textContent=!changed?'站位未變':res.verdict==='better'?'套用並回放':'試用候選站位';

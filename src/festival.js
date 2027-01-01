@@ -4,6 +4,7 @@
 // December 10 MetaTFT; damage timings without a chrono are estimates.
 (function(root){
 'use strict';
+const OT=typeof module==='object'?require('./overtime'):root.Overtime;
 const H=typeof module==='object'?require('./hex.js'):root.Hex;
 const T=30,up=s=>Math.max(0,Math.ceil(T*s-.06));
 const skills=Object.freeze({
@@ -22,7 +23,7 @@ const tie=(a,b)=>(a.tie??a.i)-(b.tie??b.i);
 const nearby=(ctx,u,center=u,reach=Infinity)=>ctx.alive
   .filter(p=>enemy(ctx,u,p)&&ctx.D(p,center)<=reach)
   .sort((a,b)=>ctx.D(a,center)-ctx.D(b,center)||tie(a,b));
-const speed=u=>Math.max(.05,Math.min(5,u.as*u.speedFactor));
+const speed=OT.speed;
 const cell=p=>({c:p.c,r:p.r});
 const tile=p=>p.r*7+p.c;
 function later(ctx,u,dt,fn,flying=false){
@@ -40,8 +41,10 @@ function fire(ctx,u,v,n,velocity,type='magic',kind='spell',id=++u.combat.sequenc
 }
 function stun(ctx,u,v,seconds){
   if(!enemy(ctx,u,v)||ctx.unstoppable?.(v))return;
-  v.stun=Math.max(v.stun||0,ctx.t+up(seconds));
-  ctx.evt('stun',u,v,{value:seconds});
+  const base=up(seconds),ticks=ctx.ccTicks?.(base)??base;
+  if(ticks<=0)return;
+  v.stun=Math.max(v.stun||0,ctx.t+ticks);
+  ctx.evt('stun',u,v,{value:ticks/T});
 }
 function init(u){
   if(!Object.hasOwn(skills,u.en))return;
@@ -141,7 +144,7 @@ function route(ctx,u,defaultPlan){
 }
 function roll(ctx,u){
   const s=u.combat;
-  const ms=(300+s.casts*V(u,'MoveSpeed'))*(u.gear?.silvermere?1-V(u,'SilvermereDawnMSPercentReduction'):1);
+  const ms=(300+s.casts*V(u,'MoveSpeed')+(ctx.ot?.move??0))*(u.gear?.silvermere?1-V(u,'SilvermereDawnMSPercentReduction'):1);
   s.stepTicks=up(215/Math.max(V(u,'MinMovementSpeed'),Math.min(V(u,'MaxMovementSpeed'),ms)));
   s.radius=1+s.casts*V(u,'SizeDamageIncrease');
   if(s.recent.at(-1)!==tile(u)){

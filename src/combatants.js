@@ -3,6 +3,7 @@
 // timings and role data. World tick 1 corresponds to the first sample at t=0.
 (function(root){
 'use strict';
+const OT=typeof module==='object'?require('./overtime'):root.Overtime;
 const Aim=typeof module==='object'?require('./aim.js'):root.Aim;
 const Emblems=typeof module==='object'?require('./emblems.js'):root.Emblems;
 const T=30, up=seconds=>Math.max(0,Math.ceil(seconds*T-.06));
@@ -15,7 +16,7 @@ const windups={
 const stat=(u,key,a,b,c)=>u.displayStar===4&&u.fourth?.[key]!=null?u.fourth[key]:u.star===1?a:u.star===2?b:c;
 const ap=u=>u.ap??1;
 const ad=u=>(u.adFactor??1)+(u.en==='Jhin'?.8*Math.max(0,(u.speedFactor??1)-1):0);
-const speed=u=>u.gear?.silvermere?.5:u.en==='Jhin'?stat(u,'BaseAttackSpeed',.84,.84,1.04):Math.max(.05,Math.min(5,u.as*(u.speedFactor??1)));
+const speed=OT.speed;
 const cost=(ctx,u)=>ctx.maxMana?.(u)??u.maxMana;
 const foes=(ctx,u)=>ctx.alive.filter(p=>p.team!==u.team&&p.hp>0&&!(p.gearHiddenUntil>ctx.t));
 const nearest=(ctx,u)=>foes(ctx,u).sort((a,b)=>ctx.D(u,a)-ctx.D(u,b)||(a.tie??a.i)-(b.tie??b.i));

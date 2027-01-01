@@ -42,6 +42,10 @@ A–G 由左至右，1–4 排屬於上方，5–8 排屬於下方。示例用�
 - **語言**　繁體中文、简体中文、English、日本語、한국어。預設依瀏覽器的語言偏好順序選擇，無支援的語言時使用英文。手動指定後會記住選擇，切回「自動」可重新跟隨系統。切換語言會保留盤面。部分名稱為社群譯法。
 - **隱私**　辨識與模擬都在瀏覽器執行。頁面不擷取螢幕、不讀取遊戲客戶端、不上傳截圖。只記住語言偏好。
 
+## 加時規則
+
+第 30 秒起，棋盤上方會顯示加時層數與當下倍率。傷害、攻速及一般移速提高，治療與新護盾最低剩 30%。第 45 秒兩邊仍有人存活，或兩隊同時全滅，兩邊都不計勝場。第 38 秒起免控採社群觀測值。[實測戰例、倍率與來源](docs/overtime.md)
+
 ## 測試數據
 
 本機版本以 S19／19.2b 為基礎，收錄 **94 種角色配置、49 項羈絆、143 件裝備與道具**。角色配置包含不同型態。94 組兩星空裝單場檢查記錄了 343 次施法、5,259 筆正傷害命中。[逐角色實測](docs/champions.md) · [角色資料來源與版本差異](docs/champion-patch.md) · [電子舞曲與技能驗證](docs/combat-v14.md)
@@ -52,7 +56,7 @@ A–G 由左至右，1–4 排屬於上方，5–8 排屬於下方。示例用�
 
 ## English quick start
 
-Open `public/index.html` alongside its local `art.js` file, then import the sample above. The language follows your browser preferences by default. A manual selection persists until you choose **Auto**. You can paste a board code or drop a screenshot of a completed match. Check the preview before applying it. With two Managers, select **Set spotlight** in the trait panel to pin a starting hex. Choose Seraphine’s form there too, or keep automatic progression. The opening estimate runs 100 fights automatically once both teams are present. Position search runs only when requested. Keep seeds fixed for a controlled comparison, or reroll one source of randomness at a time.
+Open `public/index.html` alongside its local `art.js` file, then import the sample above. The language follows your browser preferences by default. A manual selection persists until you choose **Auto**. You can paste a board code or drop a screenshot of a completed match. Check the preview before applying it. With two Managers, select **Set spotlight** in the trait panel to pin a starting hex. Choose Seraphine’s form there too, or keep automatic progression. The opening estimate runs 100 fights automatically once both teams are present. Position search runs only when requested. Keep seeds fixed for a controlled comparison, or reroll one source of randomness at a time. Overtime starts at 30 seconds. Both sides lose if neither has won by 45 seconds or the last units fall simultaneously.
 
 For offline study and post-game review only. No client integration, live scouting, or real-time play recommendations. This local build has not been approved for public distribution.
 

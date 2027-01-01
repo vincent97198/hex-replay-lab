@@ -105,7 +105,10 @@ function setup(c){
        const tick=c.t+Math.round(4*c.D(j,p)),seconds=j.ability.UniqueKnockupDuration[j.star-1];
        (c.queue[tick]??=[]).push({release:now=>{
          if(p.hp<=0||now.unstoppable(p)||p.gearHiddenUntil>now.t)return;
-         p.stun=Math.max(p.stun,now.t+Math.ceil(seconds*30));now.evt('stun',j,p,{value:seconds});
+         const base=Math.ceil(seconds*30),ticks=now.ccTicks?.(base)??base;
+         if(ticks<=0)return;
+         p.stun=Math.max(p.stun||0,now.t+ticks);
+         now.evt('stun',j,p,{value:ticks/30});
        }});
      }
      c.evt('trait',j,j,{why:'風之祝福 · 開場龍捲風'});

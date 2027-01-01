@@ -4,6 +4,7 @@
 // bench nor rewards outside the battle are represented by these profiles.
 (function(root){
 'use strict';
+const OT=typeof module==='object'?require('./overtime'):root.Overtime;
 const H=typeof module==='object'?require('./hex'):root.Hex;
 const skills=Object.freeze({
   Rell:'召喚音箱並獲得護盾。首次降至半血時上馬、回復生命、降低魔耗。騎乘後每第三次普攻追加直線傷害，施法撞擊人群。',
@@ -24,7 +25,7 @@ const live=p=>p&&p.hp>0;
 const allowed=(ctx,u,v)=>live(v)&&v.team!==u.team&&!(v.gearHiddenUntil>ctx.t);
 const nearest=(ctx,u,to=u,n=Infinity)=>ctx.alive.filter(p=>allowed(ctx,u,p)&&ctx.D(p,to)<=n)
   .sort((a,b)=>ctx.D(a,to)-ctx.D(b,to)||(a.tie??a.i)-(b.tie??b.i));
-const speed=u=>Math.max(.05,Math.min(5,u.as*u.speedFactor));
+const speed=OT.speed;
 // Release, attack clip, rate threshold in seconds, optional crit clip.
 // For empowered Morde use the CustomLaunchAttack1 threshold (0.52).
 const clips={
@@ -70,8 +71,10 @@ function flight(ctx,u,v,n,type,velocity,kind='spell',id=group(u)){
 }
 function stun(ctx,u,v,duration){
   if(ctx.unstoppable?.(v)||!allowed(ctx,u,v))return;
-  v.stun=Math.max(v.stun||0,ctx.t+Math.round(T*duration));
-  ctx.evt('stun',u,v,{value:duration});
+  const base=Math.round(T*duration),ticks=ctx.ccTicks?.(base)??base;
+  if(ticks<=0)return;
+  v.stun=Math.max(v.stun||0,ctx.t+ticks);
+  ctx.evt('stun',u,v,{value:ticks/T});
 }
 function init(u){
   if(!skills[u.en])return;

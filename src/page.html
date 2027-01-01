@@ -120,7 +120,7 @@ header #critSettings{margin-left:0}
 @media(max-width:640px){#arrangeBar{padding:5px 8px;flex-wrap:wrap}#arrangeBar span{flex:1 1 auto}#arrangeBar button{padding:3px 6px}}
 /*SHOP_CSS*/
 </style><style id="thumbRules"></style></head><body>
-<header><svg viewBox="0 0 32 32" fill="none" stroke-width="3"><path d="M3 23V9L16 2L29 9L16 16" stroke="#ff927c"/><path d="M29 9V23L16 30L3 23L16 16" stroke="#56e3c2"/></svg><h1>戰鬥模擬器</h1><small>S19 / 19.2b · v15</small><select id="stage" aria-label="對戰階段" title="階段影響鬥士攻速"><option value="2">階段 1–2</option><option value="3">階段 3</option><option value="4" selected>階段 4</option><option value="5">階段 5</option><option value="6">階段 6+</option></select><button id="searchBtn">搜尋站位</button><button id="teamConfig">戰鬥設定</button><button id="import" title="也可直接按 Ctrl+V 貼上截圖或站位碼">匯入站位</button><button id="help">機制核對</button><button id="guideOpen">操作指南</button>
+<header><svg viewBox="0 0 32 32" fill="none" stroke-width="3"><path d="M3 23V9L16 2L29 9L16 16" stroke="#ff927c"/><path d="M29 9V23L16 30L3 23L16 16" stroke="#56e3c2"/></svg><h1>戰鬥模擬器</h1><small>S19 / 19.2b · v16</small><select id="stage" aria-label="對戰階段" title="階段影響鬥士攻速"><option value="2">階段 1–2</option><option value="3">階段 3</option><option value="4" selected>階段 4</option><option value="5">階段 5</option><option value="6">階段 6+</option></select><button id="searchBtn">搜尋站位</button><button id="teamConfig">戰鬥設定</button><button id="import" title="也可直接按 Ctrl+V 貼上截圖或站位碼">匯入站位</button><button id="help">機制核對</button><button id="guideOpen">操作指南</button>
 <select id="language" data-keep-language aria-label="Language / 語言" title="Language / 語言">
 <option value="auto">自動</option><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
 <dialog id="guide" aria-labelledby="guideHeading">
@@ -139,6 +139,7 @@ header #critSettings{margin-left:0}
 </dialog>
 <dialog id="ledger" aria-labelledby="roundHeading">
 <div class="row split"><h2 id="roundHeading">戰鬥統計</h2><button id="roundClose">關閉</button></div>
+<p id="doubleLossNote" hidden>雙敗算和局。雙方按落敗規則受傷，連勝與連敗都歸零。本工具不扣玩家生命。</p>
 <p id="roundHint">點時間回看首次施法或陣亡。承傷包含護盾吸收，治療只計實際回復的生命。被動和強化普攻不一定算施法。</p>
 <div id="roundBody"></div>
 </dialog>
@@ -176,7 +177,16 @@ header #critSettings{margin-left:0}
 <div id="emptyHint" hidden><span>拖入對戰截圖，或按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 貼上</span><button id="emptyImport">匯入站位 ↗</button></div>
 <div id="record"><div class="row"><b id="tdCount">True Damage · 0</b><div class="sides" role="group" aria-label="True Damage 唱片面"><button id="sideA" aria-pressed="true">A 面</button><button id="sideB" aria-pressed="false">B 面</button></div></div><span id="sideHint"></span><button id="compare">比較兩面 ↗</button><button id="settlement" hidden>戰鬥統計</button></div>
 <div id="odds" hidden></div>
-<div class="score"><div class="a"><strong id="up">0</strong><span>上方存活</span></div><div id="status">加入雙方棋子</div><div class="b"><span>下方存活</span><strong id="down">0</strong></div></div>
+<div class="score" id="scoreBar">
+  <div class="a"><strong id="up">0</strong><span>上方存活</span></div>
+  <div id="status">加入雙方棋子</div>
+  <div id="otValues" hidden title="加時倍率依序為傷害與攻速、治療與護盾、控制時間。約 38 秒起免控，時間為估計值。">
+    <span>傷害／攻速 <b id="otPower"></b></span>
+    <span>治療／護盾 <b id="otRecovery"></b></span>
+    <span id="otControl"></span>
+  </div>
+  <div class="b"><span>下方存活</span><strong id="down">0</strong></div>
+</div>
 <div id="health"><span class="a"><i></i></span><span class="b"><i></i></span></div>
 <div class="arena"><canvas id="map" aria-label="七欄八列雙方棋盤，開場時拖曳棋子移動或交換雙方位置，點棋子查看路線和狀態"></canvas></div>
 <div id="reserveZone"><span id="offBoardHint">拖出棋盤或按右鍵可移除，Ctrl+Z 復原</span>
@@ -223,6 +233,12 @@ header #critSettings{margin-left:0}
 <p data-keep-language><a href="https://developer.riotgames.com/docs/tft" target="_blank" rel="noopener noreferrer">TFT developer policy</a> · <a href="https://developer.riotgames.com/policies/general" target="_blank" rel="noopener noreferrer">General policies</a> · <a href="https://www.riotgames.com/en/legal" target="_blank" rel="noopener noreferrer">Legal Jibber Jabber</a></p>
 </details></footer>
 <dialog id="about"><div class="row split"><h2>機制核對 · 19.2b</h2><button id="close">關閉</button></div>
+<h3>加時與雙敗</h3>
+<p>第 30 秒進入加時第 1 層，之後每秒加 1 層，最多 15 層。依 19.2 測試資料，傷害與攻速每層約乘 1.1，最後一層約為原來的 4.17 倍。</p>
+<p>治療量、護盾量與控制時間每層減少 10 個百分點，最低為原來的 30%。模型估計第 38 秒起免疫控制。</p>
+<p>加時時一般移速增加 700，技能衝刺時間不變。固定攻速、攻速上限及特殊移速規則仍適用。棋子明細顯示當前攻速。</p>
+<p>第 45 秒雙方仍有棋子存活時，判為超時雙敗。雙方最後的棋子同時陣亡時，判為同歸於盡。</p>
+<p>雙敗算和局。雙方按落敗規則受傷，連勝與連敗都歸零。本工具不扣玩家生命。</p>
 <h3>換人、裝備與技能</h3>
 <p>點角色後再點格子或直接拖入，依落點加入該半場。若格子已有人，原角色移到鄰近空格。將裝備拖到棋子上即可穿戴。從已穿戴的裝備拖到其他棋子可移交，滿裝時可選要交換的欄位。點裝備旁的 × 可單件卸下，或按「全部卸下」。右鍵或把棋子拖出棋盤可直接移除，Ctrl+Z 可復原。陣容編輯不限制費用和人口。點棋子後按「編輯棋子」，或雙擊開場棋子。一次可編輯多格，按「套用並回到開場」才會更新。調整前後皆逐幀計算普攻、施法、裝備與生效羈絆。換人沿用星級、位置和可用裝備。重複角色只計一次羈絆，K/DA 取同名最高星。心鋼達 3 人可指定一位升級，預設卡桑帝。</p>
 <p>「技能裝備」可點擊技能紀錄跳到出手或命中，查看範圍、受擊者和實際傷害。姬亞娜有原地與位移兩種施放時間，僅在能多命中敵人時衝刺，出手時鎖定射線上的敵人，延伸至主目標後兩格。落點規則及命中採樣時間為模型估計。</p>

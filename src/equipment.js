@@ -335,7 +335,9 @@
       g.decays=0;
       if(g.sterakShield)ctx.guard(u,g.sterakShield,4,'sterak');
       if(g.sterakRadiant)ctx.guard(u,g.sterakRadiant,6,'sterakRadiant');
-      g.sterakScale=u.incomingShieldFactor??1;
+      // Decay the shield as granted. Later overtime stacks only reduce
+      // new shields and do not accelerate the loss of an earlier shield.
+      g.sterakScale=(u.incomingShieldFactor??1)*(ctx.ot?.recovery??1)*(.5**(g.forbidden||0));
       ctx.evt('gear',u,u,{why:'史特拉克手套 · 衰減護盾'});
     }
     if(g.blood&&!g.bloodUsed&&u.hp<=.5*u.max){

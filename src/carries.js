@@ -2,6 +2,7 @@
 // selected star row. Delays and spell speeds below use the build chronos.
 (function(root){
 'use strict';
+const OT=typeof module==='object'?require('./overtime'):root.Overtime;
 const T=30, up=s=>Math.max(0,Math.ceil(s*T-.06));
 const Aim=typeof module==='object'?require('./aim.js'):root.Aim;
 const skills=Object.freeze({
@@ -27,7 +28,7 @@ const skills=Object.freeze({
   TwistedFate:'下五次攻擊加速並擲牌，命中主目標與最多兩個附近敵人，次要牌套用 30% 命中特效。'
 });
 const val=(u,k)=>u.ability[k][u.star-1];
-const speed=u=>Math.max(.05,Math.min(5,u.as*u.speedFactor));
+const speed=OT.speed;
 const cap=(ctx,u)=>ctx.maxMana?.(u)??u.maxMana;
 const living=p=>p&&p.hp>0;
 const enemy=(ctx,u,p)=>living(p)&&p.team!==u.team&&!(p.gearHiddenUntil>ctx.t);
@@ -162,7 +163,9 @@ function shoot(ctx,u,v){
 }
 function slow(ctx,u,p){
   if(p.gear?.mittens||ctx.unstoppable?.(p))return;
-  const until=ctx.t+up(val(u,'SlowDuration'));
+  const base=up(val(u,'SlowDuration')),ticks=ctx.ccTicks?.(base)??base;
+  if(ticks<=0)return;
+  const until=ctx.t+ticks;
   if(!p.slowed){p.slowed=true;p.speedFactor-=val(u,'SlowLevel')/100}
   p.slowUntil=Math.max(p.slowUntil||0,until);
   later(ctx,u,until-ctx.t,now=>{
@@ -295,9 +298,10 @@ function lastBreath(ctx,u,v,ranged){
       now.evt?.('trait',u,v,{why:'犽宿 · 目標免疫擊飛',phase:'no-knockup'});
       return;
     }
-    const duration=val(u,'UltKnockupDuration');
-    v.stun=Math.max(v.stun||0,now.t+up(duration));
-    now.evt('stun',u,v,{value:duration});
+    const base=up(val(u,'UltKnockupDuration')),ticks=now.ccTicks?.(base)??base;
+    if(ticks<=0)return;
+    v.stun=Math.max(v.stun||0,now.t+ticks);
+    now.evt('stun',u,v,{value:ticks/T});
   });
   for(const dt of [.1888,.5278])later(ctx,u,up(dt),now=>{
     if(valid(now))hit(now,u,v,.5*val(u,'UltDamageAD')*u.adFactor,'physical');
@@ -448,7 +452,7 @@ function cast(ctx,u,v){
         later(ctx,u,up(.391),now=>{
           now.reward?.(u,'xp',val(u,'MeepXP'),'巴德 · 米普出售可得經驗值');
           // The horn breaks after its first cast in overtime.
-          if(now.t>=T*30){s.horn=false;u.maxMana-=130}
+          if(now.t>=OT.start){s.horn=false;u.maxMana-=130}
         });
         break;
       }

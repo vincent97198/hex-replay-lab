@@ -3,6 +3,7 @@
 // Target ties, line widths and missing animation times are estimates.
 (function(root){
   'use strict';
+  const OT=typeof module==='object'?require('./overtime'):root.Overtime;
   const H=typeof module==='object'?require('./hex'):root.Hex;
   const T=30,up=s=>Math.ceil(T*s-.06),cell=p=>({c:p.c,r:p.r});
   const grid=Array.from({length:56},(_,i)=>({r:Math.floor(i/7),c:i%7}));
@@ -199,8 +200,10 @@
     later(c,u,6,now=>{
       const targets=near(now,u,u,reach);
       if(!u.clone)for(const p of targets)if(!now.unstoppable?.(p)){
-        const duration=V(u,'KnockupDuration');
-        p.stun=Math.max(p.stun||0,now.t+up(duration));now.evt('stun',u,p,{value:duration});
+        const base=up(V(u,'KnockupDuration')),ticks=now.ccTicks?.(base)??base;
+        if(ticks<=0)continue;
+        p.stun=Math.max(p.stun||0,now.t+ticks);
+        now.evt('stun',u,p,{value:ticks/T});
       }
       for(let i=0;i<n;i++)later(now,u,1+Math.floor(i*18/n),end=>{
         const p=targets.length&&targets[i%targets.length];
@@ -288,7 +291,7 @@
     if(!s||!live(u)||u.stun>c.t||u.stepUntil>c.t||s.busyUntil>c.t||
        !enemy(c,u,v)||v.untargetable||c.D(u,v)>u.range)return;
     if(c.t>=s.ready&&u.mana>=cost(c,u)){cast(c,u,v);return}
-    const speed=Math.max(.05,Math.min(5,u.as*u.speedFactor));
+    const speed=OT.speed(u);
     if(s.next===null)s.next=Math.max(1,Math.round((u.release||9)*Math.min(1,u.as/speed)));
     if(s.elapsed++<Math.round(s.next))return;
     s.next+=T/speed;

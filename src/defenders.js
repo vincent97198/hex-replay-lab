@@ -2,6 +2,7 @@
 // pinned 6179554 export. Durations below use the board's 30 ticks per second.
 (function(root){
 'use strict';
+const OT=typeof module==='object'?require('./overtime'):root.Overtime;
 const H=typeof module==='object'?require('./hex'):root.Hex;
 const skills=Object.freeze({
   Elise:'首次施法變身並提高最大生命，之後改為治療。朝輸出最高的敵人射網，暈眩並傷害第一名命中者。',
@@ -33,8 +34,10 @@ function damage(ctx,u,p,n,dtype='magic',launch=null){
 }
 function stun(ctx,u,p,duration){
   if(!enemy(ctx,u,p)||ctx.unstoppable?.(p))return;
-  p.stun=Math.max(p.stun||0,ctx.t+up(duration));
-  ctx.evt('stun',u,p,{value:duration});
+  const base=up(duration),ticks=ctx.ccTicks?.(base)??base;
+  if(ticks<=0)return;
+  p.stun=Math.max(p.stun||0,ctx.t+ticks);
+  ctx.evt('stun',u,p,{value:ticks/T});
 }
 // Straight ray through the selected target. Projectile half-width is an
 // estimate in hexes. Select collisions on launch, never on a future target.
@@ -178,7 +181,10 @@ function yorick(ctx,u){
   delay(ctx,u,end,now=>{
     for(const p of foes(now,u,val(u,'HexRange'))){
       damage(now,u,p,val(u,'DamageAmount')*u.ap);
-      if(!now.unstoppable?.(p))p.slowUntil=Math.max(p.slowUntil||0,now.t+up(val(u,'DebuffDuration')));
+      if(!p.gear?.mittens&&!now.unstoppable?.(p)){
+        const base=up(val(u,'DebuffDuration')),ticks=now.ccTicks?.(base)??base;
+        if(ticks>0)p.slowUntil=Math.max(p.slowUntil||0,now.t+ticks);
+      }
     }
   });
 }
@@ -281,7 +287,7 @@ function act(ctx,u,v){
   if(!s||!live(u)||s.busyUntil>ctx.t||u.stun>ctx.t||u.stepUntil>ctx.t||
     !enemy(ctx,u,v)||v.untargetable||ctx.D(u,v)>u.range)return;
   if(u.maxMana&&s.ready<=ctx.t&&u.mana>=cost(ctx,u)){cast(ctx,u,v);return}
-  const speed=Math.max(.05,Math.min(5,u.as*u.speedFactor));
+  const speed=OT.speed(u);
   if(s.next===null)s.next=Math.max(1,Math.round(u.release/Math.max(1,speed/u.as)));
   if(s.activeTime++<Math.round(s.next))return;
   s.next+=T/speed;

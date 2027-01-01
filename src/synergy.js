@@ -301,7 +301,11 @@ function state(ctx,gear){
     const source=lead[foe];
     if(!source||source.synergies.KDA<13||u.gearHiddenUntil>t)continue;
     if((t===1||t===240)&&!ctx.unstoppable?.(u)){
-      u.stun=Math.max(u.stun||0,t+24);ctx.evt('stun',source,u,{value:.8});
+      const ticks=ctx.ccTicks?.(24)??24;
+      if(ticks>0){
+        u.stun=Math.max(u.stun||0,t+ticks);
+        ctx.evt('stun',source,u,{value:ticks/30});
+      }
     }
     if(source.synergies.KDA>=15&&t>0&&t<=480&&t%30===0)
       ctx.hit(source,u,.01*u.max,'magic','trait');

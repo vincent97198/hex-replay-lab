@@ -12,8 +12,9 @@ function applyTeams(next){
     if(!battle||!ready||position<limit)return;
     const first=new Map();
     for(const e of battle.events)if(e.type==='cast'&&!first.has(e.a))first.set(e.a,e.t);
-    const result=battle.winner===null?'時間到':battle.winner<0?'同歸於盡':names[battle.winner]+'獲勝';
-    $('roundHeading').textContent='戰鬥統計 · '+result+' · '+sec(limit);
+    const state=globalThis.Overtime?.at(limit);
+    $('roundHeading').textContent='戰鬥統計 · '+battleResult(battle)+' · '+sec(limit)+(state?' · '+overtimeLabel(state):'');
+    $('doubleLossNote').hidden=battle.winner!==-1;
     $('roundBody').innerHTML=[0,1].map(k=>{
       const team=battle.units.filter(u=>u.team===k).sort((a,b)=>b.dealt-a.dealt||a.i-b.i);
       const peak=team[0]?.dealt||1;

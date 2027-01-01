@@ -4,6 +4,7 @@
 const Smeech=typeof module==='object'?require('./smeech.js'):root.Smeech;
 const scheduleQ=typeof module==='object'?require('./qiyana.js'):root.QiyanaSchedule;
 const Aim=typeof module==='object'?require('./aim.js'):root.Aim;
+const OT=typeof module==='object'?require('./overtime.js'):root.Overtime;
 const FixedTeam=typeof module==='object'?require('./team.js'):root.Team;
 const FixedGear=typeof module==='object'?require('./gear.js'):root.Gear;
 const Synergy=typeof module==='object'?require('./synergy.js'):root.Synergy;
@@ -89,11 +90,14 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
   // The interactive board always uses the same live rules, including for
   // the unchanged screenshot. Historical calibration scripts keep their traces.
   const live=!!start[0].live,Team=live?Synergy:FixedTeam,Gear=live?Equipment:FixedGear;
-  const units=makeUnits(start,traces,stage,live), queue=[], events=[],frames=[], limit=Math.min(60,traces.seconds)*T;
+  const units=makeUnits(start,traces,stage,live),queue=[],events=[],frames=[];
+  // Historical non-interactive trace replays retain their original clock.
+  const limit=Math.min(live?OT.end:60*T,Math.floor(traces.seconds*T));
   const teams=live?Progress.prepare(units,inputTeams,side):[],session=[],pool=Object.values(profiles);
   const rewards=[{totals:{},log:[]},{totals:{},log:[]}];
   const active=live?Team.prepare(units,stage,teams):traces.active;
-  let t=0,winner=null,ctx;
+  let t=0,winner=null,ctx,ot=null;
+  const ccTicks=n=>OT.ccTicks(ot,n);
   const evt=(type,u,v,extra={})=>{
     if(live&&type==='stun')Artifacts.onStun(ctx,u,v);
     if(record)events.push({t,type,a:u.i,b:v?.i??-1,...extra});
@@ -161,7 +165,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
   const classic={time:0};
   const hp=(u,n)=>{
     if(u.hp<=0)return;
-    const amount=Math.max(0,Math.min(u.max-u.hp,Gear.heal(ctx,u,n*(u.incomingHealFactor??1))));
+    const amount=Math.max(0,Math.min(u.max-u.hp,Gear.heal(ctx,u,n*(u.incomingHealFactor??1)*(ot?.recovery??1))));
     u.hp+=amount;u.healed+=amount;
   };
   const maxMana=u=>live?Team.maxMana(u,t):u.maxMana*(u.kda?(t<240?.92:.92*.92):1);
@@ -204,7 +208,10 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
   }
   function move(u,cell,jump=true,dash=null){
     const pace=live&&u.en==='Nunu'?u.combat.stepTicks:live&&u.en==='Ahri'&&u.combat.flow?7:STEP;
-    const speed=live?(u.gear.relicMoveSpeed||0)+(u.emblemMoveSpeed||0)*(u.gear.indomitable?.2:1):0;
+    // Ordinary steps use the existing 300-unit reference. Nunu applies
+    // overtime inside the ball's own movement-speed cap. Dashes stay fixed.
+    const bonus=u.en==='Nunu'?0:ot?.move??0;
+    const speed=live?(u.gear.relicMoveSpeed||0)+((u.emblemMoveSpeed||0)+bonus)*(u.gear.indomitable?.2:1):0;
     const origin=tile(u),duration=dash?dash.duration:jump?6:speed?Math.ceil(pace*300/(300+speed)):pace;
     u.move={start:t,origin,duration,jump:jump&&!dash};u.stepUntil=t+duration;
     if(dash)u.move.dash=true;
@@ -220,7 +227,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
   }
   function guard(u,v,s=4,key='skill'){
     if(!live){u.shield=v;u.shieldEnd=t+s*T;return}
-    v*=u.incomingShieldFactor??1;
+    v*=(u.incomingShieldFactor??1)*(ot?.recovery??1);
     if(u.gear?.forbidden)v=Relics.shield(u,v);
     u.shieldReceived=(u.shieldReceived||0)+v;
     decay(u,key,Infinity);
@@ -237,7 +244,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
       if(n<=0)break;
     }
   }
-  const unstoppable=u=>live&&(u.en==='BaronNashor'||u.en==='Sona'||Gear.unstoppable(ctx,u));
+  const unstoppable=u=>live&&(ot?.immune||u.en==='BaronNashor'||u.en==='Sona'||Gear.unstoppable(ctx,u));
   function resist(v,type){
     const n=Team.resist(ctx,v,type==='magic'?v.mr:v.armor);
     return Gear.resist(ctx,null,v,n,type);
@@ -293,6 +300,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
       bgDefense:15,bankGold:0,reason:'召喚',next:t+12,expires:spec.lifetime?t+Math.round(T*spec.lifetime):Infinity});
     if(spec.clone)u.critChance=.25;
     Gear.init(u);
+    if(ot)OT.apply(u,ot);
     if(spec.clone){
       u.max=u.hp=spec.hp;
       u.ap=1+(u.ap-1)*u.apFactor;
@@ -309,7 +317,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
     if(t<u.stun||t<u.stepUntil||u.hp<=0||!v||v.hp<=0||v.untargetable||D(u,v)>u.range)return;
     if(u.actSummon)return u.actSummon(ctx,u,v);
     if(t<u.next)return;
-    u.next=t+Math.ceil(T/Math.max(.1,u.as*u.speedFactor));u.autos++;
+    u.next=t+Math.ceil(T/OT.speed(u,.1));u.autos++;
     if(!Team.summonAttack(ctx,u,v))ctx.hit(u,v,u.ad*u.adFactor,'physical','attack',0,1,u.autos);
     if(u.maxShots&&u.autos>=u.maxShots)u.expires=t+1;
   }
@@ -322,11 +330,13 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
       itemDamage:u.itemDamage,traitDamage:u.traitDamage,steps:u.steps,
       titan:u.gear.titan?u.gear.titanStacks:null,jaxHaste:u.combat?.jaxHaste??0,fox:u.combat?.fox??0,flow:!!u.combat?.flow,
       discs:u.discStacks?[...u.discStacks.values()].reduce((n,stack)=>n+stack.length,0):0,
-      attackSpeed:Math.max(.05,Math.min(5,u.as*u.speedFactor)),
+      attackSpeed:live?OT.speed(u):Math.max(.05,Math.min(5,u.as*u.speedFactor)),
       items:u.items||noItems,tempItems:u.tempItems||noItems,nashor:u.gear.nashor||0,
       critChance:u.critChance,canSpellCrit:!!u.canSpellCrit,
       target:u.target?.hp>0?u.target.i:-1,hidden:u.untargetable,stun:u.stun>t,stepsLeft:u.path,move:u.move,
-      kills:u.kills,casts:u.castCount,taken:u.taken,locked:u.contact,reason:u.reason,crits:u.crits,rolls:u.rolls.size}));
+      kills:u.kills,casts:u.castCount,taken:u.taken,locked:u.contact,
+      reason:u.reason==='卡桑帝嘲諷'&&!(u.taunt?.until>t&&u.taunt.from.hp>0)?'原目標仍在射程內':u.reason,
+      crits:u.crits,rolls:u.rolls.size}));
     frames.push(frame);
   }
   for(const u of units)if(live){
@@ -338,8 +348,12 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
   if(preview)return {units,active,opening:frames[0]};
   for(t=1;t<=limit;t++){
     const alive=units.filter(u=>u.hp>0), pending=[];
+    if(live&&t>=OT.start&&t%T===0){
+      ot=OT.at(t);
+      for(const u of alive)if(u.ot!==ot)OT.apply(u,ot);
+    }
     ctx={t,alive,units,teams,session,pool,reward,ascend,summon,collecting:true,pickAttack,launch,hp,guard,hit,evt,move,cast,D,maxMana,captivate,classic,side,queue,bg:[false,false],
-      seed,critSeed,uniform,stage,decay,unstoppable,resist,attack:live?attack:null,
+      seed,critSeed,uniform,stage,decay,unstoppable,ccTicks,ot,resist,attack:live?attack:null,
       ignite:(u,v,seconds)=>Equipment.ignite(ctx,u,v,seconds)};
     if(live&&t===1){
       for(const p of alive)if(p.bodyguard)ctx.bg[p.team]=true;
@@ -497,6 +511,9 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
           if(expanded)n=ExpansionTanks.reduce?.(ctx,v,n,type,kind)??n;
         }
       }
+      // Scale final damage once at impact, before links and True Damage
+      // split it. Deferred losses and copies of this packet keep that amount.
+      if(ot)n*=ot.mult;
       if(n>0){
         const link=live&&Team.redirect(ctx,v,n);
         if(link){
@@ -619,8 +636,11 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
       winner=sides.size?[...sides][0]:-1;break
     }
   }
+  const timeout=live&&winner===null&&limit===OT.end;
+  if(timeout)winner=-1;
+  const outcome=timeout?'timeout':winner===-1?'mutual':winner===null?'cutoff':'victory';
   if(live){Team.finish(ctx,winner);Progress.finish(ctx,winner)}
-  return {units,frames,events,winner,rewards,teams,ticks:Math.min(t,limit),tps:T,critSeed,seed,policy,side,stage,active};
+  return {units,frames,events,winner,outcome,rewards,teams,ticks:Math.min(t,limit),tps:T,critSeed,seed,policy,side,stage,active};
 }
 fight.uniform=uniform;fight.rollDamage=rollDamage;
 if(typeof module==='object'&&module.exports)module.exports=fight;

@@ -48,10 +48,10 @@ function skillText(e){
   if(e.type==='wave')return (e.gold?'金環 · ':'')+({Red:'紅環增傷',Green:'綠環治療',Blue:'藍環回魔'})[e.colour]+
     (e.dashed?' · 衝刺':' · 原地')+' · 掃過 '+e.targets.length+' 人，'+names(e.targets);
   if(e.type==='shield')return '護盾 +'+fmt(e.value)+' · '+e.seconds+' 秒';
-  if(e.type==='taunt')return '嘲諷 '+e.targets.length+' 人 · '+e.seconds+' 秒，'+names(e.targets);
+  if(e.type==='taunt')return '嘲諷 '+e.targets.length+' 人 · '+Number(e.seconds.toFixed(2))+' 秒，'+names(e.targets);
   if(e.type==='slam')return '重擊 '+label(e.b);
   if(e.type==='charge')return (e.immune?'無法推動 ':e.value?'衝撞推開 ':'衝撞受阻 ')+label(e.b)+(e.value?'　'+coord(e.origin)+' → '+coord(e.to):'');
-  if(e.type==='stun')return '暈眩 '+label(e.b)+' · '+(e.value===38/30?'1.25':e.value)+' 秒';
+  if(e.type==='stun')return '暈眩 '+label(e.b)+' · '+(e.value===38/30?'1.25':Number(e.value.toFixed(2)))+' 秒';
   if(e.type==='cast')return '施放技能 → '+label(e.b);
   return e.why;
 }
@@ -80,7 +80,7 @@ function skillHistory(t){
       (row.hits?'<b>'+(row.crit?'✦ ':'')+fmt(row.total)+'</b>':'')+'</button>';
   }).join('');
 }
-function drawSkillEffects(recent,pos){
+function drawSkillEffects(recent,pos,damage){
   for(const e of recent){
     const age=position-e.t;
     if(age<0||age>19)continue;
@@ -130,7 +130,10 @@ function drawSkillEffects(recent,pos){
     }else if(e.type==='taunt'){
       for(const i of e.targets)stroke(x,y,...pos[i],'#ffb36c',3,[6,4]);
       text(x,y-48,'嘲諷 × '+e.targets.length,'#ffd18d',14);
-    }else if(e.type==='shield')text(x,y-48,'護盾 +'+fmt(e.value),'#bfe9ff',15);
+    }else if(e.type==='shield'){
+      const offset=damage?.has(e.a)?(y>86?-76:68):-48;
+      text(x,y+offset,'護盾 +'+fmt(e.value),'#bfe9ff',15);
+    }
     g.restore();
   }
 }

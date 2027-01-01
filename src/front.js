@@ -6,6 +6,7 @@
 // https://tft.tools/info/units/da_thresh19 and https://tft.tools/info/units/da_ekko19
 (function(root) {
   'use strict';
+  const OT=typeof module==='object'?require('./overtime'):root.Overtime;
   const T=30;
   // First attack windup (local Timing at base AS), action/mana lock.
   // K'Sante lock is composed from Charge, TargetArrived and Slam/Unlock.
@@ -67,6 +68,8 @@
   }
   function stun(ctx,u,v,ticks){
     if(ctx.unstoppable?.(v))return;
+    ticks=ctx.ccTicks?.(ticks)??ticks;
+    if(ticks<=0)return;
     v.stun=Math.max(v.stun||0,ctx.t+ticks);
     ctx.evt('stun',u,v,{value:ticks/T});
   }
@@ -168,12 +171,13 @@
     }
     ctx.evt('charge',u,v,{value:push?1:0,origin:from,to:{c:v.c,r:v.r},immune:!!immune});
     after(ctx,u,15,(now,source)=>{
-      const targets=[];
+      const targets=[],ticks=now.ccTicks?.(45)??45;
+      if(ticks<=0)return;
       for(const p of now.alive)if(selectable(now,source,p)&&now.D(source,p)===1&&!now.unstoppable?.(p)){
-        p.taunt={from:source,until:now.t+45};
+        p.taunt={from:source,until:now.t+ticks};
         targets.push(p.i);
       }
-      now.evt('taunt',source,v,{targets,seconds:1.5});
+      now.evt('taunt',source,v,{targets,seconds:ticks/T});
     });
     after(ctx,u,24,(now,source)=>{
       if(spellTarget(now,source,v)){
@@ -281,7 +285,7 @@
     // The first in-range update begins the windup at local time 0. The
     // upstream Champion._release samples AS at launch for the next shot;
     // round each exact release to a tick, rather than rounding each period.
-    const period=T/Math.min(5,u.as*(u.speedFactor??1)), elapsed=f.elapsed++;
+    const period=T/OT.speed(u,0), elapsed=f.elapsed++;
     if(f.release===null){
       // Only Gragas has a variable AS buff among these eight. Apply the
       // pinned build's .47 s launch and 1.2607 s clip, as in Timing._stretched.
