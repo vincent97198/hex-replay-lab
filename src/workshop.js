@@ -1,10 +1,9 @@
 // Edits are transactional. Discard a draft on Escape and apply a complete
 // loadout to playback, comparison, undo and placement search in one operation.
 (()=>{
-  const dialog=$('workshop'),pool=Object.values(Loadout.pool).sort((a,b)=>(a.shopCost??a.cost)-(b.shopCost??b.cost)||a.en.localeCompare(b.en));
+  const dialog=$('workshop'),pool=Object.values(Loadout.placeable).sort((a,b)=>(a.shopCost??a.cost)-(b.shopCost??b.cost)||a.en.localeCompare(b.en));
   const catalog=Equipment.catalog;
-  const colors={物攻:'#ffb085',魔法:'#bcabff',坦克:'#87caff',功能:'#75e4d2',徽章:'#ffda81',神器:'#fcb6e6',光明:'#ffe082',輔助:'#83f9e1',散件:'#bbcad9',棋手:'#e9c1ff'};
-  let draft,who=0,slot=0,filter='全部';
+  let draft,draftTeams,who=0,slot=0,filter='普通';
   const unit=()=>draft[who];
   const fitted=name=>{
     const items=[...unit().items];
@@ -18,15 +17,13 @@
   };
   function inventory(reset=false){
     const q=$('itemQuery').value.trim().toLowerCase(),u=unit(),stock=$('stock'),scroll=stock.scrollTop;
-    const all=Object.entries(catalog).filter(([name,o])=>(filter==='全部'||filter===o.category)&&
-      (globalThis.SiteLocale?.matches(name+o.desc+o.icon+o.key,q,[name])??(name+o.desc+o.icon+o.key).toLowerCase().includes(q)));
-    stock.innerHTML=all.map(([name,o])=>{
+    stock.innerHTML=ItemLibrary.render(filter,q,(name,o)=>{
       const error=Loadout.reason(u.en,fitted(name)),n=u.items.filter(i=>i===name).length;
       return '<button draggable="true" data-item="'+name+'" aria-label="'+name+'" title="'+(error||o.desc)+'" '+(error?'disabled':'')+
-        '> '+thumb(name)+name+(n?'<small>×'+n+'</small>':'')+'</button>';
-    }).join('')||'<p>沒有符合的裝備</p>';
+        '> '+thumb(name)+'<span>'+name+'</span>'+(n?'<small>×'+n+'</small>':'')+'</button>';
+    },thumb)||'<p>沒有符合的裝備</p>';
     stock.scrollTop=reset?0:scroll;
-    for(const b of $('shopFilter').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.filter===filter);
+    for(const b of $('shopFilter').querySelectorAll('button'))b.setAttribute('aria-pressed',!q&&b.dataset.filter===filter);
   }
   function slots(){
     const items=unit().items;
@@ -39,7 +36,7 @@
   }
   function paint(){
     const u=unit();
-    const {units:stats,active}=runBattle(draft,TRACES,{teams:teamSettings,seed:tieSeed,side,preview:true,record:false,stage:+$('stage').value});
+    const {units:stats,active}=runBattle(draft,TRACES,{teams:draftTeams,seed:tieSeed,side,preview:true,record:false,stage:+$('stage').value});
     const st=stats[who],count=draft.filter((r,i)=>!Loadout.same([r],[formation[i]])).length;
     $('shopSummary').textContent=pool.length+' 位角色 · '+Object.keys(catalog).length+' 件裝備'+(count?'　已修改 '+count+' 格':'');
     $('shopRoster').innerHTML=draft.map((r,i)=>(!i||draft[i-1].team!==r.team?
@@ -57,7 +54,7 @@
     $('biasPick').checked=!!st.heartsteelBias;
     $('heroSkill').textContent=(Loadout.cap(u.en)===2?'四費以上限二星。':'')+skill[u.id];
     const atk=st.adFactor+(st.en==='Jhin'?.8*Math.max(0,st.speedFactor-1):0);
-    const speed=st.gear.silvermere?.5:st.en==='Jhin'?(st.star===3?1.04:.84):Math.min(5,st.as*st.speedFactor);
+    const speed=st.dummy?0:st.gear.silvermere?.5:st.en==='Jhin'?(st.star===3?1.04:.84):Math.min(5,st.as*st.speedFactor);
     const list=[['開場生命',fmt(st.max)],['物攻',fmt(st.ad*atk)],['魔攻',fmt(st.ap*100)+'%'],
       ['攻速',speed.toFixed(2)],['暴擊率',fmt(st.critChance*100)+'%'],['物防 / 魔防',fmt(st.armor+def(st))+' / '+fmt(st.mr+def(st))]];
     function def(a){return active[a.team].Bodyguard?a.bgDefense:0}
@@ -73,16 +70,16 @@
   }
   function choose(i){
     who=i;slot=unit().items.length%3;
-    filter='全部';$('itemQuery').value='';
+    filter='普通';$('itemQuery').value='';
     paint();$('stock').scrollTop=0;
   }
   $('editUnit').onclick=()=>{
     if(!battle||grab||!formation[selected])return;
     if(playing)toggle();
-    draft=formation.slice();
-    $('chooseHero').innerHTML=pool.map(u=>'<option value="'+u.en+'">'+(u.shopCost??u.cost)+' 費　'+u.name+'</option>').join('');
-    $('shopFilter').innerHTML=['全部',...Object.keys(colors)].map(k=>'<button data-filter="'+k+'">'+k+'</button>').join('')+
-      '<input id="itemQuery" type="search" placeholder="找名稱或效果" aria-label="搜尋裝備">';
+    draft=formation.slice();draftTeams=teamSettings;
+    $('chooseHero').innerHTML=pool.map(u=>'<option value="'+u.en+'">'+(u.dummy?'':(u.shopCost??u.cost)+' 費　')+u.name+'</option>').join('');
+    $('shopFilter').innerHTML=ItemLibrary.buttons('filter')+
+      '<input id="itemQuery" type="search" placeholder="搜尋所有裝備" aria-label="搜尋裝備">';
     $('itemQuery').oninput=()=>inventory(true);
     choose(selected);dialog.showModal();
     $('shopRoster').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -114,12 +111,16 @@
       slot=items.length;change({items});
     }else{slot=+b.dataset.slot;slots()}
   };
-  $('shopFilter').onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;inventory(true)}};
+  $('shopFilter').onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;$('itemQuery').value='';inventory(true)}};
   $('stock').onmouseover=$('stock').onfocusin=e=>{
     const b=e.target.closest('button');if(b)explain(b.dataset.item);
   };
   $('stock').onclick=e=>{
     const b=e.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.tool){
+      globalThis.openTraitSettings(b.dataset.tool,unit().team,draft,draftTeams,next=>{draftTeams=next;paint()});
+      return;
+    }
     const name=b.dataset.item,items=fitted(name);
     slot=items.length<3?items.length:slot;
     change({items});explain(name);
@@ -128,6 +129,7 @@
   $('stock').ondragstart=e=>{
     const b=e.target.closest('button');
     if(!b||b.disabled){e.preventDefault();return}
+    if(!b.dataset.item){e.preventDefault();return}
     held=b.dataset.item;e.dataTransfer.setData('text/plain',held);e.dataTransfer.effectAllowed='copy';
   };
   $('stock').ondragend=()=>held=null;
@@ -145,7 +147,8 @@
   $('shopCancel').onclick=()=>dialog.close();
   $('shopSave').onclick=()=>{
     const same=Loadout.same(formation,draft);
-    if(!same)loadBoard(draft);
+    if(draftTeams!==teamSettings)applyTeams(draftTeams,draft);
+    else if(!same)loadBoard(draft);
     else seek(0);
     select(who);$('optimTeam').value=String(unit().team);
     dialog.close();

@@ -37,6 +37,7 @@
     const y=((e.clientY-b.top)*ch/b.height-oy)/scale;
     return {x,y,to:Arrange.pick(x,y)};
   };
+  const summonAt=to=>globalThis.BandControls?.at?.(to);
   const indexAt=to=>to?formation.findIndex(p=>p.r===to.r&&p.c===to.c):-1;
   function clear(){
     if(!grab)return;
@@ -81,13 +82,20 @@
       const item=h?.slot!=null&&formation[h.index].items[h.slot];
       const rank=editing&&globalThis.StarControl?.hit(h?.index,p);
       globalThis.StarControl?.hover(rank?h.index:-1);
-      can.title=item?item+' · 點選或拖到另一位棋子移裝':rank?StarControl.tip:'';
-      can.style.cursor=item||rank?'pointer':editing?(indexAt(p.to)>=0?'grab':'default'):'pointer';
+      const summon=editing&&summonAt(p.to);
+      can.title=item?item+' · 點選或拖到另一位棋子移裝':rank?StarControl.tip:summon?summon.name+' · 可拖曳':'';
+      can.style.cursor=item||rank?'pointer':editing?(summon||indexAt(p.to)>=0?'grab':'default'):'pointer';
       return;
     }
     if(e.pointerId!==grab.id)return;
     if(!grab.moving&&Math.hypot(e.clientX-grab.pageX,e.clientY-grab.pageY)<4)return;
     e.preventDefault();Object.assign(grab,p,{moving:true});
+    if(grab.summon){
+      const u=grab.summon,bad=!p.to||Math.floor(p.to.r/4)!==u.team;
+      can.style.cursor=bad?'not-allowed':'grabbing';
+      hint(bad?'請選擇己方半場的格子':u.name+' '+coord(u)+' → '+coord(p.to),bad);
+      render();return;
+    }
     const u=formation[grab.i],j=indexAt(p.to);
     $('reserveZone').classList.toggle('accepting',!p.to);
     can.style.cursor='grabbing';
@@ -119,11 +127,12 @@
       if(i>=0)select(i);
       return;
     }
-    const i=indexAt(p.to);if(i<0)return;
+    const summon=summonAt(p.to),i=summon?.i??indexAt(p.to);if(i<0)return;
     e.preventDefault();can.setPointerCapture(e.pointerId);
-    grab={...p,id:e.pointerId,i,moving:false,rank:globalThis.StarControl?.hit(i,p),
+    grab={...p,id:e.pointerId,i,summon,moving:false,rank:!summon&&globalThis.StarControl?.hit(i,p),
       pageX:e.clientX,pageY:e.clientY};
-    select(i);can.style.cursor='grabbing';
+    if(!summon)select(i);
+    can.style.cursor='grabbing';
   });
   can.addEventListener('dblclick',e=>{
     if(!battle||!editing||grab||globalThis.Placement?.ignoreDouble()||Transfer.ignoreDouble())return;
@@ -137,13 +146,19 @@
     if(Transfer.up(e))return;
     if(!grab||e.pointerId!==grab.id)return;
     dragMove(e);
-    const {moving,i,to,rank}=grab;
+    const {moving,i,to,rank,summon}=grab;
     const cycle=rank&&!moving&&editing&&StarControl.hit(i,locate(e));
     clear();
+    if(summon){
+      if(moving)BandControls.move(summon,to);else BandControls.pick(summon);
+      return;
+    }
     if(cycle){StarControl.cycle(i);return}
     const u=formation[i];
     if(!moving||!editing){hint(u.name+' · '+coord(u)+'　拖曳換位或跨半場換隊');return}
     if(!to){select(i);$('removeUnit').click();return}
+    const other=summonAt(to);
+    if(other&&other.team===u.team){BandControls.move(other,u);return}
     const rows=Arrange.move(formation,i,to);
     if(rows===formation)return;
     const j=indexAt(to),target=j<0?' → '+coord(to):' ↔ '+formation[j].name+' '+coord(to);

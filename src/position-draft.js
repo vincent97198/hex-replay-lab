@@ -11,7 +11,7 @@ function draft(rows){
       (raw.items!=null&&(!Array.isArray(raw.items)||raw.items.some(v=>typeof v!=='string')))||
       (raw.bias!==undefined&&typeof raw.bias!=='boolean'))
       throw Error('請確認站位資料格式');
-   const {c,r}=raw,team=+(r>=4),en=typeof raw.en==='string'&&Object.hasOwn(L.pool,raw.en)?raw.en:null;
+   const {c,r}=raw,team=+(r>=4),en=typeof raw.en==='string'&&Object.hasOwn(L.placeable,raw.en)?raw.en:null;
    const issues=[...new Set((raw.issues||[]).map(String))],items=[];
    if(!en&&!issues.length)issues.push('請指定角色');
    const max=en?L.cap(en):3;
@@ -37,7 +37,7 @@ function merge(before,rows,scope){
    if(set.has(r*7+c))throw Error('同一格有多枚棋子');
    set.add(r*7+c);
    if(p.bias!==undefined&&typeof p.bias!=='boolean')throw Error('請確認主推設定');
-   if(typeof p.en!=='string'||!Object.hasOwn(L.pool,p.en))throw Error('仍有未辨識角色，請點選修正或移除此格');
+   if(typeof p.en!=='string'||!Object.hasOwn(L.placeable,p.en))throw Error('仍有未辨識角色，請點選修正或移除此格');
    if(!Number.isInteger(p.star)||p.star<1||p.star>L.cap(p.en))throw Error('請確認星級');
    if(!Array.isArray(p.items)||p.items.some(name=>typeof name!=='string'||!Object.hasOwn(gear(),name)))throw Error('請確認裝備');
    return L.row(p);

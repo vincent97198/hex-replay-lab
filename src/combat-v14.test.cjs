@@ -110,14 +110,17 @@ test('Kayle stays at global range for exactly 135 frames at different attack spe
   a.equal(b.frames.findIndex((f,t)=>t>begin&&f[0].range!==20)-begin,135);
  }
 });
-test('the documented EDM example round-trips including manual spotlight and Seraphine form',()=>{
+test('the documented EDM example round-trips with a legacy spotlight and manual Seraphine form',()=>{
  const pc=require('./position-code'),fs=require('node:fs');
  const data=fs.readFileSync(require('node:path').join(__dirname,'../docs/combat-v14.md'),'utf8');
  const input=data.split('```text')[1].split('```')[0].trim();
  const pos=pc.parse(input),teams=[{},{seraphineForm:3,spotlight:{c:3,r:4}}];
  a.deepEqual(pc.parse(pc.encode(pos.rows,[],teams)).teams,teams);
  a.deepEqual(pc.parse('A1 阿離 2\nB2 貓咪 1\nC5 非愛 1').rows.map(x=>x.en),['Ahri','Yuumi','Vi']);
- const out=fight(pos.rows.map(L.row),{tps:30,seconds:25},{teams,seed:19,critSeed:1});
+ const original=fight(pos.rows.map(L.row),{tps:30,seconds:25},{teams,seed:19,critSeed:1});
+ a.ok(!original.units.some(u=>u.managerSpot));
+ const placed=pos.rows.map(u=>L.row(u.en==='Vi'?{...u,c:6,r:7}:u));
+ const out=fight(placed,{tps:30,seconds:25},{teams,seed:19,critSeed:1});
  a.equal(out.units.find(u=>u.managerSpot).en,'Vi');
  a.equal(out.units.find(u=>u.en==='SeraphineIndie').seraphineForm,3);
  a.equal(out.active[1].EDM,2);

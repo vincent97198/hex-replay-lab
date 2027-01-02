@@ -28,7 +28,8 @@ function replay() {
   }
   for (const [id,value] of Object.entries({rate:'1',stage:'4',policy:'en',depth:'quick',optimTeam:'1'})) get(id).value=value;
   const nav = Array.from({length:5}, element);
-  let nextId=0,changes=0,clipboard='';
+  let nextId=0,changes=0,clipboard='',estimate;
+  const runEstimate=()=>{const next=estimate;estimate=null;next?.()};
   // Run the page's Worker payload synchronously, with the current dynamic
   // board passed by structured clone just as it is in the browser.
   class Worker{
@@ -42,7 +43,8 @@ function replay() {
   const env = vm.createContext({
     window:new EventTarget(), Event, devicePixelRatio:1,
     navigator:{clipboard:{writeText:async text=>{clipboard=text}}},
-    setTimeout:noop,clearTimeout:noop,TextEncoder,TextDecoder,btoa,atob,
+    setTimeout(fn,ms){if(ms===300)estimate=fn;return fn},
+    clearTimeout(fn){if(fn===estimate)estimate=null},TextEncoder,TextDecoder,btoa,atob,
     structuredClone,Worker,Blob:class{constructor(pieces){this.src=pieces.join('')}},
     URL:{createObjectURL:b=>b.src,revokeObjectURL:noop},
     document:Object.assign(new EventTarget(), {
@@ -97,7 +99,7 @@ function replay() {
     pending.delete(id);
     fn(ms);
   }
-  return {get,frame,pending,read,changes:()=>changes,clipboard:()=>clipboard,point,tap,key,center,add,dragCard};
+  return {get,frame,pending,read,runEstimate,changes:()=>changes,clipboard:()=>clipboard,point,tap,key,center,add,dragCard};
 }
 
 test('play, pause, resume and replay survive an animation timestamp earlier than the click', () => {
@@ -289,18 +291,25 @@ test('automatic draws are confined to explicit starts, with identical seeds on p
   assert.notEqual(read('critSeed'),before);assert.equal(read('tieSeed'),19);
 });
 test('opening estimate survives seed-only playback and resets for team settings or a missing opponent',()=>{
-  const {get,add,center,read}=replay();
+  const {get,add,center,read,runEstimate}=replay();
   assert.equal(get('odds').hidden,true);
   add('Jinx',center(2,1));assert.equal(get('odds').hidden,true);
   add('Vi',center(3,5));
   assert.equal(get('odds').hidden,false);
   assert.equal(get('oddsProgress').textContent,'0/100');
-  get('oddsRefresh').click();
+  runEstimate();
   assert.equal(get('oddsProgress').textContent,'100/100');
   assert.match(get('oddsTop').textContent,/^\d+%$/);
   assert.match(get('oddsBottom').textContent,/^\d+%$/);
+  // The worker integration test covers the real engine. A deterministic
+  // sample here makes the UI's one-decimal percentages and sample size testable.
+  get('logic').textContent='const TRACES={};let n=0;self.runBattle=()=>({winner:++n<=503?0:1});';
+  get('oddsRefresh').click();
+  assert.equal(get('oddsProgress').textContent,'1,000/1,000');
+  assert.equal(get('oddsTop').textContent,'50.3%');
+  assert.equal(get('oddsBottom').textContent,'49.7%');
   get('rollRound').click();get('end').click();
-  assert.equal(get('oddsProgress').textContent,'100/100');
+  assert.equal(get('oddsProgress').textContent,'1,000/1,000');
   get('start').click();read('applyTeams([{level:7},{level:8}])');
   assert.equal(get('oddsProgress').textContent,'0/100');
   get('removeUnit').click();assert.equal(get('odds').hidden,true);
@@ -322,4 +331,42 @@ test('opening star badges cycle on release. Fast double clicks never open the wo
   add('Vi',center(6,7));tap(badge(6,7));assert.equal(read('formation[1].star'),2);
   tap(badge(6,7));assert.equal(read('formation[1].star'),1);
   get('play').click();tap(badge(3,2));assert.equal(star(),3);
+});
+
+test('preparation summons support drag, click, swaps, cancellation, undo and removal of their source',()=>{
+  const {read,point,center,key,tap,get,add}=replay();
+  const drag=(from,to,type='pointerup')=>{
+    point('pointerdown',from);point('pointermove',to);point(type,to);
+  };
+  read("importPosition(PositionCode.parse('A2 Olaf 1\\nB2 Varus 1\\nC2 Vayne 1').rows,[],[{idol:{c:3,r:3}},{}])");
+  const idol=()=>read('coord(teamSettings[0].idol)');
+  assert.equal(read('frames[0].length'),4);assert.equal(idol(),'D4');
+  drag(center(3,3),center(3,6));assert.equal(idol(),'D4');
+  drag(center(3,3),center(1,0),'pointercancel');assert.equal(idol(),'D4');
+  point('pointerdown',center(3,3));point('pointermove',center(1,0));key('Escape');
+  point('pointerup',center(1,0));assert.equal(idol(),'D4');
+  drag(center(3,3),center(1,0));assert.equal(idol(),'B1');
+  get('undoMove').click();assert.equal(idol(),'D4');
+  get('redoMove').click();assert.equal(idol(),'B1');
+  tap(center(1,0));assert.equal(read('BandControls.choosing()'),true);
+  tap(center(3,2));assert.equal(idol(),'D3');
+  drag(center(0,1),center(3,2));assert.equal(idol(),'A2');
+  assert.equal(read('coord(formation[0])'),'D3');
+  add('TrainingDummy',center(1,6));assert.equal(idol(),'A2');
+  assert.equal(read('frames[0].length'),5);
+  read('select(0)');get('removeUnit').click();
+  assert.equal(read('teamSettings[0].idol'),undefined);
+  assert.equal(read('Opening.list(battle).length'),0);
+  get('undoMove').click();assert.equal(idol(),'A2');
+});
+test('preparation clone and Voidspawn move without adding roster entries or reusing battle coordinates',()=>{
+  const {read,point,center}=replay();
+  read("importPosition(PositionCode.parse('A1 Rakan 2\\nB2 Dummy 1 虛空之門\\nG8 Jhin 1').rows,[],[{cloneCells:[{c:0,r:1},{c:2,r:1}],voidCells:[{c:5,r:3}]},{}])");
+  const drag=(a,b)=>{point('pointerdown',a);point('pointermove',b);point('pointerup',b)};
+  drag(center(0,1),center(5,3));drag(center(0,1),center(0,3));
+  assert.equal(read('formation.length'),3);
+  assert.equal(read('coord(teamSettings[0].cloneCells[0])'),'F4');
+  assert.equal(read('coord(teamSettings[0].voidCells[0])'),'A4');
+  assert.equal(read('coord(teamSettings[0].cloneCells[1])'),'C2');
+  assert.match(read('PositionCode.encode(formation,[],teamSettings)'),/@0:cloneCells=F4\+C2:voidCells=A4/);
 });

@@ -95,7 +95,7 @@
   function blocked(){
     return !battle||!editing||playing||position!==0||grab||dropPreview||pointers.size||
       root.Transfer?.active?.()||root.Placement?.active?.()||root.Placement?.dragging?.()||root.BandControls?.choosing?.()||
-      document.querySelector('dialog[open]');
+      document.querySelector('dialog[open]:not(#touchPlace)');
   }
   function change(i,star){
     const row=formation?.[i];

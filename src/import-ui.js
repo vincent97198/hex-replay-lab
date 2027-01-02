@@ -47,7 +47,9 @@
  function preview(result){
    rows=PositionDraft.draft(result.rows);warnings=(result.warnings||[]).slice();
    settings=result.teams||null;
-   if(settings)warnings.push('站位碼包含聚光格或瑟菈紛設定。');
+   if(settings?.some(s=>s.idol||s.cloneCells||s.voidCells))warnings.push('已讀取召喚物站位。');
+   if(settings?.some(s=>s.spotlight))warnings.push('經紀人聚光格固定在己方右下角。');
+   if(settings?.some(s=>s.seraphineForm||s.rising!=null))warnings.push('已讀取瑟菈紛設定。');
    if(result.bench?.length)warnings.push('僅載入場上角色，已略過舊版備戰區。');
    const sides=new Set(rows.map(r=>r.team));
    scope.value=sides.size===1?String(rows[0].team):'both';
@@ -94,7 +96,7 @@
    $('posMiniHint').textContent=image?'對照原截圖，點格子即可補上或修正角色。':'點空格補上角色，點頭像修正星級或裝備。';
    mini.classList.toggle('hasImage',!!image);
    for(let i=0;i<56;i++){
-     const p=point(i),u=byCell.get(i),name=u?.en?Loadout.pool[u.en].name:u?'待確認':'空格';
+     const p=point(i),u=byCell.get(i),name=u?.en?Loadout.placeable[u.en].name:u?'待確認':'空格';
      const active=PositionDraft.covers(scope.value,p);
      const y=[134,218,302,385,501,585,669,753][p.r],x=90.25+96.8*(p.c+(p.r%2)*.5);
      const style='left:'+x/7.98+'%;top:'+y/9.2+'%';
@@ -111,7 +113,7 @@
      const group=rows.filter(u=>u.team===k).sort((a,b)=>Number(!!b.issues.length)-Number(!!a.issues.length)||cellNo(a)-cellNo(b));
      return '<h3 class="'+(k?'b':'a')+'">'+(k?'下方':'上方')+' · '+group.length+' 人</h3>'+
        group.map(u=>'<button class="pos-line'+(u.issues.length?' warn':'')+'" data-cell="'+cellNo(u)+'"><small>'+location(u)+'</small>'+
-        (u.en?thumb(u.en)+esc(Loadout.pool[u.en].name):'未辨識')+'<b>'+(u.issues.length?'待核對':'★'.repeat(u.star))+'</b>'+
+        (u.en?thumb(u.en)+esc(Loadout.placeable[u.en].name):'未辨識')+'<b>'+(u.issues.length?'待核對':'★'.repeat(u.star))+'</b>'+
         '<span>'+u.items.map(n=>'<i title="'+esc(n)+'">'+thumb(n)+'</i>').join('')+'</span> ›</button>').join('');
    }).join('');
    const status=unknown?'有 '+unknown+' 格未辨識，請指定角色或移除此格。':flagged?'有 '+flagged+' 格請核對星級或裝備。':
@@ -131,11 +133,11 @@
    $('posIssues').textContent=u?.issues.join('、')||'';$('posError').textContent='';
    show('posRemove',!!u);
    if(!hero.options.length){
-     hero.innerHTML=opt('','選擇角色')+Object.values(Loadout.pool).sort((a,b)=>(a.shopCost??a.cost)-(b.shopCost??b.cost)||a.name.localeCompare(b.name,'zh-Hant'))
-       .map(u=>opt(u.en,(u.shopCost??u.cost)+' 費 · '+u.name)).join('');
-     const all=Object.entries(Equipment.catalog);
-     const options=opt('','空欄')+[...new Set(all.map(([,s])=>s.category))].map(cat=>
-       '<optgroup label="'+cat+'">'+all.filter(([,s])=>s.category===cat).map(([name])=>opt(name,name)).join('')+'</optgroup>').join('');
+     hero.innerHTML=opt('','選擇角色')+Object.values(Loadout.placeable).sort((a,b)=>(a.shopCost??a.cost)-(b.shopCost??b.cost)||a.name.localeCompare(b.name,'zh-Hant'))
+       .map(u=>opt(u.en,u.dummy?u.name:(u.shopCost??u.cost)+' 費 · '+u.name)).join('');
+     const options=opt('','空欄')+ItemLibrary.sections.map(({title,items,tab})=>
+       '<optgroup label="'+esc(tab==='普通'||tab===title?title:tab+' · '+title)+'">'+
+         items.map(name=>opt(name,name)).join('')+'</optgroup>').join('');
      $('posGear').innerHTML=fieldNames.map((id,i)=>'<label>裝備 '+(i+1)+'<select id="'+id+'">'+options+'</select></label>').join('');
    }
    hero.value=u?.en||'';star.value=String(u?.star||1);updateStar();
@@ -165,9 +167,13 @@
    try{
      const result=PositionDraft.merge(formation,rows,scope.value);
      const next=teamSettings.map((old,k)=>{
-       const patch=settings?.[k];
-       if(!patch||!PositionDraft.covers(scope.value,{team:k}))return old;
-       const cfg={...old,...patch};
+       if(!PositionDraft.covers(scope.value,{team:k}))return old;
+       const patch=settings?.[k]||{};
+       const cfg={...old};
+       for(const key of ['idol','cloneCells','voidCells','spotlight'])delete cfg[key];
+       Object.assign(cfg,patch);
+       for(const p of Opening.cells(cfg))if(result.some(u=>u.r===p.r&&u.c===p.c))
+         throw Error('召喚物與棋子重疊');
        if(patch.rising!=null&&!patch.seraphineForm)delete cfg.seraphineForm;
        return cfg;
      });

@@ -6,8 +6,7 @@ const Search=typeof module==='object'?require('./search'):root.Search;
 const simulate=typeof module==='object'?require('./fight'):root.runBattle;
 const square=u=>String.fromCharCode(65+u.c)+(u.r+1);
 function batch(roster,traces,settings,tasks,report){
-  // Workers receive the original roster. Resolve an unset spotlight here,
-  // before Search.batch moves any champion, so all shards use the same hex.
+  // All worker shards evaluate the same fixed Manager corner.
   const {team,stage,policy,side,teams}=Search.pinned(roster,settings);
   return Search.batch(roster,team,tasks,(rows,seed)=>
     simulate(rows,traces,{stage,policy,side,teams,critSeed:seed,seed,record:false}),report);

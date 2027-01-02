@@ -124,19 +124,30 @@ header #critSettings{margin-left:0}
 .thumb[data-pic^="trait_"]>img{object-fit:contain}
 .thumb:has(>img){background-image:none!important}
 </style><style id="thumbRules"></style></head><body>
-<header><svg viewBox="0 0 32 32" fill="none" stroke-width="3"><path d="M3 23V9L16 2L29 9L16 16" stroke="#ff927c"/><path d="M29 9V23L16 30L3 23L16 16" stroke="#56e3c2"/></svg><h1>戰鬥模擬器</h1><small>S19 / 19.2b · v17</small><select id="stage" aria-label="對戰階段" title="階段影響鬥士攻速"><option value="2">階段 1–2</option><option value="3">階段 3</option><option value="4" selected>階段 4</option><option value="5">階段 5</option><option value="6">階段 6+</option></select><button id="searchBtn">搜尋站位</button><button id="teamConfig">戰鬥設定</button><button id="import" title="也可直接按 Ctrl+V 貼上截圖或站位碼">匯入站位</button><button id="help">機制核對</button><button id="guideOpen">操作指南</button>
+<header><svg viewBox="0 0 32 32" fill="none" stroke-width="3"><path d="M3 23V9L16 2L29 9L16 16" stroke="#ff927c"/><path d="M29 9V23L16 30L3 23L16 16" stroke="#56e3c2"/></svg><h1>戰鬥模擬器</h1><small>S19 / 19.2b · v18</small><select id="stage" aria-label="對戰階段" title="階段影響鬥士攻速"><option value="2">階段 1–2</option><option value="3">階段 3</option><option value="4" selected>階段 4</option><option value="5">階段 5</option><option value="6">階段 6+</option></select><button id="searchBtn">搜尋站位</button><button id="teamConfig">戰鬥設定</button><button id="import" title="也可直接按 Ctrl+V 貼上截圖或站位碼">匯入站位</button><button id="help">機制核對</button><button id="guideOpen">操作指南</button>
 <select id="language" data-keep-language aria-label="Language / 語言" title="Language / 語言">
 <option value="auto">自動</option><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
+<dialog id="touchPlace" aria-label="棋盤與角色庫">
+  <div id="touchTop">
+    <button type="button" id="touchUndo" aria-label="復原上一步"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg></button>
+    <div id="touchStatus" role="status"><span id="touchIcon"></span><div><strong id="touchName"></strong><span id="touchHelp"></span></div></div>
+    <button type="button" id="touchCancel" aria-label="取消放置" hidden>×</button>
+    <button type="button" id="touchDone" autofocus>完成</button>
+  </div>
+  <div id="touchDock"></div>
+</dialog>
 <dialog id="guide" aria-labelledby="guideHeading">
 <div class="row split"><h2 id="guideHeading">從組隊到開戰</h2><button id="guideClose">關閉</button></div>
 <ol>
 <li><b>從空棋盤開始</b><p>按 Ctrl+V 貼上 MetaTFT 對戰截圖或站位碼，也可以直接把圖片拖進來。預覽可修正角色、星級與裝備，確認後才會上場。「複製站位」可保存雙方的棋子、星級和裝備。</p></li>
+<li><b>手機放置</b><p>按「放置角色」同時開啟棋盤和角色庫。滑動清單找角色，點頭像再點棋格。可連續加入多名角色，按「完成」回到主畫面。</p></li>
 <li><b>放置角色</b><p>從角色庫拖到任一格，或點角色後再點格子。所在半場決定隊伍。落點已有棋子時，舊棋子移到附近的空格。</p></li>
 <li><b>調站位、星級和裝備</b><p>拖曳棋子移動或互換，跨過中線就會換隊。雙擊編輯星級與三個裝備欄。從裝備庫拖給棋子，點 × 卸下。要移裝可直接拖棋盤上的裝備，或先點道具再點接收者。點對方裝備能指定交換，Esc 取消。</p></li>
-<li><b>聚光格與變身</b><p>湊齊兩名經紀人後，點「指定聚光格」再點己方格子。選取瑟菈紛可切換型態，預設依隊伍累計三星數決定。</p></li>
+<li><b>召喚物與假人</b><p>湊齊 3 搖滾樂後，開戰前就能拖曳地獄神像。銳空分身與虛空蟲也能在己方半場換位。訓練假人在角色庫第一格。</p></li>
+<li><b>聚光格與變身</b><p>兩名經紀人啟用固定聚光格，上方 A1、下方 G8。空格不加成。瑟菈紛可手選型態，預設依累計三星數變身。</p></li>
 <li><b>英雄與裝備</b><p>點棋子頭上的星星循環切換，或直接用滾輪升降星。下方的隊伍按鈕只把一星升為二星。角色庫可預選新增星級。拖出棋盤可移除角色或單件裝備。</p></li>
 <li><b>移除和復原</b><p>把棋子拖出棋盤、按右鍵或點「移除」即可直接刪除。按 Ctrl+Z 復原。按 Esc 可取消放置。</p></li>
-<li><b>核對羈絆，試打</b><p>展開羈絆查看成員、門檻及未模擬項目。雙方都有人時自動抽樣 100 場估算勝率。按「開戰」播放。按「搜尋站位」後仍需手動開始搜尋。</p></li>
+<li><b>核對羈絆，試打</b><p>雙方都有棋子後自動模擬 100 場。按「模擬 1,000 場」可重新抽樣，計算中可隨時停止。按「開戰」播放單場。站位搜尋需手動啟動。</p></li>
 </ol>
 <div class="keys"><kbd>Ctrl Z</kbd> 復原　<kbd>Ctrl Y</kbd> 重做　<kbd>空白鍵</kbd> 播放／暫停　<kbd>← →</kbd> 逐幀</div>
 <p class="notice">「戰鬥設定」可以分隊調整開場條件。到結局後開啟「戰鬥統計」，點時間可回看第一次施法或陣亡。重新整理會清除本次修改。遊戲內判定與本機模型可能不同，詳見「機制核對」。</p>
@@ -191,6 +202,10 @@ header #critSettings{margin-left:0}
   </div>
   <div class="b"><span>下方存活</span><strong id="down">0</strong></div>
 </div>
+<div id="touchLaunch">
+  <button type="button" id="touchAdd" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>放置角色</button>
+  <button type="button" id="touchEquip" aria-haspopup="dialog">穿戴裝備</button>
+</div>
 <div id="health"><span class="a"><i></i></span><span class="b"><i></i></span></div>
 <div class="arena"><canvas id="map" aria-label="七欄八列雙方棋盤，開場時拖曳棋子移動或交換雙方位置，點棋子查看路線和狀態"></canvas></div>
 <div id="reserveZone"><span id="offBoardHint">拖出棋盤或按右鍵可移除，Ctrl+Z 復原</span>
@@ -217,12 +232,12 @@ header #critSettings{margin-left:0}
 <div id="gear"></div><div class="row split hpRow"><span id="hp"></span><span id="focus"></span></div>
 <div class="life"><i id="hpFill"></i></div><div id="detail"></div><div id="metrics"></div><div id="decision"></div></div>
 <div id="trayHeader" class="row">
-<button id="unitTab" aria-pressed="true">角色庫 <small>94</small></button><button id="itemTab" aria-pressed="false">裝備庫 <small>143</small></button>
+<button id="unitTab" aria-pressed="true">角色庫 <small>95</small></button><button id="itemTab" aria-pressed="false">裝備庫 <small>143</small></button>
 
 </div>
 <div id="tray">
 
-<div class="row filters"><input type="search" id="trayQuery" aria-label="搜尋角色或裝備" placeholder="搜尋角色、職業或羈絆"><select id="trayFilter" aria-label="篩選清單"></select></div>
+<div class="row filters"><input type="search" id="trayQuery" aria-label="搜尋角色或裝備" placeholder="搜尋角色、職業或羈絆"><select id="trayFilter" aria-label="篩選清單"></select><select id="itemGroupSelect" hidden aria-label="裝備分類"></select></div>
 <div id="quickTypes"></div><div id="trayGrid"></div><div id="trayTip" role="status"></div>
 </div>
 <dialog id="chooseSlot"><div class="row split"><h2 id="slotTitle">替換裝備</h2><button id="slotCancel">取消</button></div><p id="slotNote"></p><div id="slotList"></div></dialog>
@@ -251,6 +266,7 @@ header #critSettings{margin-left:0}
 <label>姬亞娜波刃寬度　<select id="waveStyle" aria-label="姬亞娜波刃寬度"><option value="107.25">1 格 · 直線估計</option><option value="220">2.05 格 · 舊模型</option></select></label>
 <p>沿用主目標後兩格的長度。寬度以棋子格心到中線的距離判定，畫面描邊為出手時掃過的棋子。實際傷害仍受飛行時間、免疫、傷亡影響。切換寬度會重算同一陣容。</p>
 <h3>對局條件與限制</h3>
+<p>訓練假人可手動調星。生命值為 650／1170／2106，基礎物防和魔防為 30。升星數值採模型推估。</p>
 <p>共 94 種角色配置。四費以上角色限手動選一、二星。K/DA 達 21 星時以每 2.5 秒升一位的模型處理，缺少四星係數的技能沿用可查的最高星級。戰鬥設定可分隊指定主推、樂器、裝備累積與稜彩條件。未填的欄位依預設值計算。</p>
 <p>巴龍計兩人口，樂手以獨立發射點記錄，不當成可被打的九名坦克。陣容編輯仍可超出設定等級以便試算。逆命與開場最近的友軍組成探戈舞伴。未收錄的實戰條件仍可能改變結果。</p>
 <p><b>臨時推薦裝備</b>　在「戰鬥設定」的「羈絆與站位」選祈願卷軸或排笛。4 古風開場給指定持有者一件，5 海灘流行樂的排笛開場及每 5 秒從全隊存活角色中抽一人。右側「臨」標示本場裝備，戰鬥紀錄可查看取得時間。優先處理卷軸，只填空欄且不重複同名。每位角色採本機 6144448 測試版的 8 件推薦清單，候選角色和道具等機率抽取，正式服權重與滿裝規則待確認。</p>

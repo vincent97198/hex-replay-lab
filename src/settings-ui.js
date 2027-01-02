@@ -16,7 +16,7 @@
   const position=p=>String.fromCharCode(65+p.c)+(1+p.r);
   const parseCell=s=>({c:s.charCodeAt(0)-65,r:Number(s.slice(1))-1});
   const clone=x=>JSON.parse(JSON.stringify(x));
-  const heroName=en=>Loadout.pool[en]?.name||en;
+  const heroName=en=>Loadout.placeable[en]?.name||en;
   const options=(xs,value,empty='自動')=>
     '<option value="">'+esc(empty)+'</option>'+xs.map(([key,label])=>
       '<option value="'+esc(key)+'"'+(key===value?' selected':'')+'>'+esc(label)+'</option>').join('');
@@ -27,7 +27,7 @@
   }
   function render(team,data,roster){
     const names=[...new Set(roster.map(p=>p.en))];
-    const empty=[], occupied=roster.map(p=>[position(p),position(p)+' · '+heroName(p.en)]);
+    const empty=[];
     for(let r=team*4;r<team*4+4;r++)for(let c=0;c<7;c++){
       if(!roster.some(p=>p.r===r&&p.c===c))empty.push([position({r,c}),position({r,c})]);
     }
@@ -61,7 +61,7 @@
         location('instCell'+i,'樂器 '+(i+1)+' 空格',empty,saved);
     }).join('');
     const groupPanel=
-      group('站位與樂團',location('spotlight','經紀人 · 聚光燈',[...occupied,...empty])+location('idol','搖滾 · 偶像',empty)+
+      group('站位與樂團',location('idol','搖滾 · 地獄神像',empty)+
         select('sonaBand','索娜 · 製作人',[['KDA','K/DA'],['Heartsteel','心鋼之聲'],['Pentakill','殺五社'],
           ['TrueDamage','True Damage'],['IonicSpark','Ionic Spark']]))+
       selectedNames('bias','心鋼之聲 · 主推',members('Heartsteel').concat(names.filter(en=>en==='Sona')),
@@ -90,9 +90,11 @@
       '<div class="cfg-screen" data-section="'+i+'" hidden>'+s+'</div>').join('');
   }
 
-  trigger.onclick=()=>{
+  trigger.onclick=()=>open(null,editTeam);
+  globalThis.openTraitSettings=open;
+  function open(fieldKey,which,rows=formation,initial=teamSettings,apply=applyTeams){
     if(playing)toggle();
-    const draft=[0,1].map(i=>clone(teamSettings[i]||{}));
+    const draft=[0,1].map(i=>clone(initial[i]||{}));
     const dialog=document.createElement('dialog');
     dialog.id='teamOptions';
     dialog.setAttribute('aria-labelledby','teamOptionsTitle');
@@ -100,12 +102,12 @@
       '<h2 id="teamOptionsTitle">戰鬥設定</h2><p>分別設定兩隊的開場條件。留空沿用預設值。</p></div>'+
       '<button type="button" data-action="cancel" aria-label="關閉設定">✕</button></div>'+
       '<div class="cfg-teams">'+teamNames.map((n,i)=>'<button type="button" data-side="'+i+'">'+n+'隊伍'+
-        '<small>'+formation.filter(p=>p.team===i).length+' 人</small></button>').join('')+'</div>'+
+        '<small>'+rows.filter(p=>p.team===i).length+' 人</small></button>').join('')+'</div>'+
       '<div class="cfg-nav">'+sections.map((n,i)=>'<button type="button" data-page="'+i+'">'+n+'</button>').join('')+
       '</div></div><div class="cfg-body"></div><div class="cfg-foot"><button type="button" data-action="reset">還原本隊預設</button>'+
       '<button type="button" data-action="cancel">取消</button><button type="submit">套用設定</button></div></form>';
     const form=dialog.querySelector('form'),body=dialog.querySelector('.cfg-body');
-    let side=editTeam,page=0;
+    let side=which,page=fieldKey==='bardHorn'?2:fieldKey?1:0;
     const current=()=>body.querySelector('[data-team="'+side+'"]');
     const controls=(key,scope=current())=>[...scope.querySelectorAll('[name="'+key+'"]')];
     const one=(key,scope)=>controls(key,scope)[0];
@@ -132,7 +134,8 @@
       for(const k of ['tdSide','scroll','scrollHolder','sonaBand'])set(k,value(k));
       set('seraphineForm',+value('seraphineForm')||undefined);
       if(result.scroll!==draft[i].scroll)delete result.scrollNew;
-      for(const k of ['spotlight','idol'])set(k,value(k)?parseCell(value(k)):undefined);
+      delete result.spotlight;
+      set('idol',value('idol')?parseCell(value('idol')):undefined);
       for(const k of ['bias','contracts','collab']){
         const picked=controls(k,panel).filter(x=>x.checked).map(x=>x.value);
         set(k,picked.length?picked:undefined);
@@ -142,6 +145,7 @@
       const cells=['clone0','clone1'].map(k=>value(k));
       if(cells[0]&&cells[0]===cells[1])input('clone1').setCustomValidity('兩個分身不能放在同一格');
       set('cloneCells',cells.some(Boolean)?cells.map(s=>s?parseCell(s):null):undefined);
+      if(value('idol')&&cells.includes(value('idol')))input('idol').setCustomValidity('召喚物位置重複');
       const inst=[];
       for(const j of [0,1]){
         const type=value('inst'+j),pos=value('instCell'+j);
@@ -184,10 +188,15 @@
         page=+bad.closest('[data-section]').dataset.section;
         show();bad.focus();bad.reportValidity();return;
       }
-      applyTeams(next);dialog.close();
+      apply(next);dialog.close();
     };
     dialog.addEventListener('close',()=>dialog.remove(),{once:true});
     document.body.append(dialog);
     dialog.showModal();
-  };
+    if(['scroll','inst0','bardHorn'].includes(fieldKey)){
+      const field=one(fieldKey);
+      field.closest('fieldset').scrollIntoView({block:'center'});
+      field.focus({preventScroll:true});
+    }
+  }
 })();

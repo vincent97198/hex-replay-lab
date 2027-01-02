@@ -61,7 +61,7 @@
         const cells=grid.filter(p=>valid(p)&&free(c,p)).sort((a,b)=>c.D(a,anchor)-c.D(b,anchor)||c.D(a,u)-c.D(b,u));
         const spot=cells.find(p=>!chosen.slice(i+1).some(q=>valid(q)&&!c.D(p,q)))||cells[0];
         if(!spot)break;
-        const clone=c.summon(u,{...spot,name:u.name+'分身',clone:true,items,actSummon:act,role:u.role,
+        const clone=c.summon(u,{...spot,openingKey:'cloneCells',openingIndex:i,name:u.name+'分身',clone:true,items,actSummon:act,role:u.role,
           hp:u.max*V(u,'CloneHealthMulitiplier'),ad:base.damage[u.star-1],as:base.as,
           range:base.range,mana:base.mana,maxMana:base.maxMana,projectile:base.projectile,
           armor:base.armor,mr:base.mr});

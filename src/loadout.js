@@ -3,10 +3,17 @@
 (function(root){
 'use strict';
 const pool=typeof module==='object'?require('./riot-data').pool:CHAMPS;
+// Separate from the official champion directory, shop and random champion pools.
+// Riot patch 19.1 gives 650 base HP, 13.24 gives 30 base resistances.
+// Manual stars use the local 1.8x health curve, as in the other profiles.
+const dummy=Object.freeze({en:'TrainingDummy',id:'trainingDummy',name:'訓練假人',dummy:true,
+  role:'Tank_Manaless',cost:0,tier:0,range:0,as:0,critChance:0,mana:0,maxMana:0,
+  armor:30,mr:30,life:[650,1170,2106],damage:[0,0,0],nativeTags:[],traitIds:[]});
+const placeable=Object.freeze({...pool,TrainingDummy:dummy});
 const equipment=typeof module==='object'?require('./equipment'):root.Equipment;
 const emblems=(typeof module==='object'?require('./emblems'):root.Emblems).tags;
 function reason(en,items){
-  const c=pool[en];
+  const c=Object.hasOwn(placeable,en)&&placeable[en];
   if(!c)return '尚未支援此角色';
   if(!Array.isArray(items)||items.length>3)return '每位角色最多三件裝備';
   for(const name of items){
@@ -23,7 +30,7 @@ function row(o){
   const error=reason(en,items);
   if(error)throw Error(error);
   if(![1,2,3].includes(star))throw Error('請選擇 1 至 3 星');
-  const hero=pool[en];
+  const hero=placeable[en];
   return {...hero,id:en==='KSante'?'ksante'+(1+team):hero.id,team,c,r,star,items:items.slice(),itemIds:items.map(name=>equipment.catalog[name].riotId),
     hp:hero.life[star-1],ad:hero.damage[star-1],live:true,
     bias:!!o.bias&&(hero.nativeTags.includes('Heartsteel')||items.some(n=>emblems[n]==='Heartsteel'))};
@@ -46,7 +53,7 @@ function drop(rows,to,token,slot=null){
   const index=rows.findIndex(p=>p.r===to.r&&p.c===to.c);
   const current=rows[index];
   if(token.en){
-    if(!pool[token.en])return {error:'找不到此角色'};
+    if(!Object.hasOwn(placeable,token.en))return {error:'找不到此角色'};
     if(current){
       const items=current.items.filter(item=>!reason(token.en,[item]));
       return {rows:replace(rows,index,{en:token.en,items,bias:current.en===token.en&&current.bias}),
@@ -88,6 +95,6 @@ function remove(rows,i){
   return {rows:next,index:Math.min(i,next.length-1)};
 }
 const cap=en=>pool[en]?.cost>=4?2:3;
-const Loadout={cap,pool,reason,row,replace,same,drop,remove};
+const Loadout={cap,pool,placeable,reason,row,replace,same,drop,remove};
 if(typeof module==='object')module.exports=Loadout;else root.Loadout=Loadout;
 })(globalThis);

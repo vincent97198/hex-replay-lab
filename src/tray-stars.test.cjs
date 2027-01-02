@@ -2,7 +2,7 @@
 const test=require('node:test'),a=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const script=fs.readFileSync(path.join(__dirname,'tray.js'),'utf8');
-function session(){
+function session(compact=false){
   let changes=0;
   const noop=()=>{},nodes=new Map(),window=new EventTarget(),document=new EventTarget();
   function element(){
@@ -20,8 +20,9 @@ function session(){
   $('trayFilter').parentElement=element();
   Object.assign(document,{createElement:element,body:element()});
   const ctx=vm.createContext({$,window,document,Event,performance,can:$('map'),cw:748,ch:704,scale:1,ox:0,oy:0,
-    Loadout:require('./loadout'),Equipment:require('./equipment'),Hex:require('./hex'),Arrange:require('./arrange'),
-    Bench:require('./bench'),Transfer:{mount:noop,cancel:noop,up:()=>false},
+    ItemLibrary:require('./item-library'),Loadout:require('./loadout'),Equipment:require('./equipment'),Hex:require('./hex'),Arrange:require('./arrange'),
+    Bench:require('./bench'),Transfer:{mount:noop,cancel:noop,lost:noop,up:()=>false},
+    mountTouchEditor:()=>({compact:()=>compact,isOpen:()=>compact,update:noop}),
     names:['上方','下方'],traitNames:{},tierColor:[],thumb:()=>'',coord:()=>'',editing:true,grab:null,dropPreview:null,
     editTeam:1,formation:[],reserves:[],selected:-1,nav:[],mode:0,render:noop,
     loadBoard(rows,reserves){ctx.formation=rows;ctx.reserves=reserves;changes++;document.dispatchEvent(new Event('lineup-change'))},
@@ -37,7 +38,13 @@ function session(){
     const send=(kind,e)=>$('trayGrid')['onpointer'+kind]({...e,target:{closest:()=>b}});
     send('down',{...point(c,r),clientX:850});send('move',point(c,r));send('up',point(c,r));
   }
-  return {ctx,$,choose,pick,tap,drag,changes:()=>changes,buttons};
+  function touch(en,dy=0,cancel=false){
+    const b=element();b.dataset.en=en;
+    const send=(kind,y)=>$('trayGrid')['onpointer'+kind]({...point(1,1),pointerType:'touch',clientY:y,target:{closest:()=>b}});
+    send('down',650);send('move',650+dy);
+    if(cancel)send('cancel',650+dy);else send('up',650+dy);
+  }
+  return {ctx,$,choose,pick,tap,drag,touch,changes:()=>changes,buttons};
 }
 test('new units start at one star by default and the preference lasts only for this page',()=>{
   const f=session();
@@ -70,4 +77,17 @@ test('changing the level leaves the live search and scroll alone, and item and r
   f.ctx.editing=false;f.ctx.document.dispatchEvent(new Event('editor-mode'));a.ok(f.$('newStars').hidden);
   f.ctx.editing=true;f.ctx.document.dispatchEvent(new Event('editor-mode'));f.drag('Lux',4,1);
   a.equal(f.ctx.formation[0].star,3);
+});
+
+test('small touchscreen scrolls never place units, slight finger movement still selects a card',()=>{
+  const {ctx,touch,choose,tap,changes}=session(true);
+  touch('Lux',-76);a.equal(ctx.Placement.active(),false);
+  touch('Vi',3,true);a.equal(ctx.Placement.dragging(),false);
+  a.equal(changes(),0);
+  choose(2);touch('Jhin',9);
+  a.ok(ctx.Placement.active());a.equal(changes(),0);
+  tap(0,0);a.equal(changes(),1);a.equal(ctx.formation[0].team,0);a.equal(ctx.formation[0].star,2);
+  touch('TrainingDummy',0);tap(6,7);a.equal(changes(),2);
+  a.equal(ctx.formation[1].team,1);a.equal(ctx.formation[1].dummy,true);
+  a.equal(ctx.Placement.active(),false);
 });

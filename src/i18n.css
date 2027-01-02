@@ -50,4 +50,4 @@ html:not([lang^="zh"]) #teamOptions .cfg-nav button{font-size:13px}
  main{height:calc(100dvh - 88px);min-height:580px}
  #policyNote{margin:4px auto 0;padding-bottom:2px;font-size:11px}
 }
-@media(prefers-reduced-motion:reduce){button,#oddsRefresh::after{transition:none}}
+@media(prefers-reduced-motion:reduce){button,#odds::after{transition:none}}

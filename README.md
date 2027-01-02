@@ -24,7 +24,11 @@ D4 Kobuko 3
 D5 Evelynn 3
 ```
 
-A–G 由左至右，1–4 排屬於上方，5–8 排屬於下方。示例用來熟悉操作，並非強度推薦。想把有趣的盤面留到明天，離開前先按「複製站位」。站位碼保存兩隊的棋子、格子、星級、手動裝備、聚光格與瑟菈紛的型態設定，種子另行複製。
+A–G 由左至右，1–4 排屬於上方，5–8 排屬於下方。示例用來熟悉操作，並非強度推薦。想把有趣的盤面留到明天，離開前先按「複製站位」。站位碼保存兩隊的棋子、格子、星級、手動裝備、開場召喚物位置與瑟菈紛的型態設定，種子另行複製。
+
+**手機放置**　按「放置角色」，滑動清單找人，點頭像再點棋格。可以連續加人、復原或切換裝備庫，按「完成」返回。橫放手機會左右並排。
+
+**裝備分類**　普通與光明裝依坦克、效用、靈活、物理攻擊、魔法攻擊、法力和鬥士排列，普通頁另有組件。用「全部分類」選單直接選組，搜尋則跨分頁找名稱、舊稱、Riot ID 或效果。紋章、神器各自一頁。特性頁可設定古風卷軸、海灘流行樂樂器及巴德號角。額外頁收錄輔助裝與棋手道具。
 
 ## 可以試什麼
 
@@ -32,7 +36,10 @@ A–G 由左至右，1–4 排屬於上方，5–8 排屬於下方。示例用�
 | --- | --- |
 | 坦克有沒有擋到第一波技能？ | 從「索敵與尋路」跳到換目標的時間，按左右鍵逐幀查看。 |
 | 這一場只是剛好暴擊嗎？ | 鎖住尋路種子，只重擲暴擊。也能反過來試，或一起重擲。 |
-| 聚光格應該留給誰？ | 兩位經紀人上場後，在羈絆欄按「指定聚光格」。換人時金框留在原地，回放可查每 5 秒的加成。 |
+| 聚光格應該留給誰？ | 兩位經紀人啟用各隊右下角的固定聚光格。上隊 A1、下隊 G8。只有開場站在金框內的棋子會獲得加成，空格無效。 |
+| 召喚物能換位嗎？ | 三位搖滾樂成員召喚地獄神像。開場時可直接拖曳神像、銳空分身或虛空蟲，也能點羈絆欄的「移動召喚物」。 |
+| 如何多放一個前排？ | 角色庫第一格的訓練假人能調星、穿裝、帶徽章，不佔人口。它不會自行移動、普攻或施法。 |
+| 想降低抽樣誤差？ | 自動跑完 100 場後可按「模擬 1,000 場」。每場重抽暴擊、索敵與尋路種子，雙敗計入總場次。可隨時停止，變更站位後重新估計。 |
 | 瑟菈紛變身有什麼差別？ | 在羈絆欄切換型態，或依累計三星人數自動變身。用相同種子對照每次施法和命中。 |
 | 主力能不能多放一輪技能？ | 改星級或拖移一件裝備，對照第一次施法、施法總數和存活時間。 |
 | 有哪些站位值得比較？ | 點「搜尋站位」再開始。固定對手，用相同種子比較候選，再用另一批種子複驗。 |
@@ -41,6 +48,8 @@ A–G 由左至右，1–4 排屬於上方，5–8 排屬於下方。示例用�
 - **星級**　點棋子頭上的星星循環切換，或在棋子上直接滾動滾輪。棋盤下方的按鈕能一次把該隊一星升至二星，保留三星。角色庫可預選新增星級，四費以上最多二星。
 - **語言**　繁體中文、简体中文、English、日本語、한국어。預設依瀏覽器的語言偏好順序選擇，無支援的語言時使用英文。手動指定後會記住選擇，切回「自動」可重新跟隨系統。切換語言會保留盤面。部分名稱為社群譯法。
 - **隱私**　辨識與模擬都在瀏覽器執行。頁面不擷取螢幕、不讀取遊戲客戶端、不上傳截圖。只記住語言偏好。
+
+假人的 650 基礎生命取自 [Riot 19.1](https://teamfighttactics.leagueoflegends.com/zh-tw/news/game-updates/teamfight-tactics-patch-19-1/)，雙防 30 沿用 [13.24 公告](https://teamfighttactics.leagueoflegends.com/zh-tw/news/game-updates/teamfight-tactics-patch-13-24-notes/) 的數值。假人使用本機代號 `TrainingDummy` 和自製靶心圖示。生命每星乘 1.8、同距離依坦克優先及固定聚光格為本機模型設定。
 
 ## 加時規則
 
@@ -56,7 +65,7 @@ A–G 由左至右，1–4 排屬於上方，5–8 排屬於下方。示例用�
 
 ## English quick start
 
-Open `public/index.html` alongside its local `art.js` file, then import the sample above. The language follows your browser preferences by default. A manual selection persists until you choose **Auto**. You can paste a board code or drop a screenshot of a completed match. Check the preview before applying it. With two Managers, select **Set spotlight** in the trait panel to pin a starting hex. Choose Seraphine’s form there too, or keep automatic progression. The opening estimate runs 100 fights automatically once both teams are present. Position search runs only when requested. Keep seeds fixed for a controlled comparison, or reroll one source of randomness at a time. Overtime starts at 30 seconds. Both sides lose if neither has won by 45 seconds or the last units fall simultaneously.
+Open `public/index.html` alongside its local `art.js` file, then import the sample above. The language follows your browser preferences by default. A manual selection persists until you choose **Auto**. You can paste a board code or drop a screenshot of a completed match. Check the preview before applying it. On phones, tap **Place champions** to put the board and unit tray on one screen. Tap a portrait, then a hex. With two Managers, the spotlight is fixed at A1 for the upper team and G8 for the lower team. Drag opening summons on their own half or add a Training Dummy from the unit tray. Use the trait panel to choose Seraphine’s form or keep automatic progression. The opening estimate runs 100 fights automatically once both teams are present. Select **Run 1,000** for a fresh sample. Position search runs only when requested. Keep seeds fixed for a controlled comparison, or reroll one source of randomness at a time. Overtime starts at 30 seconds. Both sides lose if neither has won by 45 seconds or the last units fall simultaneously.
 
 For offline study and post-game review only. No client integration, live scouting, or real-time play recommendations. This local build has not been approved for public distribution.
 

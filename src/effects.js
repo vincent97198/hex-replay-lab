@@ -1,10 +1,18 @@
 'use strict';
 // Offline thumbnails are outside the worker source.
-const images={},tierColor=['','#b8c4d5','#54d6a1','#71b4ff','#cd90ff','#ffcc68','#ffcc68','#fba8ed'];
+const images={},tierColor=['#e7ad70','#b8c4d5','#54d6a1','#71b4ff','#cd90ff','#ffcc68','#ffcc68','#fba8ed'];
 const thumb=(key,extra='')=>'<i class="thumb '+extra+'" data-pic="'+key+'" aria-hidden="true">'+
   (globalThis.RiotArt?.picture(key)||'')+'</i>';
 const artCSS=[];
-for(const [key,url] of Object.entries(ART)){
+// Original local target glyph. Dummies are not Data Dragon champions.
+const targetGlyph='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">'+
+  '<rect width="72" height="72" rx="9" fill="#203041"/><path stroke="#cb9761" stroke-width="7" d="M36 18v46M7 32h58"/>'+
+  '<path stroke="#ffd896" stroke-width="2" d="M5 29h62M19 64h34"/>'+
+  '<circle cx="36" cy="13" r="9" fill="#e4b578"/><path d="M30 13h12" stroke="#58402f" stroke-width="3"/>'+
+  '<circle cx="36" cy="37" r="19" fill="#c55f48" stroke="#ffedc7" stroke-width="3"/>'+
+  '<circle cx="36" cy="37" r="11" fill="none" stroke="#ffedc7" stroke-width="4"/>'+
+  '<circle cx="36" cy="37" r="4" fill="#ffde80"/></svg>';
+for(const [key,url] of Object.entries({...ART,TrainingDummy:'data:image/svg+xml,'+encodeURIComponent(targetGlyph)})){
   const img=images[key]=new Image();img.src=url;
   artCSS.push('.thumb[data-pic="'+key+'"]{background-image:url("'+url+'")}');
 }
@@ -13,8 +21,11 @@ function drawToken(ctx,u,x,y,frame=null,form=null,editableRank=false){
   const icon=images[form||u.en],accent=tierColor[u.tier??u.cost]||'#d4b9ff';
   if(u.summoned){
     ctx.save();ctx.fillStyle='#2f2945';ctx.fillRect(x-48,y-48,96,96);ctx.textAlign='center';
-    ctx.font='bold 15px "Microsoft JhengHei",sans-serif';ctx.fillStyle='#f9dc92';ctx.fillText('◆',x,y-12);
-    ctx.fillStyle='#f5f6ff';ctx.fillText(globalThis.SiteLocale?.translate(u.name)??u.name,x,y+9);ctx.font='12px sans-serif';ctx.fillText(globalThis.SiteLocale?.translate('召喚')??'召喚',x,y+26);ctx.restore();return;
+    ctx.font='bold 15px "Microsoft JhengHei",sans-serif';ctx.fillStyle='#f9dc92';const sigil=images[u.clone?'Rakan':u.ensembleKind==='idol'?'trait_Rock':u.openingKey==='voidCells'?'虛空之門':''];
+    if(sigil?.naturalWidth)ctx.drawImage(sigil,x-13,y-34,26,26);
+    else ctx.fillText('◆',x,y-12);
+    ctx.fillStyle='#f5f6ff';ctx.fillText(globalThis.SiteLocale?.translate(u.name)??u.name,x,y+9,80);ctx.font='12px sans-serif';const badge=u.openingKey&&!frame?'可拖曳':'召喚';
+    ctx.fillText(globalThis.SiteLocale?.translate(badge)??badge,x,y+26,72);ctx.restore();return;
   }
   const items=frame?.items??u.items,star=frame?.star??u.star;
   ctx.save();

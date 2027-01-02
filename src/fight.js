@@ -5,6 +5,7 @@ const Smeech=typeof module==='object'?require('./smeech.js'):root.Smeech;
 const scheduleQ=typeof module==='object'?require('./qiyana.js'):root.QiyanaSchedule;
 const Aim=typeof module==='object'?require('./aim.js'):root.Aim;
 const OT=typeof module==='object'?require('./overtime.js'):root.Overtime;
+const Opening=typeof module==='object'?require('./opening'):root.Opening;
 const FixedTeam=typeof module==='object'?require('./team.js'):root.Team;
 const FixedGear=typeof module==='object'?require('./gear.js'):root.Gear;
 const Synergy=typeof module==='object'?require('./synergy.js'):root.Synergy;
@@ -78,7 +79,7 @@ function makeUnits(start,traces,stage,live){
     const trace=ref?.range>1?Aim.profile(ref,u.en,stage):ref,max=u.hp+bonus.hp;
     if(trace && (trace.stars!==u.star||trace.range!==u.range))throw Error('資料版本不符 '+u.id);
     return {...u,i,trace,flightIndex:0,blues:0,hp:max,max,shield:0,shieldEnd:0,armor:u.armor+bonus.armor,mr:u.mr+bonus.mr,
-      stepUntil:0,stun:0,clock:0,cursor:0,castCount:0,next:Math.ceil(T*.4/u.as),
+      stepUntil:0,stun:0,clock:0,cursor:0,castCount:0,next:u.dummy?0:Math.ceil(T*.4/u.as),
       target:null,contact:false,
       dealt:0,taken:0,kills:0,steps:0,dead:null,path:[],pierceAt:trace?.pierceAt??Infinity};
   });
@@ -140,11 +141,13 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
       u.adFactor=1+(u.adFactor-1)*u.deathbladeFactor;
       u.critMult+=Math.max(0,u.critChance-1)*.5;
       u.critChance=Math.min(1,u.critChance);u.hp=u.max;
-      if(u.ability)driver(u).init(u);
-      else {Front.init(u);Combatants.init(u)}
+      if(!u.dummy){
+        if(u.ability)driver(u).init(u);
+        else {Front.init(u);Combatants.init(u)}
+        if(!u.front&&!u.combat)throw Error('缺少技能模組 '+u.en);
+      }
       Emblems.update({t:0},u);
       Progress.settleStats(u);
-      if(!u.front&&!u.combat)throw Error('缺少技能模組 '+u.en);
     }else{
       Team.init(u,active);Gear.init(u);Front.init(u);Smeech.init(u);
     }
@@ -283,10 +286,11 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
     if(!owner)return null;
     const origin=Number.isInteger(spec.c)&&Number.isInteger(spec.r)?spec:owner;
     const available=Array.from({length:56},(_,j)=>({r:Math.floor(j/7),c:j%7})).filter(p=>
-      (!spec.clone||Math.floor(p.r/4)===owner.team)&&
+      (!(spec.openingKey||spec.clone)||Math.floor(p.r/4)===owner.team)&&
       !units.some(q=>q.hp>0&&!D(q,p))).sort((p,q)=>D(p,origin)-D(q,origin)||D(p,owner)-D(q,owner));
     if(!available.length)return null;
-    const i=units.length,cell=available[0];
+    const i=units.length,cell=spec.openingKey?
+      Opening.choose(available,owner.team,teams[owner.team],spec.openingKey,spec.openingIndex):available[0];
     const raw={ad:0,as:.75,range:1,mr:30,armor:30,...spec,...cell,id:'summon'+i,en:'Summon',team:owner.team,
       summoned:true,isSummon:true,owner,role:'AttackFighter',star:1,live:true,items:[],maxMana:0,mana:0,nativeTags:[],tags:[],activeTags:[]};
     const u=makeUnits([raw],traces,stage,true)[0];
@@ -297,7 +301,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
     Object.assign(u,{i,stage,tie:uniform(seed,i,0x71e9),policy,order:[],shields:new Map(),synergies:active[owner.team],
       gearHiddenUntil:0,settings:teams[owner.team],rolls:new Set(),critChance:0,canSpellCrit:false,
       autoGroup:200000,assists:0,damagers:new Set(),autos:0,crits:0,healed:0,absorbed:0,traitDamage:0,itemDamage:0,
-      bgDefense:15,bankGold:0,reason:'召喚',next:t+12,expires:spec.lifetime?t+Math.round(T*spec.lifetime):Infinity});
+      bgDefense:15,bankGold:0,reason:'召喚',next:Math.max(1,t)+12,expires:spec.lifetime?t+Math.round(T*spec.lifetime):Infinity});
     if(spec.clone)u.critChance=.25;
     Gear.init(u);
     if(ot)OT.apply(u,ot);
@@ -323,7 +327,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
   }
   const noItems=Object.freeze([]);
   function snapshot(){
-    if(!record)return;
+    if(!record&&!preview)return;
     const frame=units.map(u=>({c:u.c,r:u.r,range:u.range,hp:u.hp,max:u.max,shield:u.shield,damage:u.dealt,healed:u.healed,absorbed:u.absorbed,
       star:u.displayStar||u.star,mana:live||u.front||u.sm?u.mana:null,cap:maxMana(u),captivated:u.captivatedUntil>t||u.samiraMark>t,burn:u.gear.burn?.until>=t,
       taunted:u.taunt?.until>t&&u.taunt.from.hp>0,ad:u.adFactor,ap:u.ap,speed:u.speedFactor,amp:u.amp,
@@ -344,6 +348,14 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
     Radiant.start({guard,evt,t:0,alive:units},u);
     Team.start({guard,evt,reward,t:0},u);
   }else if(u.kda)guard(u,.12*u.max,8);
+  if(live){
+    // Only pre-placeable units belong in frame 0. Keep other start-of-combat
+    // effects on the first live tick, with the original actor and tie order.
+    ctx={t:0,units,alive:units.slice(),teams,stage,seed,critSeed,uniform,D,summon,evt,guard};
+    Supports.setup(ctx);
+    Team.opening(ctx);
+    if(expanded)ExpansionCasts.setup(ctx);
+  }
   snapshot();
   if(preview)return {units,active,opening:frames[0]};
   for(t=1;t<=limit;t++){
@@ -357,9 +369,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
       ignite:(u,v,seconds)=>Equipment.ignite(ctx,u,v,seconds)};
     if(live&&t===1){
       for(const p of alive)if(p.bodyguard)ctx.bg[p.team]=true;
-      Supports.setup(ctx);
       Team.setup(ctx);Progress.setup(ctx);
-      if(expanded)ExpansionCasts.setup?.(ctx);
     }
     if(expanded)ExpansionCasts.state?.(ctx);
     if(flutes.length)Temporary.tick(ctx,flutes);
@@ -383,7 +393,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
     Team.state(ctx,Gear);
     for(const u of alive){
       if(live)Emblems.update(ctx,u);
-      if(u.summoned)continue;
+      if(u.summoned||u.dummy)continue;
       if(u.front)Front.tick(ctx,u);
       else if(live)(driver(u)||Combatants).tick(ctx,u);
       if(live){
@@ -435,7 +445,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
     // A jump is a skill and does not consume a walking step.
     const plans=new Map();
     if(t===1){
-      for(const u of alive)if(u.range>1)plans.set(u,decide(u));
+      for(const u of alive)if(!u.dummy&&u.range>1)plans.set(u,decide(u));
       for(const e of alive.filter(u=>u.id==='evelynn')){
         const v=alive.filter(u=>u.team!==e.team&&!u.untargetable).sort((a,b)=>H.compare(e,a,b))[0];
         const cell=v && behind(e,v,alive);
@@ -443,7 +453,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
       }
     }
     // Plan on a single snapshot, then resolve competing reservations.
-    for(const u of alive)if(u.stepUntil<=t && u.stun<=t && !(u.blinkAt&&t-u.blinkAt<62) && !(u.combat?.busyUntil>t||u.front?.busyUntil>t||u.sm?.busyUntil>t||u.waveUntil>t) && !plans.has(u))plans.set(u,decide(u));
+    for(const u of alive)if(!u.dummy&&u.stepUntil<=t && u.stun<=t && !(u.blinkAt&&t-u.blinkAt<62) && !(u.combat?.busyUntil>t||u.front?.busyUntil>t||u.sm?.busyUntil>t||u.waveUntil>t) && !plans.has(u))plans.set(u,decide(u));
     const reserved=new Set(alive.map(u=>u.r*7+u.c));
     const order=[...plans.keys()].sort((a,b)=>((a.team+t)%2)-((b.team+t)%2)||a.tie-b.tie);
     for(const u of order){
@@ -532,6 +542,7 @@ function fight(start,traces,{side="A",policy='en',stage=4,seed=19,critSeed=1,rec
     for(const u of alive){
       const v=u.target;
       if(live){
+        if(u.dummy)continue;
         if(u.summoned)summonAct(u,v);
         else (u.front?Front:driver(u)||Combatants).act(ctx,u,v);
         continue;

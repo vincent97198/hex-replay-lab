@@ -1,8 +1,9 @@
 'use strict';
-function applyTeams(next){
+function applyTeams(next,rows=formation){
+  const old=teamSettings;
   teamSettings=next;
+  try{loadBoard(rows)}catch(error){teamSettings=old;throw error}
   $('teamConfig').textContent=teamSettings.some(s=>Object.values(s).some(v=>v!==''))?'戰鬥設定 •':'戰鬥設定';
-  loadBoard(formation);
 }
 // Use the exact recorded battle, including summons. Never re-roll a cast or a knockout.
 (()=>{

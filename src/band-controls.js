@@ -2,19 +2,27 @@
 (()=>{
 'use strict';
 const panel=$('bandControls'),forms=['獨立歌手','明日之星','超級巨星'];
-let choosing=-1;
+let chosen=null,starts=[];
+const notify=()=>document.dispatchEvent(new Event('summon-choice'));
+const at=cell=>cell&&starts.find(p=>p.c===cell.c&&p.r===cell.r);
 const hasSpot=k=>!!battle?.active?.[k]?.Manager&&teamSettings[k].spotlight;
 function refresh(k=editTeam){
  if(!battle)return;
  const spot=hasSpot(k);
  const hero=units.find(u=>u.team===k&&u.en==='SeraphineIndie');
- panel.hidden=!spot&&!hero;
+ const summons=starts.filter(p=>p.team===k);
+ panel.hidden=!spot&&!hero&&!summons.length;
  if(panel.hidden){panel.innerHTML='';return}
  let html='';
  if(spot){
    const on=units.find(u=>u.team===k&&u.managerSpot);
-   html+='<div class="bandSpot"><strong>✦ '+coord(spot)+' · '+(on?on.name:'空格')+'</strong>'+
-     (editing?'<button id="setSpot" aria-pressed="'+(choosing===k)+'">'+(choosing===k?'取消選格':'指定聚光格')+'</button>':'')+'</div>';
+   html+='<div class="bandSpot"><span>✦ 經紀人聚光格</span><strong>'+coord(spot)+' · '+(on?on.name:'空格')+'</strong></div>';
+ }
+ if(summons.length){
+   html+='<div class="bandSpawns">'+summons.map(p=>
+     '<div class="bandSpot"><strong>'+p.name+' · '+coord(p)+'</strong>'+
+     (editing?'<button type="button" data-summon="'+p.i+'" aria-pressed="'+(chosen?.i===p.i)+'">'+
+       (chosen?.i===p.i?'取消選格':'移動召喚物')+'</button>':'')+'</div>').join('')+'</div>';
  }
  if(hero){
    const pick=teamSettings[k].seraphineForm||0;
@@ -26,40 +34,44 @@ function refresh(k=editTeam){
  panel.innerHTML=html;
 }
 function stop(){
- if(choosing<0)return;
- choosing=-1;can.style.cursor='';refresh();render();
+ if(!chosen)return;
+ chosen=null;can.style.cursor='';refresh();render();notify();
+ $('placeHint').textContent='已取消放置';
 }
-function set(k,key,value){
- const next=teamSettings.map(s=>({...s}));
- if(value)next[k][key]=value;else delete next[k][key];
- choosing=-1;applyTeams(next);refresh(k);
+function pick(p){
+ if(!p||!editing)return;
+ if(chosen===p){stop();return}
+ globalThis.Placement?.cancel(false);globalThis.Transfer?.cancel();
+ editTeam=p.team;$('optimTeam').value=String(p.team);
+ chosen=p;
+ document.dispatchEvent(new Event('team-focus'));refresh();render();notify();
+ $('placeHint').textContent=p.name+' · 點選己方格子換位，Esc 取消';
+}
+function move(p,to){
+ if(!p||!editing)return false;
+ const result=Opening.relocate(formation,teamSettings,starts,p.i,to);
+ if(result.error){$('placeHint').textContent=result.error;notify();return true}
+ chosen=null;
+ if(result.cancel){refresh();render();notify();$('placeHint').textContent='已取消放置';return true}
+ applyTeams(result.teams,result.rows);
+ $('placeHint').textContent=p.name+' '+coord(p)+' → '+coord(to);
+ return true;
 }
 panel.onclick=e=>{
- if(!e.target.closest('#setSpot')||!editing)return;
- if(choosing!==-1){stop();return}
- globalThis.Placement?.cancel(false);globalThis.Transfer?.cancel();
- choosing=editTeam;refresh();render();
- $('placeHint').textContent=names[editTeam]+' · 點任意己方格子指定聚光格，Esc 取消';
+ const b=e.target.closest('button[data-summon]');
+ if(b)pick(starts.find(p=>p.i===+b.dataset.summon));
 };
 panel.onchange=e=>{
- if(e.target.id==='pickForm'&&editing)set(editTeam,'seraphineForm',+e.target.value);
+ if(e.target.id!=='pickForm'||!editing)return;
+ const next=teamSettings.map(s=>({...s})),form=+e.target.value;
+ if(form)next[editTeam].seraphineForm=form;else delete next[editTeam].seraphineForm;
+ chosen=null;applyTeams(next);refresh();
 };
-function choose(p){
- if(choosing<0)return false;
- const k=choosing;
- if(!p||Math.floor(p.r/4)!==k){
-   $('placeHint').textContent='請選擇己方半場的格子';return true;
- }
- set(k,'spotlight',{c:p.c,r:p.r});
- $('placeHint').textContent=names[k]+' · 經紀人聚光格 '+coord(p);return true;
-}
 function paintHex(c,r,x,y){
- const k=+(r>=4),p=hasSpot(k);
- if(!p)return;
- const mark=p.c===c&&p.r===r;
- if(!mark&&choosing!==k)return;
- g.save();hex(x,y,52);g.fillStyle=mark?'#6c521c':'#ffc75f18';g.fill();
- g.lineWidth=mark?4:2;g.strokeStyle=mark?'#ffcc59':'#d3b574a1';g.stroke();
+ const k=+(r>=4),p=hasSpot(k),mark=p&&p.c===c&&p.r===r;
+ if(!mark&&chosen?.team!==k)return;
+ g.save();hex(x,y,52);g.fillStyle=mark?'#6c521c':'#45e7c222';g.fill();
+ g.lineWidth=mark?4:2;g.strokeStyle=mark?'#ffcc59':'#65d9beab';g.stroke();
  if(mark){
    hex(x,y,44);g.strokeStyle='#ffda887a';g.lineWidth=2;g.stroke();
    if(!formation.some(u=>u.c===c&&u.r===r))text(x,y+7,'✦','#ffdf95',31);
@@ -72,12 +84,13 @@ function paintUnit(u,x,y){
  if(u.managerSpot)text(x-30,y-20,'✦','#ffd665',22);
  if(u.seraphineForm)text(x+30,y-20,['I','II','III'][u.seraphineForm-1],'#ffb7ef',15);
 }
-document.addEventListener('lineup-change',()=>{choosing=-1;refresh()});
-document.addEventListener('team-focus',()=>{if(choosing!==-1&&choosing!==editTeam)stop()});
-document.addEventListener('editor-mode',()=>{if(!editing)choosing=-1;refresh()});
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&choosing!==-1)stop()});
+document.addEventListener('lineup-change',()=>{chosen=null;starts=Opening.list(battle);refresh()});
+document.addEventListener('team-focus',()=>{if(chosen&&chosen.team!==editTeam)stop()});
+document.addEventListener('editor-mode',()=>{if(!editing)chosen=null;refresh()});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
+window.addEventListener('blur',stop);
 document.addEventListener('pointerdown',e=>{
- if(choosing!==-1&&e.target!==can&&!e.target.closest?.('#setSpot'))stop();
+ if(chosen&&e.target!==can&&!e.target.closest?.('button[data-summon]'))stop();
 },true);
-globalThis.BandControls={paintHex,paintUnit,refresh,choose,choosing:()=>choosing!==-1};
+globalThis.BandControls={paintHex,paintUnit,refresh,at,move,pick,stop,selection:()=>chosen,choose:to=>move(chosen,to),choosing:()=>!!chosen};
 })();

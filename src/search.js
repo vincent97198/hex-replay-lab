@@ -5,10 +5,11 @@
 'use strict';
 const cell=u=>u.r*7+u.c, row=p=>Math.floor(p/7);
 const traits=typeof module==='object'?require('./synergy'):root.Synergy;
+const Opening=typeof module==='object'?require('./opening'):root.Opening;
 function pinned(roster,options){
   if(!traits)return options;
   const teams=traits.pinSpotlights(roster,options.teams);
-  if(!teams.some(t=>t.spotlight))return options;
+  if(!teams.some(t=>t.spotlight)&&!options.teams?.some(t=>t?.spotlight))return options;
   return {...options,teams};
 }
 const distance=(a,b)=>{
@@ -128,7 +129,10 @@ function* plan(roster,options,onProgress){
     if(u.team===team)initial.push(cell(u));
   }
   if(!initial.length||initial.length===roster.length)throw Error('雙方都需要棋子');
+  // The user places opening summons. Search only rearranges the editable rows.
+  const reserved=new Set((Opening?.cells(options.teams?.[team])||[]).map(cell).filter(p=>!occupied.has(p)));
   function candidate(cells,kind,family){
+    if(reserved.size&&cells.some(p=>reserved.has(p)))return null;
     const key=cells.join(',');
     if(seen.has(key))return null;
     const x={cells,kind,family,order:seen.size,n:0,wins:0,sum:0,

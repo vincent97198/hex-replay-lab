@@ -10,6 +10,7 @@ let reserves=[],editTeam=1,ready=false,teamSettings=[{},{}];
 let grab=null,editing=false,dropPreview=null;
 let critSeed=1,tieSeed=19,side='A';
 const skill={
+  trainingDummy:'假人不會自行移動、普攻或施法。可穿戴裝備與徽章，不佔人口。',
   jhin:'普攻與小提琴齊射，第四擊強化。第四輪進入穿透階段。',
   lucian:'朝相鄰空格衝刺，保留原目標並連射兩發。安可曲另加兩發。模型優先減少貼身敵人，再選側移或後撤。無合適空格時原地射擊。',
   mel:'飛彈分攤給最近的三名敵人。每名敵人獨立累積藍調，每三層增加 5% 此技能傷害。',
@@ -174,7 +175,7 @@ function render(){
       g.fillStyle=g.strokeStyle+'33';g.fill();g.lineWidth=5;g.stroke();
     }
     hex(x,y,50);g.shadowColor='#000';g.shadowBlur=16;g.fillStyle='#192435';g.fill();
-    g.save();g.clip();drawToken(g,formation[i],x,y);g.restore();
+    g.save();g.clip();drawToken(g,formation[i]||units[i],x,y);g.restore();
     g.strokeStyle='#ffd580';g.lineWidth=3;g.stroke();g.restore();
   }
   if(position>0){
@@ -267,6 +268,7 @@ function panel(t,f){
   $('label').textContent=names[u.team]+' · '+(u.summoned?'召喚物':coord(formation[selected]));$('label').style.color=colorsFor(selected);
   $('removeUnit').hidden=!editing;
   if(!ready)$('decision').textContent='雙方都有人上場後即可開戰';
+  else if(u.dummy)$('decision').textContent=skill.trainingDummy;
   else if(t===0){
     $('decision').innerHTML='<button id="review">看開場判定 →</button><b>等距索敵</b>坦克優先';
     $('review').onclick=()=>{nav[2].click();select(units.some(x=>x.id==='kennen')?units.findIndex(x=>x.id==='kennen'):selected);seek(1)};
@@ -417,7 +419,7 @@ function loadBoard(roster,waiting=reserves,reseed=false){
   }
   if(grab&&can.hasPointerCapture?.(grab.id))can.releasePointerCapture(grab.id);
   grab=null;dropPreview=null;position=0;playing=false;
-  teamSettings=pins;
+  teamSettings=globalThis.Opening?Opening.remember(pins,Opening.list(next)):pins;
   reserves=waiting;ready=playable;formation=roster;battle=next;
   ({units,frames,events,ticks:limit}=battle);
   const pick=$('optimTeam').options;

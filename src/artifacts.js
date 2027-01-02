@@ -81,7 +81,7 @@
   }
   function start(ctx,u){
     const g=u.gear;
-    if(g.silvermere)u.speedFactor=.5/u.as;
+    if(g.silvermere)u.speedFactor=u.as>0?.5/u.as:1;
     if(!g.hull||ctx.alive.some(p=>p!==u&&p.team===u.team&&p.hp>0&&ctx.D(p,u)===1))return;
     const bonus=500*g.hull;
     u.max+=bonus;u.hp+=bonus;
@@ -90,7 +90,7 @@
   }
   function advanceSpeed(u){
     const g=u.gear;
-    if(g.silvermere){u.speedFactor=.5/u.as;return}
+    if(g.silvermere){u.speedFactor=u.as>0?.5/u.as:1;return}
     if(!g.hatchet)return;
     const bonus=.015*g.hatchet*Math.max(0,Math.floor(100*(1-u.hp/u.max)+1e-8));
     u.speedFactor+=bonus-(g.hatchetBonus||0);

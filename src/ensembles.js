@@ -109,6 +109,13 @@ function stun(ctx,u,v,seconds){
   v.stun=Math.max(v.stun||0,ctx.t+ticks);
   ctx.evt?.('stun',u,v,{value:ticks/T});
 }
+// Opening summons must also exist in zero-time, single-side previews.
+function opening(ctx){
+  for(const team of [0,1]){
+    const b=bandOf(ctx,team);
+    if(b?.rockTier&&!b.idolAttempted)idol(ctx,b);
+  }
+}
 function setup(ctx){
   for(const team of [0,1]){
     const b=bandOf(ctx,team);
@@ -125,7 +132,7 @@ function setup(ctx){
         reward(ctx,p,'gold',1,'經紀人聚光燈');p.managerPaid=true;
       }
     }
-    if(b.rockTier)idol(ctx,b);
+    if(b.rockTier&&!b.idolAttempted)idol(ctx,b);
     if(b.heartPrismatic){
       const from=lead('Heartsteel');
       for(const v of foes(ctx,from)){
@@ -305,10 +312,11 @@ function spawn(ctx,owner,b,kind,spec){
   return u;
 }
 function idol(ctx,b){
+  b.idolAttempted=true;
   const index=b.rockTier,at=coordinate(b.s.idol,b.roster[0].team)?b.s.idol:{};
   // Both multipliers are exported, their order of application is inferred.
   const hp=350*idolHP[index][Math.min(6,b.stage)]*(1+.35*b.rockStars);
-  const u=spawn(ctx,b.lead('Rock'),b,'idol',{name:'地獄神像',hp,as:.7,range:1,
+  const u=spawn(ctx,b.lead('Rock'),b,'idol',{openingKey:'idol',name:'地獄神像',hp,as:.7,range:1,
     ad:[0,40,60,110,175][index],armor:60,mr:60,c:at.c,r:at.r});
   if(!u)return;
   u.gearHiddenUntil=(ctx.t||0)+T;u.idolSwings=0;u.mana=index>=3?10:0;u.maxMana=index>=3?70:0;
@@ -428,7 +436,7 @@ function ricochet(ctx,u,v,raw,type,kind,seen=[],shot={}){
     ricochet(now,u,to,damage,type,kind,[...seen,v],shot);
   }});
 }
-const api={prepare,stats,setup,state,redirect,execute,proc,kill,copy,summonAttack,summonTaken,finish,ricochet};
+const api={prepare,stats,opening,setup,state,redirect,execute,proc,kill,copy,summonAttack,summonTaken,finish,ricochet};
 if(typeof module==='object'&&module.exports)module.exports=api;
 else root.Ensembles=api;
 })(globalThis);

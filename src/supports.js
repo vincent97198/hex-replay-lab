@@ -55,7 +55,7 @@ function setup(ctx){
   const units=ctx.units||ctx.alive;
   const holders=units.filter(u=>u.gear?.zzrot&&!u.summoned&&u.hp>0&&!u.portalOpened);
   if(!holders.length||!ctx.summon)return;
-  const from=sources(units);
+  const from=sources(units),counts=[0,0];
   for(const u of holders){
     u.portalOpened=true;
     const stage=Math.min(6,Math.max(2,Math.floor(ctx.stage||u.stage||4)));
@@ -64,7 +64,7 @@ function setup(ctx){
     const point=cells.filter(p=>!units.some(x=>x.hp>0&&x.r===p.r&&x.c===p.c))
       .sort((p,q)=>H.distance(u,p)-H.distance(u,q)||Math.abs(front-p.r)-Math.abs(front-q.r)||p.c-q.c)[0];
     if(!point)continue;
-    const spawn=ctx.summon(u,{name:'虛空蟲',...point,hp:[1000,1500,2000,2500,3000][stage-2],
+    const spawn=ctx.summon(u,{openingKey:'voidCells',openingIndex:counts[u.team]++,name:'虛空蟲',...point,hp:[1000,1500,2000,2500,3000][stage-2],
       ad:[80,80,120,180,180][stage-2],as:.75,range:1,armor:30,mr:30});
     if(!spawn)continue;
     spawn.star=stage>=5?3:stage===4?2:1;

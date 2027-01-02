@@ -1,10 +1,10 @@
 // The same transaction is used for click, touch and mouse drops.
 (()=>{
-  const heroes=Object.values(Loadout.pool).sort((a,b)=>(a.shopCost??a.cost)-(b.shopCost??b.cost)||a.en.localeCompare(b.en));
+  const heroes=Object.values(Loadout.placeable).sort((a,b)=>(a.shopCost??a.cost)-(b.shopCost??b.cost)||a.en.localeCompare(b.en));
   const grid=$('trayGrid'),query=$('trayQuery'),filter=$('trayFilter'),tip=$('trayTip');
   const section=$('tray'),catalog=Equipment.catalog;
   let hero=true,open=true,drag=null,pending=null,shown=false;
-  let chosen=null,pressed=null,ignoreUntil=0;
+  let chosen=null,pressed=null,ignoreUntil=0,touch;
   // This preference belongs to this page only. It is not part of a saved
   // lineup, a unit, team settings, or the undo history.
   let newStar=1;
@@ -47,48 +47,55 @@
   }
   const note=(s,bad=false)=>{
     $('placeHint').textContent=s;$('placeHint').dataset.bad=String(bad);
+    touch?.update(bad?s:null);
   };
-  const prompt=()=>chosen?'已選 '+Loadout.pool[chosen.en].name+' '+rank(chosen)+'，點棋格放置。Esc 取消。':
+  const prompt=()=>chosen?'已選 '+Loadout.placeable[chosen.en].name+' '+rank(chosen)+'，點棋格放置。Esc 取消。':
     hero?'拖到棋格，或選角色再點棋格。落點決定隊伍。':'點裝備穿戴，點或拖已穿裝備移裝。點 × 卸下。';
   const describe=token=>{
     if(!token.en)return token.item+' · '+catalog[token.item].desc;
-    const u=Loadout.pool[token.en];
+    const u=Loadout.placeable[token.en];
+    if(u.dummy)return u.name+' · 不佔人口 · 不移動、不普攻、不施法';
     return u.name+' · '+(u.shopCost??u.cost)+' 費 · '+Hex.title(u)+'　'+u.nativeTags.map(k=>traitNames[k]||k).join('、');
   };
   const tokenFor=b=>b.dataset.en?{en:b.dataset.en,star:newStar}:b.dataset.item?{item:b.dataset.item}:
     {item:formation[selected].items[+b.dataset.worn],owner:selected,slot:+b.dataset.worn};
-  const categories=['全部','物攻','魔法','坦克','功能','徽章','神器','光明','輔助','散件','棋手'];
-  const typeBar=$('quickTypes');
+  const categories=ItemLibrary.tabs;
+  const typeBar=$('quickTypes'),groupSelect=$('itemGroupSelect');
+  function groups(tab){
+    groupSelect.hidden=hero||!['普通','光明'].includes(tab);
+    groupSelect.innerHTML=groupSelect.hidden?'':'<option value="">全部分類</option>'+
+      ItemLibrary.sections.filter(s=>s.tab===tab).map(s=>'<option value="'+s.title+'">'+s.title+'</option>').join('');
+    groupSelect.value='';
+  }
   typeBar.onclick=e=>{
     const b=e.target.closest('button');
     if(!b)return;
-    query.value='';filter.value=b.dataset.type;fill();
+    query.value='';filter.value=b.dataset.type;groups(filter.value);fill();
   };
   function fill(){
-    if(!hero)for(const b of typeBar.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.type===filter.value));
-    const q=query.value?.trim().toLowerCase()||'',f=filter.value||'全部';
-    const tokens=hero?heroes.filter(u=>f==='全部'||String((u.shopCost??u.cost))===f).map(u=>({en:u.en})):
-      Object.keys(catalog).filter(n=>f==='全部'||catalog[n].category===f).map(item=>({item}));
-    grid.innerHTML=tokens.filter(t=>{
-      const label=describe(t)+' '+(t.en?t.en+' '+Loadout.pool[t.en].nativeTags.join(' '):catalog[t.item].icon+catalog[t.item].key);
-      const u=Loadout.pool[t.en],names=u?[u.name,...u.nativeTags.map(k=>traitNames[k]||k)]:[t.item];
+    const q=query.value?.trim().toLowerCase()||'',f=filter.value||(hero?'全部':'普通');
+    if(q)groupSelect.value='';
+    if(!hero)for(const b of typeBar.querySelectorAll('button'))b.setAttribute('aria-pressed',String(!q&&b.dataset.type===f));
+    const cards=hero?heroes.filter(u=>{
+      if(f!=='全部'&&String(u.shopCost??u.cost)!==f)return false;
+      const label=describe(u)+' '+u.en+' '+u.nativeTags.join(' '),names=[u.name,...u.nativeTags.map(k=>traitNames[k]||k)];
       return globalThis.SiteLocale?.matches(label,q,names)??label.toLowerCase().includes(q);
-    }).map(t=>{
-        const u=Loadout.pool[t.en],key=t.en||t.item,name=u?.name||key;
-        return '<button '+(u?'aria-pressed="'+String(chosen?.en===key)+'" data-en':'data-item')+'="'+key+'" aria-label="'+(u?'選擇放置':'穿戴')+name+
-          '" style="--edge:'+(u?tierColor[u.tier??u.cost]:'#405267')+'" title="'+describe(t)+'">'+thumb(key)+
-          '<span>'+name+'</span>'+(u?'<small>'+(u.shopCost??u.cost)+'</small>':'')+'</button>';
-      }).join('')||'<span>找不到符合的項目</span>';
+    }).map(u=>'<button aria-pressed="'+String(chosen?.en===u.en)+'" data-en="'+u.en+'" aria-label="選擇放置'+u.name+
+      '" style="--edge:'+tierColor[u.tier??u.cost]+'" title="'+describe(u)+'">'+thumb(u.en)+
+      '<span>'+u.name+'</span><small>'+(u.dummy?'◎':u.shopCost??u.cost)+'</small></button>').join(''):
+      ItemLibrary.render(f,q,(name,spec)=>'<button data-item="'+name+'" aria-label="穿戴'+name+
+        '" title="'+describe({item:name})+'">'+thumb(name)+'<span>'+name+'</span></button>',thumb,groupSelect.value);
+    grid.innerHTML=cards||'<span>找不到符合的項目</span>';
     grid.scrollTop=0;tip.textContent=prompt();
   }
   function setup(){
-    query.value='';query.placeholder=hero?'搜尋角色':'找裝備或效果';
+    query.value='';query.placeholder=hero?'搜尋角色':'搜尋所有裝備';
     query.title=hero?'找角色、職業或羈絆':'找裝備或效果';
     filter.innerHTML=(hero?['全部',1,2,3,4,5,7]:categories)
       .map(v=>'<option value="'+v+'">'+v+(typeof v==='number'?' 費':'')+'</option>').join('');
     filter.hidden=!hero;typeBar.hidden=hero;
-    typeBar.innerHTML=hero?'':categories.map(k=>'<button data-type="'+k+'">'+k+'</button>').join('');
-    filter.value='全部';grid.className=hero?'heroes':'items';fill();
+    typeBar.innerHTML=hero?'':ItemLibrary.buttons('type');
+    filter.value=hero?'全部':'普通';groups(filter.value);grid.className=hero?'heroes':'items';fill();
   }
   function target(team){
     $('tray').dataset.team=String(team);
@@ -121,6 +128,7 @@
     if(active&&!shown)setup();
     if(editing)target(editTeam);
     shown=active;
+    touch?.update();
   }
   function show(isHero){
     cancel(false);
@@ -150,7 +158,7 @@
     if(token.en){
       if(!to){pick(token);return}
       const team=Number(to.r>=4);
-      adjust(Bench.add(formation,reserves,token,team,to),team);
+      adjust(Bench.add(formation,reserves,token,team,to,globalThis.Opening?.cells(teamSettings[team])),team);
       return;
     }
     if(!to){note('請先選擇場上的棋子',true);return}
@@ -190,6 +198,7 @@
     adjust(Bench.remove(formation,reserves,selected),formation[selected].team);
   };
   $('unitTab').onclick=()=>show(true);$('itemTab').onclick=()=>show(false);
+  groupSelect.onchange=()=>{query.value='';fill()};
   query.oninput=filter.onchange=fill;
   for(const b of nav)b.addEventListener('click',()=>{cancel(false);open=false;paint()});
   document.addEventListener('editor-mode',()=>{
@@ -210,6 +219,7 @@
     $('offBoardHint').textContent=chosen?prompt():resting;
     if(cancelPick)cancelPick.hidden=!chosen;
     tip.textContent=prompt();
+    touch?.update();
     can.style.cursor=chosen?'copy':'default';can.title='';
   }
   function release(){
@@ -226,15 +236,16 @@
     if(chosen?.en===token.en){cancel();return}
     Transfer.cancel();
     chosen=token;dropPreview=null;mark();note(prompt());render();
+    if(touch?.compact()&&!touch.isOpen())touch.open(true,true);
   }
   function preview(to,token){
     dropPreview=to;
     if(!to){note(chosen?prompt():'拖至棋盤，放在棋盤外取消');render();return}
     const current=formation.find(p=>p.r===to.r&&p.c===to.c);
     if(token.en){
-      const team=Number(to.r>=4),add=Bench.add(formation,reserves,token,team,to);
+      const team=Number(to.r>=4),add=Bench.add(formation,reserves,token,team,to,globalThis.Opening?.cells(teamSettings[team]));
       if(add.error){dropPreview=null;render();note(add.error,true);return}
-      note(names[team]+' '+coord(to)+' · 放置 '+Loadout.pool[token.en].name+' '+rank(token)+
+      note(names[team]+' '+coord(to)+' · 放置 '+Loadout.placeable[token.en].name+' '+rank(token)+
         (current?'，'+current.name+' 移至鄰近空格':''));
     }else note(current?coord(to)+' · 裝備給 '+current.name:'需要先放置角色',!current);
     render();
@@ -270,7 +281,7 @@
   });
   can.addEventListener('pointerleave',()=>{if(chosen&&pressed===null)preview(null,chosen)});
   document.addEventListener('pointerdown',e=>{
-    if(chosen&&e.target!==can&&e.target!==cancelPick&&!e.target.closest?.('#trayGrid [data-en],#newStars'))cancel();
+    if(chosen&&e.target!==can&&e.target!==cancelPick&&!e.target.closest?.('#trayGrid [data-en],#newStars,#touchCancel'))cancel();
   },true);
   function finish(){
     const saved=drag;
@@ -284,28 +295,35 @@
   for(const area of [grid,$('gear')]){
     area.onpointerover=e=>{
       const b=e.target.closest('button');
-      if(!drag&&b&&editing&&b.dataset.unwear==null){
+      if(!drag&&b&&editing&&!b.dataset.tool&&b.dataset.unwear==null){
         const token=tokenFor(b);tip.textContent=describe(token)+(token.en?' · '+rank(token):'');
       }
     };
     area.onpointerleave=()=>{if(!drag)tip.textContent=prompt()};
     area.onpointerdown=e=>{
       const b=e.target.closest('button');
-      if(!b||b.dataset.unwear!=null||!editing||drag||grab||!e.isPrimary||e.button!==0)return;
+      if(!b||b.dataset.tool||b.dataset.unwear!=null||!editing||drag||grab||!e.isPrimary||e.button!==0)return;
       if(b.dataset.worn!=null){Transfer.down(e,b);return}
-      drag={token:tokenFor(b),id:e.pointerId,el:b,x:e.clientX,y:e.clientY};
+      // On a touchscreen, a swipe scrolls the library. The following tap
+      // on the board still uses the normal placement transaction.
+      const tapOnly=e.pointerType==='touch'&&touch?.compact();
+      drag={token:tokenFor(b),id:e.pointerId,el:b,x:e.clientX,y:e.clientY,tapOnly};
       b.setPointerCapture(e.pointerId);
     };
     area.onpointermove=e=>{
       if(area===$('gear')&&Transfer.move(e))return;
       if(!drag||e.pointerId!==drag.id)return;
+      if(drag.tapOnly){
+        if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>12)drag.scrolled=true;
+        return;
+      }
       if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
       e.preventDefault();
       if(!drag.ghost){
         cancel(false);
         const ghost=drag.ghost=document.createElement('div');
         ghost.id='dragThumb';ghost.innerHTML=thumb(drag.token.en||drag.token.item);
-        document.body.append(ghost);
+        (touch?.isOpen()?$('touchPlace'):document.body).append(ghost);
       }
       drag.ghost.style.transform='translate('+(e.clientX-25)+'px,'+(e.clientY-25)+'px)';
       preview(lookup(e),drag.token);
@@ -315,6 +333,13 @@
       if(!drag||drag.id!==e.pointerId)return;
       const d=finish();
       if(!editing)return;
+      if(d.tapOnly){
+        if(!d.scrolled&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<=12){
+          query.blur?.();
+          place(d.token.en?null:formation[selected],d.token);
+        }
+        return;
+      }
       if(d.ghost||Math.hypot(e.clientX-d.x,e.clientY-d.y)>=5){
         cancel(false);
         const to=lookup(e);
@@ -326,6 +351,10 @@
       if(!editing)return;
       const b=e.target.closest('button');
       if(!b)return;
+      if(b.dataset.tool){
+        globalThis.openTraitSettings(b.dataset.tool,editTeam);
+        return;
+      }
       if(b.dataset.unwear!=null){
         const key=b.dataset.unwear,u=formation[selected];
         const items=key==='all'?[]:u.items.filter((_,i)=>i!==+key);
@@ -342,6 +371,10 @@
       if(drag?.id===e.pointerId)finish();
     };
   }
+  touch=globalThis.mountTouchEditor?.({
+    show,selection:()=>({chosen,hero,rank:chosen?rank(chosen):''}),
+    abort:()=>{cancel(false);if(drag)finish();Transfer.cancel();globalThis.BandControls?.stop?.()}
+  });
   window.addEventListener('blur',()=>{cancel();if(drag)finish()});
   window.addEventListener('keydown',e=>{if(drag&&e.key==='Escape'){finish();note('已取消拖放')}});
 })();

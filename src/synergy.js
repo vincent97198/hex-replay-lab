@@ -32,28 +32,23 @@ const tier=(tags,key)=>thresholds[key]?.filter(n=>tags[key]>=n).length??0;
 const normalize=s=>s.replace(/[ /]/g,'').replace('&','n');
 const byStrength=(a,b)=>(b.items?.length??0)-(a.items?.length??0)||b.star-a.star||
   (b.cost??0)-(a.cost??0)||(a.tie??a.i??0)-(b.tie??b.i??0);
-// Choose one *opening hex*. The strongest fielded champion is only a
-// fallback for a missing board setting; no candidate may relocate that hex.
+// Each side sees its own rear-right corner. The upper board is rotated 180°.
+// Discard historical per-lineup overrides, including legacy per-unit flags.
+const managerCorner=team=>team===1?{c:6,r:7}:{c:0,r:0};
 function managers(u){
   return (u.nativeTags??groups[u.en]??u.tags??[]).includes('Manager')||
     u.items?.some(item=>badges[item]==='Manager');
 }
-function atSpotlight(roster,settings){
-  const p=settings.spotlight;
-  if(p)return roster.find(u=>u.c===p.c&&u.r===p.r);
-  return roster.find(u=>u.spotlight===true)||roster.slice().sort(byStrength)[0];
-}
-function spotlightCell(units,team,settings={}){
-  const roster=units.filter(u=>u.team===team&&!u.summoned);
-  if(new Set(roster.filter(managers).map(u=>u.en)).size<2)return null;
-  const p=settings.spotlight??atSpotlight(roster,settings);
-  return p&&Number.isInteger(p.c)&&p.c>=0&&p.c<7&&Number.isInteger(p.r)&&Math.floor(p.r/4)===team?
-    {c:p.c,r:p.r}:null;
+function spotlightCell(units,team){
+  const roster=units.filter(u=>u.team===team&&!u.summoned&&managers(u));
+  return new Set(roster.map(u=>u.en)).size>=2?managerCorner(team):null;
 }
 function pinSpotlights(units,teams=[]){
   return [0,1].map(team=>{
-    const s=teams?.[team]||{},p=s.spotlight??spotlightCell(units,team,s);
-    return p?{...s,spotlight:{c:p.c,r:p.r}}:{...s};
+    const settings={...teams?.[team]},p=spotlightCell(units,team);
+    if(p)settings.spotlight=p;
+    else delete settings.spotlight;
+    return settings;
   });
 }
 function prepare(units,stage=4,teams=[]){
@@ -95,7 +90,8 @@ function prepare(units,stage=4,teams=[]){
       .sort((x,y)=>Number(selected(y))-Number(selected(x))||byStrength(x,y))
       .slice(0,a.Hitmaker>=4?2:1):[];
     const strongest=[...roster].sort(byStrength);
-    const spotlight=a.Manager?atSpotlight(roster,settings):null;
+    const corner=managerCorner(team);
+    const spotlight=a.Manager?roster.find(u=>u.c===corner.c&&u.r===corner.r):null;
     const giftOrder=a.IonicSpark>=5?strongest.filter(u=>u.tags.includes('IonicSpark')):[];
     for(const u of roster){
       u.activeTags=u.tags.filter(tag=>a[tag]);
@@ -377,7 +373,7 @@ function ricochet(ctx,u,v,raw,type,kind){
 }
 const Synergy={prepare,init,start,cast,state,resist,incoming,out,proc,kill,rose,ricochet,maxMana,captivate,
   spotlightCell,pinSpotlights,
-  setup:Bands.setup,execute:Bands.execute,redirect:Bands.redirect,summonTaken:Bands.summonTaken,
+  opening:Bands.opening,setup:Bands.setup,execute:Bands.execute,redirect:Bands.redirect,summonTaken:Bands.summonTaken,
   summonAttack:Bands.summonAttack,finish:Bands.finish,
   groups,nativeTags:groups,thresholds};
 if(typeof module==='object'&&module.exports)module.exports=Synergy;

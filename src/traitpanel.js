@@ -59,7 +59,7 @@
           (r.key==='TrueDamage'?'<p>目前選擇 '+(teamSettings[which].tdSide||side)+' 面</p>':'')+
           (editing?'<button data-filtertag="'+r.key+'">找相關角色 →</button>':'')+'</div>':'')+'</div>';
     }).join('');
-    rail.innerHTML=block(on,'生效中')+block(waiting,'尚未啟動')+block(special,'專屬特性')||'<p class="sub">此隊尚未上場。從角色庫加入第一位角色。</p>';
+    rail.innerHTML=block(on,'生效中')+block(waiting,'尚未啟動')+block(special,'專屬特性')||(formation.some(u=>u.team===which)?'<p class="sub">此隊沒有羈絆。</p>':'<p class="sub">此隊尚未上場。從角色庫加入第一位角色。</p>');
     rail.scrollTop=old;
   };
   const focus=k=>{editTeam=k;$('optimTeam').value=String(k);document.dispatchEvent(new Event('team-selected'));display()};

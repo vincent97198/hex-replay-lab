@@ -10,7 +10,7 @@ const phases=['Indie','RisingStar','Superstar'];
 // additional set of upgrades. Multiple copies do not inflate that bound.
 function threeStars(team,history){
  const n=Number(history);
- const current=new Set(team.filter(p=>!p.summoned&&p.star===3).map(p=>p.en)).size;
+ const current=new Set(team.filter(p=>!p.summoned&&!p.dummy&&p.star===3).map(p=>p.en)).size;
  return Math.max(current,Number.isFinite(n)?Math.floor(n):0);
 }
 function seraphineForm(settings={},team=[]){
@@ -31,7 +31,7 @@ function resolveSeraphine(u,s){
  // The older local MetaTFT curve has 2110. Each 6179554 trait has 1955.
  u.fourth={...u.fourth,DamageAP:1955};
 }
-const seats=rows=>rows.reduce((a,u)=>a+(u.summoned?0:u.en==='BaronNashor'?2:1),0);
+const seats=rows=>rows.reduce((a,u)=>a+(u.summoned||u.dummy?0:u.en==='BaronNashor'?2:1),0);
 const actor=(team,en)=>team.filter(u=>u.en===en).sort((a,b)=>b.star-a.star||b.items.length-a.items.length||a.i-b.i)[0];
 function prepare(units,input=[],side='A'){
  const teams=[0,1].map(k=>{
@@ -42,7 +42,7 @@ function prepare(units,input=[],side='A'){
    s.rising=threeStars(list,s.rising);
    const mal=actor(list,'Malzahar'),md=actor(list,'DrMundo');
    const links=actor(list,'TwistedFate');
-   const partner=links&&list.filter(p=>p!==links).sort((a,b)=>rootHex.distance(a,links)-rootHex.distance(b,links)||a.i-b.i)[0];
+   const partner=links&&list.filter(p=>p!==links&&!p.dummy).sort((a,b)=>rootHex.distance(a,links)-rootHex.distance(b,links)||a.i-b.i)[0];
    for(const u of list){
      u.settings=s;u.assists=0;u.damagers=new Set();
      u.tango=!!partner&&(u===partner||u===links);

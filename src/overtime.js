@@ -18,6 +18,7 @@ function at(t){
   return states[Math.min(states.length-1,Math.floor((t-start)/tps))];
 }
 function speed(u,min=.05){
+  if(u.dummy)return 0;
   if(u.gear?.silvermere)return .5;
   if(u.en==='Jhin')return u.displayStar===4?(u.fourth?.BaseAttackSpeed??1.04):u.star===3?1.04:.84;
   return Math.min(5,Math.max(min,u.as*(u.speedFactor??1)*(u.ot?.mult??1)));

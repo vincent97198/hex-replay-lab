@@ -20,16 +20,17 @@ const namesFor=name=>localized?.[name]||root.SiteLocale?.aliases(name)||[];
 function aliases(map,key,names){
   for(const name of names)if(name)map.set(fold(name),key);
 }
-for(const [en,p] of Object.entries(Loadout.pool))aliases(heroes,en,[en,p.name,...namesFor(p.name)]);
+for(const [en,p] of Object.entries(Loadout.placeable))aliases(heroes,en,[en,p.name,...namesFor(p.name)]);
 for(const [name,p] of Object.entries(catalog))aliases(items,name,[name,itemCode(p),p.icon,...namesFor(name)]);
 for(const [en,names] of Object.entries({
+  TrainingDummy:['Dummy','Training Dummy','Target Dummy','假人','训练假人','ダミー','훈련 봇'],
   Akali_TrueDamage:['Akali TD','TD Akali','True Damage Akali','阿卡莉 True Damage','TD 阿卡莉'],
   AkaliKDA:['KDA Akali','KDA 阿卡莉'],SeraphineIndie:['Seraphine','瑟拉芬'],
   Nunu:['Nunu & Willump','Nunu and Willump'],DrMundo:['Mundo','蒙多'],RenataGlasc:['Renata'],
   BaronNashor:['Baron','巴龍納什'],Jhin:['烬'],Jinx:['金克絲','金克丝'],Vi:['蔚','菲愛','非愛'],Ahri:['阿離'],Yuumi:['貓咪','猫咪'],
   Shyvana:['龍女','龙女'],MissFortune:['MF'],TwistedFate:['TF'],Kaisa:['卡莎'],
   Qiyana:['奇亞娜','奇亚娜'],Kennen:['凱南'],Yasuo:['亞索','亚索'],Vladimir:['吸血鬼']
-}))if(own(Loadout.pool,en))aliases(heroes,en,names);
+}))if(own(Loadout.placeable,en))aliases(heroes,en,names);
 const extraItems={
   infinity:['IE','無盡'],giant:['GS','巨殺'],plate:['Gargoyle Stoneplate','Gargoyle','石像鬼'],
   visage:['Spirit Visage','振奮'],spark:['Ionic Spark'],sunfire:['Sunfire Cape','日炎'],
@@ -47,7 +48,7 @@ const byItemKey=new Map(Object.entries(catalog).map(([n,p])=>[itemCode(p),n]));
 for(const label of RiotData?.labels()||[]){
   const {group,key,legacy,names,id}=label;
   if(!/^DA_[a-z0-9_]+$/i.test(id))continue;
-  if(group==='champion'&&own(Loadout.pool,key)){
+  if(group==='champion'&&own(Loadout.placeable,key)){
     byChampionId.set(id,key);championIds.set(key,id);
     aliases(heroes,key,[id,legacy,...names]);
   }else if(group==='item'){
@@ -59,7 +60,7 @@ for(const label of RiotData?.labels()||[]){
 }
 for(const name of bareAkali){
   for(const [key,variants] of [['AkaliKDA',['K/DA']],['Akali_TrueDamage',['TD','True Damage','真实伤害']]]){
-    if(own(Loadout.pool,key))for(const tag of variants)
+    if(own(Loadout.placeable,key))for(const tag of variants)
       aliases(heroes,key,[name+' '+tag,tag+' '+name,name+' ('+tag+')']);
   }
   heroes.delete(fold(name));
@@ -110,7 +111,10 @@ function coordinates(token,i){
   if(!match)fail(i,'座標應為 A1 至 G8，例如 D5');
   return {c:match[1].toUpperCase().charCodeAt(0)-65,r:+match[2]-1};
 }
-const teamKeys=['spotlight','rising','seraphineForm'];
+const teamKeys=['spotlight','rising','seraphineForm','idol','cloneCells','voidCells'];
+const multiple=key=>key==='cloneCells'||key==='voidCells';
+const formatSetting=(key,value)=>multiple(key)?value.map(p=>p?cell(p):'-').join('+'):
+  key==='spotlight'||key==='idol'?cell(value):value;
 function checkRecord(o,line,fields){
   if(!o||typeof o!=='object'||Array.isArray(o))fail(line,'設定必須是物件');
   const proto=Object.getPrototypeOf(o);
@@ -120,13 +124,24 @@ function checkRecord(o,line,fields){
       fail(line,'設定包含不允許的欄位');
   }
 }
-// The exporter accepts a full UI settings array, but only these three
-// choices leave the page. The decoder never spreads untrusted objects.
+// Preserve legacy spotlight fields for old codes. The engine always applies
+// the fixed corner. Never spread an imported object into team settings.
 function options(raw,project=false,lines=[]){
   if(!Array.isArray(raw)||raw.length!==2)fail(1,'teams 必須包含上下兩隊的設定');
   return [0,1].map(k=>{
     const source=raw[k],line=lines[k]||1,out={};
     checkRecord(source,line,project?null:teamKeys);
+    const used=new Set();
+    function summon(p){
+      checkRecord(p,line,['r','c']);
+      const {c,r}=p;
+      if(!own(p,'r')||!own(p,'c')||!Number.isInteger(r)||!Number.isInteger(c)||
+        c<0||c>6||Math.floor(r/4)!==k)fail(line,'召喚物必須位於己方半場');
+      const id=r*7+c;
+      if(used.has(id))fail(line,'召喚物位置重複');
+      used.add(id);
+      return {c,r};
+    }
     for(const key of teamKeys){
       if(!own(source,key)||source[key]===undefined)continue;
       const value=source[key];
@@ -136,6 +151,11 @@ function options(raw,project=false,lines=[]){
         if(!own(value,'r')||!own(value,'c')||!Number.isInteger(r)||!Number.isInteger(c)||
            c<0||c>6||Math.floor(r/4)!==k)fail(line,'聚光燈必須位於己方半場');
         out.spotlight={r,c};
+      }else if(key==='idol')out.idol=summon(value);
+      else if(multiple(key)){
+        const max=key==='cloneCells'?2:28;
+        if(!Array.isArray(value)||!value.length||value.length>max)fail(line,'召喚物位置格式錯誤');
+        out[key]=Array.from(value,p=>p===null?null:summon(p));
       }else if(key==='rising'){
         if(!Number.isSafeInteger(value)||value<0)fail(line,'累計三星數必須是非負整數');
         out.rising=value;
@@ -147,7 +167,14 @@ function options(raw,project=false,lines=[]){
     return out;
   });
 }
+function checkCells(rows,teams){
+  if(!teams)return;
+  const occupied=new Set(rows.map(cell));
+  for(const team of teams)for(const p of [team.idol,...(team.cloneCells||[]),...(team.voidCells||[])])
+    if(p&&occupied.has(cell(p)))fail(1,'召喚物與棋子重疊');
+}
 function attach(data,teams){
+  checkCells(data.rows,teams);
   if(teams?.some(t=>Object.keys(t).length))data.teams=teams;
   return data;
 }
@@ -158,11 +185,15 @@ function readTeam(line,i,teams,seen){
   if(seen.has(k))fail(i,'隊伍設定重複');
   seen.add(k);
   for(const field of fields){
-    const match=/^(spotlight|rising|seraphineForm)=([^=]+)$/.exec(field);
+    const match=/^(spotlight|rising|seraphineForm|idol|cloneCells|voidCells)=([^=]+)$/.exec(field);
     if(!match)fail(i,'設定包含不允許的欄位');
     const [,key,value]=match;
     if(own(teams[k],key))fail(i,'隊伍設定重複');
-    if(key==='spotlight')teams[k].spotlight=coordinates(value,i);
+    if(key==='spotlight'||key==='idol')teams[k][key]=coordinates(value,i);
+    else if(multiple(key)){
+      if(value.length>83)fail(i,'召喚物位置格式錯誤');
+      teams[k][key]=value.split('+').map(s=>s==='-'?null:coordinates(s,i));
+    }
     else{
       if(!/^[0-9]{1,16}$/.test(value))fail(i,'隊伍設定格式錯誤');
       teams[k][key]=Number(value);
@@ -187,7 +218,7 @@ function collect(entries,external=false){
     const star=own(o,'star')?o.star:own(o,'stars')?o.stars:1;
     if(own(o,'stars')&&o.stars!==star)fail(i,'星級欄位互相矛盾');
     if(!Number.isInteger(star)||star<1||star>3)fail(i,'星級必須是 1 至 3 的整數');
-    if(star>Loadout.cap(en))fail(i,Loadout.pool[en].name+'為四費以上角色，最多二星');
+    if(star>Loadout.cap(en))fail(i,Loadout.placeable[en].name+'為四費以上角色，最多二星');
     const gear=equipment(o,i,external);
     if(own(o,'bias')&&typeof o.bias!=='boolean')fail(i,'主推 bias 必須是布林值');
     const err=Loadout.reason(en,gear);
@@ -247,9 +278,10 @@ function serialize(rows,bench,compact,teams){
   const records=[...data.rows.map(u=>print(u,false)),...data.bench.map(u=>print(u,true))];
   if(teams!==undefined){
     const safe=options(teams,true);
+    checkCells(data.rows,safe);
     if(!records.length&&safe.some(t=>Object.keys(t).length))records.push('[]');
     for(const [k,settings] of safe.entries()){
-      const cols=Object.entries(settings).map(([key,v])=>key+'='+(key==='spotlight'?cell(v):v));
+      const cols=Object.entries(settings).map(([key,v])=>key+'='+formatSetting(key,v));
       if(cols.length)records.push('@'+k+':'+cols.join(':'));
     }
   }

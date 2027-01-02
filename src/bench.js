@@ -29,7 +29,7 @@
     return cells[0];
   }
 
-  function add(rows,reserves,token,team,to=null){
+  function add(rows,reserves,token,team,to=null,extra=[]){
     if(!validArrays(rows,reserves))return {...invalid};
     if(validCell(to))team=Math.floor(to.r/4);
     if(!validTeam(team))return {error:'請先選擇上方或下方隊伍'};
@@ -41,12 +41,14 @@
     if(saved&&saved.team!==team)return {error:'備戰棋子只能回到原隊伍'};
     if(saved&&token.en!=null&&token.en!==saved.en)return {error:'備戰區已變動，請重新選擇棋子'};
     const en=restore?saved.en:token.en;
-    if(typeof en!=='string'||!Object.hasOwn(Loadout.pool,en))return {error:'找不到此角色'};
+    if(typeof en!=='string'||!Object.hasOwn(Loadout.placeable,en))return {error:'找不到此角色'};
     const requested=restore?saved.star:token.star===undefined?1:token.star;
     if(!Number.isInteger(requested)||requested<1||requested>3)return {error:'請選擇 1 至 3 星'};
     const star=Math.min(requested,Loadout.cap(en));
     const anchor=to??(validCell(saved)&&Math.floor(saved.r/4)===team?saved:null);
-    const cell=vacancy(rows,team,Loadout.pool[en].range,anchor);
+    // Avoid displacing a positioned summon when a tray drop nudges a hero.
+    const reach=Loadout.placeable[en].range;
+    const cell=(extra.length&&vacancy(rows.concat(extra),team,reach,anchor))||vacancy(rows,team,reach,anchor);
     if(!cell)return {error:side(team)+'棋盤已滿，請先移除一名角色'};
     const occupied=to?rows.findIndex(u=>u.c===to.c&&u.r===to.r):-1;
     let unit;

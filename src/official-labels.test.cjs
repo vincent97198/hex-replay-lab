@@ -100,7 +100,7 @@ test('Observer updates Traditional Chinese, dynamic labels, title, ARIA and canv
   const keep=element('CODE',text('巴龍'));keep.setAttribute('data-keep-language','');
   const controls=element('SELECT'),body=element('BODY',opt,raw,button,keep),written=[];
   let notify,active=false;
-  const env=vm.createContext({LANGUAGE_DATA:dictionary,RiotData:{labels:()=>sample},ART:{},
+  const env=vm.createContext({LANGUAGE_DATA:dictionary,RiotData:{labels:()=>sample},ART:{},Image:class{},
     document:{readyState:'complete',documentElement:{},body,getElementById:id=>id==='language'?controls:{}},
     addEventListener(){},navigator:{language:'zh-TW'},MutationObserver:class{
       constructor(f){notify=f}observe(){active=true}disconnect(){active=false}
@@ -162,7 +162,7 @@ test('Tray, trait shortcuts and workshop accept official IDs, new and legacy lab
     editTeam:0,selected:0,formation:[row],names:['上方','下方'],grab:null,playing:false,
     battle:preview,units:preview.units,runBattle:()=>preview,TRACES:{},teamSettings:[{},{}],side:'A',tieSeed:7
   });
-  for(const name of ['tray','traitpanel','workshop'])vm.runInContext(read(name),ctx);
+  for(const name of ['item-library','tray','traitpanel','workshop'])vm.runInContext(read(name),ctx);
   const search=(q,expected,tray=true)=>{
     const input=$(tray?'trayQuery':'itemQuery');
     input.value=q;input.oninput();

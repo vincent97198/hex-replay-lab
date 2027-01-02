@@ -5,6 +5,11 @@
 #bandControls .bandSpot button{padding:4px 6px;color:#ffe2a4;border-color:#806c3c;background:#302b1f;font-size:12px}
 #bandControls .bandSpot button[aria-pressed=true]{color:#28200d;background:#ffdc84}
 #bandControls .bandSpot+.bandSinger{margin-top:9px;border-top:1px solid #36424c;padding-top:7px}
+#bandControls .bandSpawns{display:grid;gap:6px}
+#bandControls .bandSpot+.bandSpawns,#bandControls .bandSpawns+.bandSinger{margin-top:8px;border-top:1px solid #36424c;padding-top:7px}
+#bandControls .bandSpawns .bandSpot strong{color:#c9b6fc}
+#bandControls .bandSpawns .bandSpot button{color:#cdf6f0;background:#173b3e;border-color:#326566}
+#bandControls .bandSpawns .bandSpot button[aria-pressed=true]{color:#061d22;background:#6cddc0}
 #bandControls .bandSinger strong{color:#ffc3ea}
 #bandControls .bandSinger small{color:#a1b7cd;font-size:11px}
 #bandControls .bandSinger .thumb{width:25px;height:25px;border-radius:5px;background-size:cover}
